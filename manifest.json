@@ -290,42 +290,42 @@
     "trail_max_pct": 0.35,
     "trail_min_pct": 0.2
   },
-  "exported_at": "2026-11-29T23:10:15+00:00",
+  "exported_at": "2026-11-30T19:24:04+00:00",
   "live_tickers": {
     "filename": "live_tickers.json",
-    "latest_price_date": "2026-11-27",
+    "latest_price_date": "2026-11-30",
     "ticker_count": 632,
     "url": "https://raw.githubusercontent.com/Somethinglikeu-hub/MobileInv-feed/gh-pages/live_tickers.json"
   },
   "real_returns": {
     "deflated": {
       "cpi_real": {
-        "cagr_pct": -11.8679,
-        "max_drawdown_pct": -66.525,
-        "total_return_pct": -66.525
+        "cagr_pct": -12.4087,
+        "max_drawdown_pct": -68.4238,
+        "total_return_pct": -68.4238
       },
       "gram_gold": {
-        "cagr_pct": -21.8178,
+        "cagr_pct": -21.8756,
         "max_drawdown_pct": -88.3723,
-        "total_return_pct": -88.1411
+        "total_return_pct": -88.328
       },
       "usd": {
-        "cagr_pct": -11.5017,
+        "cagr_pct": -12.1376,
         "max_drawdown_pct": -72.0966,
-        "total_return_pct": -65.3006
+        "total_return_pct": -67.5633
       }
     },
-    "generated_at": "2026-11-29T23:10:14+00:00",
+    "generated_at": "2026-11-30T19:24:03+00:00",
     "nominal": {
-      "alpha_pct": -89.5578,
-      "benchmark_return_pct": 435.3573,
-      "cagr_pct": 18.8328,
-      "max_drawdown_pct": -26.9903,
-      "sharpe": 0.8215,
-      "total_return_pct": 345.7995
+      "alpha_pct": -75.6537,
+      "benchmark_return_pct": 396.1654,
+      "cagr_pct": 17.9482,
+      "max_drawdown_pct": -29.0719,
+      "sharpe": 0.7902,
+      "total_return_pct": 320.5117
     },
     "window": {
-      "end": "2026-11-16",
+      "end": "2026-11-30",
       "start": "2018-03-19"
     }
   },
@@ -338,8 +338,8 @@
   "snapshot": {
     "compression": "gzip",
     "filename": "mobile_snapshot.db.gz",
-    "sha256": "e664d2e7ba8ec9b94cd7d76545d7aa08614d0083ffb49637b6eb36e2fc6ccf61",
-    "size_bytes": 10157124,
+    "sha256": "480152205c3977cdf7dca62730669421adac22c184954e90ca6205a04b02e5c5",
+    "size_bytes": 10139978,
     "url": "https://raw.githubusercontent.com/Somethinglikeu-hub/MobileInv-feed/gh-pages/mobile_snapshot.db.gz"
   },
   "snapshot_version": 13

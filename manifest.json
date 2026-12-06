@@ -8,12 +8,12 @@
         "case": "base",
         "deflated": {
           "cpi_real": {
-            "alpha_pct": 22.9333,
-            "benchmark_total_return_pct": -59.5021,
-            "cagr_pct": -5.1193,
+            "alpha_pct": 22.682,
+            "benchmark_total_return_pct": -59.946,
+            "cagr_pct": -5.2399,
             "max_drawdown_pct": -51.5579,
-            "sharpe": -0.0905,
-            "total_return_pct": -36.5688
+            "sharpe": -0.0953,
+            "total_return_pct": -37.264
           },
           "gram_gold": {
             "alpha_pct": 8.1243,
@@ -61,12 +61,12 @@
         "case": "stress_0.75pct",
         "deflated": {
           "cpi_real": {
-            "alpha_pct": 15.9773,
-            "benchmark_total_return_pct": -59.5021,
-            "cagr_pct": -6.383,
+            "alpha_pct": 15.8022,
+            "benchmark_total_return_pct": -59.946,
+            "cagr_pct": -6.502,
             "max_drawdown_pct": -54.3502,
-            "sharpe": -0.1444,
-            "total_return_pct": -43.5248
+            "sharpe": -0.1491,
+            "total_return_pct": -44.1438
           },
           "gram_gold": {
             "alpha_pct": 5.6601,
@@ -114,12 +114,12 @@
         "case": "stress_1.00pct",
         "deflated": {
           "cpi_real": {
-            "alpha_pct": 11.475,
-            "benchmark_total_return_pct": -59.5021,
-            "cagr_pct": -7.2766,
+            "alpha_pct": 11.3493,
+            "benchmark_total_return_pct": -59.946,
+            "cagr_pct": -7.3945,
             "max_drawdown_pct": -56.2486,
-            "sharpe": -0.1829,
-            "total_return_pct": -48.0271
+            "sharpe": -0.1876,
+            "total_return_pct": -48.5967
           },
           "gram_gold": {
             "alpha_pct": 4.0651,
@@ -167,12 +167,12 @@
         "case": "stress_1.50pct",
         "deflated": {
           "cpi_real": {
-            "alpha_pct": 3.5064,
-            "benchmark_total_return_pct": -59.5021,
-            "cagr_pct": -9.0411,
+            "alpha_pct": 3.468,
+            "benchmark_total_return_pct": -59.946,
+            "cagr_pct": -9.1567,
             "max_drawdown_pct": -59.8183,
-            "sharpe": -0.2596,
-            "total_return_pct": -55.9957
+            "sharpe": -0.2643,
+            "total_return_pct": -56.478
           },
           "gram_gold": {
             "alpha_pct": 1.2422,
@@ -214,7 +214,7 @@
         "years": 8.6626
       }
     ],
-    "end_date": "2026-11-29",
+    "end_date": "2026-12-06",
     "execution_mode": "same_day_open",
     "gates": [
       {
@@ -248,13 +248,13 @@
         "status": "warn"
       }
     ],
-    "generated_at": "2026-11-29T12:02:49+00:00",
+    "generated_at": "2026-12-06T12:01:06+00:00",
     "intra_window_trailing": true,
     "price_jump_audit": {
       "flag_count": 0,
       "ratio_threshold": 5.0,
       "sample": [],
-      "scanned_price_rows": 1045424
+      "scanned_price_rows": 1048579
     },
     "rebalance_anchor_date": "2026-06-29",
     "rebalance_every_n_weeks": 4,
@@ -290,7 +290,7 @@
     "trail_max_pct": 0.35,
     "trail_min_pct": 0.2
   },
-  "exported_at": "2026-12-04T23:17:01+00:00",
+  "exported_at": "2026-12-06T23:25:37+00:00",
   "live_tickers": {
     "filename": "live_tickers.json",
     "latest_price_date": "2026-12-04",
@@ -315,7 +315,7 @@
         "total_return_pct": -67.5608
       }
     },
-    "generated_at": "2026-12-04T23:17:00+00:00",
+    "generated_at": "2026-12-06T23:25:36+00:00",
     "nominal": {
       "alpha_pct": -75.6537,
       "benchmark_return_pct": 396.1654,
@@ -338,8 +338,8 @@
   "snapshot": {
     "compression": "gzip",
     "filename": "mobile_snapshot.db.gz",
-    "sha256": "db975157eb1474a318c773901bf110d32cfe86a3f5edcb640a36441fec072a20",
-    "size_bytes": 10189097,
+    "sha256": "055644d5cc027284ab5771191f389b1728901a633cd638c4b17c8a8275764bdc",
+    "size_bytes": 10151754,
     "url": "https://raw.githubusercontent.com/Somethinglikeu-hub/MobileInv-feed/gh-pages/mobile_snapshot.db.gz"
   },
   "snapshot_version": 13

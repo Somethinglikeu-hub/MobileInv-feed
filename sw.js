@@ -1,17 +1,17 @@
-const CACHE_NAME = 'bist-picker-shell-v26';
+const CACHE_NAME = 'bist-picker-shell-v27';
 const APP_SHELL = [
   './',
   './index.html',
-  './index.css?v=26',
-  './app.js?v=26',
-  './portfolio-costs.js?v=26',
-  './manifest.webmanifest?v=26',
+  './index.css?v=27',
+  './app.js?v=27',
+  './portfolio-costs.js?v=27',
+  './manifest.webmanifest?v=27',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './vendor/pako.min.js?v=26',
-  './vendor/sql-wasm.js?v=26',
-  './vendor/sql-wasm.wasm?v=26',
-  './vendor/apexcharts.min.js?v=26'
+  './vendor/pako.min.js?v=27',
+  './vendor/sql-wasm.js?v=27',
+  './vendor/sql-wasm.wasm?v=27',
+  './vendor/apexcharts.min.js?v=27'
 ];
 
 self.addEventListener('install', (e) => {
@@ -32,7 +32,7 @@ self.addEventListener('activate', (e) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME) {
+          if (key.startsWith('bist-picker-shell-') && key !== CACHE_NAME) {
             console.log('[Service Worker] Removing old cache:', key);
             return caches.delete(key);
           }
@@ -55,7 +55,7 @@ self.addEventListener('fetch', (e) => {
 
   // Snapshot metadata and database content must always be checked online.
   // The application itself falls back to the last IndexedDB snapshot offline.
-  if (url.pathname.includes('mobile_snapshot.db.gz') || url.pathname.includes('manifest.json')) {
+  if (url.pathname.endsWith('/live_prices.json') || url.pathname.includes('mobile_snapshot.db.gz') || url.pathname.includes('manifest.json')) {
     e.respondWith(fetch(e.request, { cache: 'no-store' }));
     return;
   }

@@ -290,7 +290,7 @@
     "trail_max_pct": 0.35,
     "trail_min_pct": 0.2
   },
-  "exported_at": "2026-12-15T02:00:46+00:00",
+  "exported_at": "2026-12-15T06:08:50+00:00",
   "live_tickers": {
     "filename": "live_tickers.json",
     "latest_price_date": "2026-12-14",
@@ -305,9 +305,9 @@
         "total_return_pct": -68.9304
       },
       "gram_gold": {
-        "cagr_pct": -21.9924,
-        "max_drawdown_pct": -88.5881,
-        "total_return_pct": -88.5881
+        "cagr_pct": -21.9813,
+        "max_drawdown_pct": -88.5738,
+        "total_return_pct": -88.5738
       },
       "usd": {
         "cagr_pct": -12.2191,
@@ -315,7 +315,7 @@
         "total_return_pct": -67.9845
       }
     },
-    "generated_at": "2026-12-15T02:00:45+00:00",
+    "generated_at": "2026-12-15T06:08:49+00:00",
     "nominal": {
       "alpha_pct": -70.0647,
       "benchmark_return_pct": 388.415,
@@ -338,8 +338,8 @@
   "snapshot": {
     "compression": "gzip",
     "filename": "mobile_snapshot.db.gz",
-    "sha256": "93ef35e72c6e04c854c62db55b70e37fadc12f32a59a8aac004df1095f313f9a",
-    "size_bytes": 10164542,
+    "sha256": "e05dbdaf2ccede9fc088241f09403e95eb054733b2e92d7c65c27ddb11536992",
+    "size_bytes": 10164469,
     "url": "https://raw.githubusercontent.com/Somethinglikeu-hub/MobileInv-feed/gh-pages/mobile_snapshot.db.gz"
   },
   "snapshot_version": 13

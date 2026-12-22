@@ -1,17 +1,17 @@
-const CACHE_NAME = 'bist-picker-shell-v27';
+const CACHE_NAME = 'bist-picker-shell-v28';
 const APP_SHELL = [
   './',
   './index.html',
-  './index.css?v=27',
-  './app.js?v=27',
-  './portfolio-costs.js?v=27',
-  './manifest.webmanifest?v=27',
+  './index.css?v=28',
+  './app.js?v=28',
+  './portfolio-costs.js?v=28',
+  './manifest.webmanifest?v=28',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './vendor/pako.min.js?v=27',
-  './vendor/sql-wasm.js?v=27',
-  './vendor/sql-wasm.wasm?v=27',
-  './vendor/apexcharts.min.js?v=27'
+  './vendor/pako.min.js?v=28',
+  './vendor/sql-wasm.js?v=28',
+  './vendor/sql-wasm.wasm?v=28',
+  './vendor/apexcharts.min.js?v=28'
 ];
 
 self.addEventListener('install', (e) => {

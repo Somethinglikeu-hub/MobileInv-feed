@@ -97,6 +97,7 @@ needs("bist.js", ["cost-buy", "cost-sell", "Komisyon düşülmedi", "Nakitte dur
 needs("bist.js", ["audit.start_date", "audit.end_date", "cpi_real", "usd", "gram_gold", "max_drawdown_pct", "Gerçek işlem değil"],
   "The simulation must show its period, inflation, dollar, gold, costs and worst fall.");
 needs("us.js", ["Bu listenin bir fondan iyi olduğu kanıtlanmadı", "bench_cagr", "Gerçek işlem değil"], "The US list must stand next to the plain fund.");
+needs("us.js", ["Bu bir yorum, yanılabilir", "tarihli yorum, yanılabilir"], "A note by Claude must say that it is an opinion.");
 needs("bist.js", ["Yatırım tavsiyesi değildir"], "The disclaimer is missing.");
 
 console.log("PWA static checks passed.");

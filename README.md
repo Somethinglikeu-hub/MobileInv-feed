@@ -28,7 +28,8 @@ ABD aracı (Us-Stock-Picker)                     ▼
   içindedir.
 - Live feed yoksa PWA son işlem/snapshot fiyatına düşer ve kaynağı etiketler.
 - `us-data` dalında `us.json` listeyi, sıralamayı ve sonuçları, `us_prices.json`
-  grafik fiyatlarını taşır. İkisini ABD aracı `python main.py live` ile yazar.
+  grafik fiyatlarını taşır. İkisini ABD aracı `python main.py --mode live` ile
+  yazar. Claude'un hisse notları da `us.json` içindedir (`review`).
   Dosyalar yoksa ABD tarafı "veri henüz yayınlanmadı" der, BIST tarafı etkilenmez.
 - Quote zamanı, model tarihi ve son kapanış tarihi birbirinin yerine kullanılmaz.
 - History/performance yalnız backend snapshot sözleşmesinden okunur; sabit veya

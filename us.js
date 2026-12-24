@@ -24,7 +24,7 @@ const US_FUNDS = [
   ['FACTOR_MIX', 'Üç hazır faktör fonu'], ['UNIVERSE_EW', 'Aynı 1000 şirketin hepsi'], ['BIL', 'Kısa vadeli hazine bonosu'],
 ];
 
-/** "auditor changed (2026-03-20); listing notice (2026-01-07)" */
+/** Text in us.json: "auditor changed (2026-03-20); listing notice (2026-01-07)" */
 function usFlags(text) {
   return String(text || '').split('; ').filter(Boolean).map(item => {
     const [, name, day] = /^(.*?)(?: \((\d{4}-\d{2}-\d{2})\))?$/.exec(item);
@@ -32,10 +32,16 @@ function usFlags(text) {
   });
 }
 
+/** Claude's reading of the list is about one day. A warning that came later must not hide behind it. */
+function usUnread(item) {
+  const { day, notes = {} } = us.data.review || {};
+  return !notes[item.t] || item.flags.split('; ').some(text => !(/\((.+)\)$/.exec(text)?.[1] <= day));
+}
+
 const usDay = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
 
 async function loadUs() {
-  us.status = us.data ? 'ready' : 'loading';
+  if (us.status !== 'missing') us.status = us.data ? 'ready' : 'loading';
   try {
     const response = await fetch(`${US_DATA}/us.json`, { cache: 'no-cache' });
     if (response.status === 404) { us.status = 'missing'; return; }
@@ -45,7 +51,7 @@ async function loadUs() {
     const held = new Map(data.holdings.map(item => [item.t, item]));
     us.stocks = data.stocks.rows.map(row => {
       const stock = Object.fromEntries(data.stocks.cols.map((name, i) => [name, row[i]]));
-      return { ...stock, ...held.get(stock.t), key: searchKey(`${stock.t} ${stock.name}`) };
+      return { ...stock, ...held.get(stock.t), read: data.review?.notes[stock.t], key: searchKey(`${stock.t} ${stock.name}`) };
     });
     us.find = new Map(us.stocks.map(stock => [stock.t, stock]));
     if (us.data && us.data.prices_to !== data.prices_to) us.prices = null;
@@ -98,7 +104,7 @@ function usToday(tradesLeft) {
 
 function usHolding(stock) {
   return html`<li><button class="holding" data-do="stock" data-ticker="${stock.t}">
-    <span class="pair"><span><b>${stock.t}</b> <small>${stock.name}</small></span><b>${money(stock.price)}</b></span>
+    <span class="pair"><span><b>${stock.t}</b>${stock.read && stock.read.verdict !== 'keep' && html` <em class="held">uyarı</em>`} <small>${stock.name}</small></span><b>${money(stock.price)}</b></span>
     <span class="pair"><small>1 ayda ${move(stock.m1)}</small>
       <small>${stock.since ? html`Girişten beri ${move(stock.ret)}` : 'Alınacak'}</small></span>
     ${rankScale(stock.rank, us.data.rules.hold_rank)}
@@ -110,12 +116,24 @@ function usTickers(items) {
     ? html`<button class="link" data-do="stock" data-ticker="${item.t}">${item.t}</button>` : item.t}`) : 'yok';
 }
 
+function usReading(holdings) {
+  const { day, notes } = us.data.review;
+  const [struck, warned] = ['strike', 'warn'].map(verdict => holdings.filter(item => item.read?.verdict === verdict));
+  return html`<section class="panel"><h2>Claude listeyi okudu</h2>
+    <p>${longDay(day)} günü ${holdings.length} şirketin rakamlarına ve haberlerine baktı.
+      ${struck.length ? html`Listeden çıkarılmalı dedikleri: ${usTickers(struck)}.` : 'Listeden çıkarılması gereken şirket görmedi.'}
+      ${warned.length > 0 && `${warned.length} şirkette uyarısı var.`}</p>
+    <ul class="plain-list">${notes['*'] && html`<li>${notes['*'].note}</li>`}
+      ${[...struck, ...warned].map(item => html`<li>${usTickers([item])} ${item.read.note}</li>`)}</ul>
+    <p class="hint">Bu bir yorum, yanılabilir. Model buna göre alıp satmaz. Her hissenin notu kendi sayfasında.</p></section>`;
+}
+
 function usPortfolio() {
   const { trade, next_trade: next, rules, sold, test, record } = us.data;
   const today = usDay.format(Date.now());
   const holdings = usHoldings().sort((a, b) => (a.rank || 9999) - (b.rank || 9999));
   const [bought, kept] = [holdings.filter(item => item.action === 'BUY'), holdings.filter(item => item.action !== 'BUY')];
-  const flagged = holdings.filter(item => item.flags);
+  const flagged = holdings.filter(item => item.flags && usUnread(item));
   const falling = holdings.filter(item => !item.rank || item.rank > rules.hold_rank);
   const trades = openTrades(trade, today,
     sold.map(item => ({ id: item.t, ticker: item.t, words: item.name, side: '' })),
@@ -142,6 +160,7 @@ function usPortfolio() {
       <ul class="rows">${holdings.map(usHolding)}</ul>
     </section>
 
+    ${us.data.review && usReading(holdings)}
     ${flagged.length > 0 && html`<section class="panel"><h2>Şirket bildirimlerinde dikkat</h2>
       <ul class="plain-list">${flagged.map(item => html`<li><button class="link" data-do="stock" data-ticker="${item.t}">${item.t}</button> ${usFlags(item.flags).join('. ')}.</li>`)}</ul>
       <p class="hint">Son bir yılın SEC bildirimlerinden. Okuman için bir işaret, model bunlara göre satmaz.</p></section>`}
@@ -214,6 +233,9 @@ function usStock(ticker) {
           : 'Şu an ilk 1000 şirket arasında değil, bir sonraki yenilemede satılır.'}</p>
         ${rankScale(item.rank, rules.hold_rank)}
       </section>
+      ${item.read && html`<section class="panel"><h3>Claude’un notu</h3>
+        <p>${item.read.note}</p>
+        <p class="hint">${longDay(us.data.review.day)} tarihli yorum, yanılabilir. Kaynak: <a href="${item.read.source}" target="_blank" rel="noopener noreferrer">${new URL(item.read.source).hostname.replace('www.', '')}</a></p></section>`}
       <section class="panel">${!us.prices ? html`<p class="empty">Grafik yükleniyor</p>`
         : us.prices.failed ? html`<p class="empty">Grafik için bağlantı gerekiyor.</p>`
           : priceChart(usSeries(ticker), { mark: item.since, note: `Temettü dahil.${item.since ? ' Nokta, modelin girdiği gün.' : ''}` })}</section>
@@ -303,7 +325,7 @@ function usInfo() {
       <li><b>Üç ayda bir işlem yap.</b> Liste Şubat, Mayıs, Ağustos ve Kasım’ın son işlem günü kapanışından sonra yenilenir, ertesi işlem günü alınıp satılır.</li>
       <li><b>Parayı ${rules.size} hisseye eşit böl.</b> “Paramı dağıt” her birine düşen tutarı hesaplar.</li>
       <li><b>Arada bir şey yapma.</b> Zarar-kes veya hedef yok. Hisse, yenileme günü ilk ${rules.hold_rank} içindeyse kalır.</li>
-      <li><b>Bildirim uyarılarını oku.</b> Model onlara bakmaz, sen bakabilirsin.</li>
+      <li><b>Notları ve uyarıları oku.</b> Claude her yeni listede hesabın göremediği şeyleri yazar. Model onlara göre alıp satmaz, karar senin.</li>
     </ol></section>
     <section class="panel"><h2>Model nasıl seçiyor?</h2>${facts([
       ['Baktığı şirketler', `finans dışındaki en büyük ${num(rules.universe)}`],
@@ -351,7 +373,7 @@ MARKETS.us = {
     if (!reached && us.data) return toast('Bağlantı kurulamadı. Kayıtlı veri gösteriliyor.');
     await loadUs();
     renderPage();
-    toast(!us.data ? 'ABD verisi alınamadı.' : us.data.generated === before ? `Veri güncel: ${longDay(us.data.prices_to)} kapanışı.` : 'Yeni veri yüklendi.');
+    toast(us.status === 'missing' ? 'ABD verisi henüz yayınlanmadı.' : !us.data ? 'ABD verisi alınamadı.' : us.data.generated === before ? `Veri güncel: ${longDay(us.data.prices_to)} kapanışı.` : 'Yeni veri yüklendi.');
   },
   budget() {
     const days = daysBetweenIsoDates(usDay.format(Date.now()), us.data.next_trade);

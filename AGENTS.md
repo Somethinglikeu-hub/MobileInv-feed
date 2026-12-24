@@ -22,7 +22,7 @@ Eski dated handoff/progress belgelerini güncel talimat olarak kullanma.
 - `live-data` branch'indeki `live_prices.json` snapshot'tan bağımsız canlıya
   yakın fiyat kaynağıdır.
 - `us-data` dalındaki `us.json` ve `us_prices.json` ABD aracının çıktısıdır
-  (`python main.py live`). Repo public'tir: ABD listesini linki bilen herkes görür.
+  (`python main.py --mode live`). Repo public'tir: ABD listesini linki bilen herkes görür.
 - `snapshot_date`, `exported_at`, `latest_price_date` ve quote zamanı ayrıdır.
 - `manifest.json` ve snapshot backend tarafından üretilir; UI işi sırasında
   elle finansal veri/performans seed etme.

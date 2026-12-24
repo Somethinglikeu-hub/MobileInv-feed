@@ -570,7 +570,8 @@ function buildWeeklyPerformanceRecords(dbPositions, livePrices) {
     // from the legacy cohort reconstruction so history doesn't lose them.
     const firstMarkDate = marks[0].cycle_date;
     const markRecords = buildCycleMarkRecords(marks, dbPositions, livePrices);
-    const legacyRecords = buildLegacyCohortRecords(dbPositions, livePrices)
+    const legacyRecords = buildLegacyCohortRecords(dbPositions, livePrices,
+      marks.filter(mark => mark.cycle_date === firstMarkDate))
       .filter(rec => rec.weekStartDate < firstMarkDate && rec.isCompleted);
     return [...legacyRecords, ...markRecords]
       .sort((a, b) => a.weekStartDate.localeCompare(b.weekStartDate));
@@ -733,8 +734,12 @@ function buildCycleMarkRecords(marks, dbPositions, livePrices) {
   return records.sort((a, b) => a.weekStartDate.localeCompare(b.weekStartDate));
 }
 
-function buildLegacyCohortRecords(dbPositions, livePrices) {
+function buildLegacyCohortRecords(dbPositions, livePrices, firstMarks = []) {
   const todayDate = localIsoDate();
+  // From the first mark on, the marks carry the record. A stock that the last cohort still held on
+  // that day leaves the cohort at the price of its mark, otherwise the weeks after it count twice.
+  const handover = firstMarks[0]?.cycle_date;
+  const handoverPrices = new Map(firstMarks.map(mark => [mark.ticker, mark.ref_price]));
   const completedRows = queryAll(`
     SELECT * FROM portfolio_history
     WHERE selection_date >= :startDate
@@ -771,10 +776,15 @@ function buildLegacyCohortRecords(dbPositions, livePrices) {
 
   const records = [];
   cohorts.forEach((rows, startDate) => {
+    const carriedOver = row => Boolean(handover && startDate < handover && row.exit_date > handover);
     const stockRecords = rows
       .filter(row => row.entry_price > 0 && row.exit_price != null)
       .map(row => {
-        const result = modelPositionResult(row, row.exit_price);
+        const carried = carriedOver(row);
+        const price = carried
+          ? handoverPrices.get(row.ticker) ?? getPriceOnOrBefore(row.ticker, handover)
+          : row.exit_price;
+        const result = modelPositionResult(row, price, { includeSellCost: !carried });
         return {
           ticker: row.ticker,
           entryPrice: result.entryPrice,
@@ -785,7 +795,7 @@ function buildLegacyCohortRecords(dbPositions, livePrices) {
       .filter(row => row.returnPct != null);
     if (stockRecords.length === 0) return;
 
-    const endDate = rows.map(row => row.exit_date).sort().pop();
+    const endDate = rows.map(row => (carriedOver(row) ? handover : row.exit_date)).sort().pop();
     const bistStart = getPriceOnOrBefore('XU100', startDate);
     const bistEnd = getPriceOnOrBefore('XU100', endDate);
     if (!(bistStart > 0) || bistEnd == null) return;
@@ -941,21 +951,12 @@ function readPriceDataState() {
 }
 
 function getBenchmarkEndPrice(endDate) {
-  const nearLive = getQuoteStatus('XU100').label !== 'SNAPSHOT';
   const liveBenchmark = finiteNumber(window.livePrices.XU100, 0);
-  if (nearLive && liveBenchmark > 0) return liveBenchmark;
+  if (getQuoteStatus('XU100').kind !== 'close' && liveBenchmark > 0) return liveBenchmark;
   return getPriceOnOrBefore('XU100', endDate);
 }
 
 const watchKey = 'bist_picker_watch_v1';
-
-function readWatchlist() {
-  try {
-    const values = JSON.parse(localStorage.getItem(watchKey));
-    if (Array.isArray(values)) return new Set(values.filter(t => typeof t === 'string'));
-  } catch { /* storage may be disabled */ }
-  return new Set();
-}
 
 function searchKey(text) {
   return String(text || '').replace(/ı/g, 'i').normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
@@ -974,51 +975,80 @@ function localIsoDate(value = new Date()) {
   return marketDay.format(value);
 }
 
-function tradeDoneKey(rotationDate) { return `bp_trade_done_${rotationDate}`; }
-
-function loadTradeDone(rotationDate) {
-  try { return new Set(JSON.parse(localStorage.getItem(tradeDoneKey(rotationDate)) || '[]')); }
-  catch { return new Set(); }
-}
-
-function loadTradeDone(rotationDate) {
-  try { return new Set(JSON.parse(localStorage.getItem(tradeDoneKey(rotationDate)) || '[]')); }
-  catch { return new Set(); }
-}
-
-function saveTradeDone(rotationDate, doneSet) {
-  try { localStorage.setItem(tradeDoneKey(rotationDate), JSON.stringify([...doneSet])); } catch { /* quota */ }
-}
-
 // --- What the screens show about BIST ---
+
+const FINANCE_TYPES = ['BANK', 'FINANCIAL', 'HOLDING', 'REIT', 'INSURANCE'];
+const BLOCKERS = [
+  [/^Data-Unscorable/, 'Mali verisi yetersiz, puanlanamıyor'],
+  [/^Risk tier/, 'Risk sınıfı yüksek'],
+  [/^Halka aciklik </, 'Halka açıklığı %25’in altında'],
+  [/^Halka aciklik verisi/, 'Halka açıklık oranı bilinmiyor'],
+  [/^Son donem zarar/, 'Son dönemde zarar etti'],
+  [/^Likidite/, 'Günlük işlem hacmi çok düşük'],
+  [/^Piotroski/, 'Bilanço sağlığı zayıf'],
+  [/^Veri kapsami/, 'Mali verisi eksik'],
+];
+
+/**
+ * Why the model does not buy this company, or null when it can. Mirrors the backend's universe:
+ * core companies, plus the finance group under its own limits.
+ */
+function buyBlocker(row) {
+  if (row.alpha_core_eligible) return null;
+  if (!FINANCE_TYPES.includes(row.type)) {
+    if (row.type === 'SPORT') return 'Spor kulüpleri alınmıyor';
+    const known = BLOCKERS.find(([pattern]) => pattern.test(row.alpha_primary_blocker || ''));
+    return known ? known[1] : 'Modelin alım şartlarını karşılamıyor';
+  }
+  const float = mixedScalePercent(row.free_float_pct);
+  if (row.ranking_score == null) return 'Mali verisi yetersiz, puanlanamıyor';
+  if (row.risk === 'HIGH') return 'Risk sınıfı yüksek';
+  if (float == null) return 'Halka açıklık oranı bilinmiyor';
+  if (float < 25) return 'Halka açıklığı %25’in altında';
+  if (!(row.data_completeness >= 60)) return 'Mali verisi eksik';
+  if (!(row.avg_volume_try >= 50e6)) return 'Günlük işlem hacmi çok düşük';
+  return null;
+}
+
+/** Some free-float values are stored as a fraction. */
+function mixedScalePercent(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed)) return null;
+  return Math.abs(parsed) <= 1 ? parsed * 100 : parsed;
+}
 
 let bistStocksCache;
 /** Every active company with its scores, last close and last daily change. Read once per snapshot. */
 function getBistStocks() {
   if (bistStocksCache) return bistStocksCache;
-  const closes = new Map();
+  const last = new Map();
+  // The two newest closes of each company, on today's share count.
   for (const row of queryAll(`
-    SELECT s.company_id AS id,
-      (SELECT close FROM price_history_730d p WHERE p.company_id = s.company_id AND close > 0
-       ORDER BY date DESC LIMIT 1) AS last,
-      (SELECT close FROM price_history_730d p WHERE p.company_id = s.company_id AND close > 0
-       ORDER BY date DESC LIMIT 1 OFFSET 1) AS previous
-    FROM scoring_latest s WHERE s.is_active = 1`)) closes.set(row.id, row);
-  const rows = queryAll('SELECT * FROM scoring_latest WHERE is_active = 1 ORDER BY ranking_score DESC');
+    SELECT company_id AS id, date, COALESCE(adjusted_close, close) AS close FROM price_history_730d
+    WHERE close > 0 AND date >= (SELECT date(MAX(date), '-30 days') FROM price_history_730d)
+    ORDER BY company_id, date DESC`)) {
+    if (!last.has(row.id)) last.set(row.id, []);
+    if (last.get(row.id).length < 2) last.get(row.id).push(row);
+  }
   let place = 0;
-  bistStocksCache = rows.map(row => {
-    const { last, previous } = closes.get(row.company_id) || {};
-    const change = last > 0 && previous > 0 ? last / previous - 1 : null;
-    return {
-      ...row,
-      place: row.ranking_score == null ? null : ++place,
-      close: last ?? null,
-      // A step beyond the exchange's 10% limit is a bonus issue or a bad print, not a price move.
-      change: change != null && Math.abs(change) < 0.15 ? change : null,
-      flags: parseQualityFlags(row.quality_flags_json),
-      key: searchKey(`${row.ticker} ${row.name || ''}`),
-    };
-  });
+  const held = new Set(queryAll('SELECT ticker FROM open_positions').map(pos => pos.ticker));
+  bistStocksCache = queryAll('SELECT * FROM scoring_latest WHERE is_active = 1 ORDER BY ranking_score DESC')
+    .map(row => {
+      const [now, before] = last.get(row.company_id) || [];
+      const blocker = buyBlocker(row);
+      return {
+        ...row,
+        blocker,
+        held: held.has(row.ticker),
+        place: blocker ? null : ++place,
+        close: now?.close ?? null,
+        closeDate: now?.date ?? null,
+        change: before ? now.close / before.close - 1 : null,
+        flags: parseQualityFlags(row.quality_flags_json),
+        key: searchKey(`${row.ticker} ${row.name || ''}`),
+      };
+    });
   return bistStocksCache;
 }
 
@@ -1033,13 +1063,9 @@ function getBistPositions() {
     const planned = Boolean(pos.selection_date && pricedThrough && pos.selection_date > pricedThrough);
     const stop = finiteNumber(pos.stop_loss_price, 0) > 0 ? pos.stop_loss_price : null;
     const target = finiteNumber(pos.target_price, 0) > 0 ? pos.target_price : null;
-    const cycleRef = finiteNumber(pos.cycle_ref_price, 0);
     return {
-      ...pos, price, entry, stop, target, planned, quote,
+      ...pos, price, entry, stop, target, planned,
       result: !planned && entry && price ? price / entry - 1 : null,
-      periodResult: cycleRef > 0 && price && pos.cycle_ref_date <= pricedThrough
-        && pos.cycle_ref_date !== pos.selection_date ? price / cycleRef - 1 : null,
-      stopDistance: stop && price ? price / stop - 1 : null,
       stopLoss: stop && price ? 1 - stop / price : null,
       flags: parseQualityFlags(pos.quality_flags_json),
     };
@@ -1079,7 +1105,6 @@ function computeRebalanceDecisions(positions) {
   }
   // Closed by the model after the rotation: stop, target or a broken reason to hold.
   result.riskExits = exits.filter(row => row.exit_reason !== 'REBALANCE' && !onRotation.includes(row));
-  // A stock bought on the rotation day and sold since belongs to that day's purchases too.
   return result;
 }
 
@@ -1113,38 +1138,15 @@ function getBistRecord() {
 function getClosedTrades() {
   return queryAll(`
     SELECT * FROM portfolio_history
-    WHERE selection_date >= :startDate AND exit_date <= :todayDate
+    WHERE selection_date >= :startDate AND exit_date > selection_date AND exit_date <= :todayDate
     ORDER BY exit_date DESC, sort_order ASC
   `, { ':startDate': LIVE_TRACKING_START_DATE, ':todayDate': localIsoDate() });
 }
 
-/**
- * Closing prices on today's share count. The snapshot carries prices as traded, so a bonus issue looks
- * like a crash. BIST moves at most 10% a day: a larger step rescales the older prices, and a single
- * wild print that reverts the next day is dropped.
- */
-function adjustedSeries(rows) {
-  const priced = rows.filter(row => row.close > 0);
-  const broken = (a, b) => {
-    const days = Math.max(1, Math.round(daysBetweenIsoDates(a.date, b.date) * 5 / 7));
-    const ratio = b.close / a.close;
-    return ratio < 0.9 ** days * 0.95 || ratio > 1.1 ** days * 1.05;
-  };
-  const clean = priced.filter((row, i) => !(i > 0 && i < priced.length - 1
-    && broken(priced[i - 1], row) && broken(row, priced[i + 1]) && !broken(priced[i - 1], priced[i + 1])));
-  let scale = 1;
-  const out = [];
-  for (let i = clean.length - 1; i >= 0; i -= 1) {
-    if (i < clean.length - 1 && broken(clean[i], clean[i + 1])) scale *= clean[i + 1].close / clean[i].close;
-    out.push({ date: clean[i].date, close: clean[i].close * scale });
-  }
-  return out.reverse();
-}
-
+/** Closing prices on today's share count: a bonus issue is not a crash. */
 function getBistSeries(companyId) {
-  return adjustedSeries(queryAll(
-    'SELECT date, close FROM price_history_730d WHERE company_id = :id ORDER BY date ASC', { ':id': companyId }
-  ));
+  return queryAll(`SELECT date, COALESCE(adjusted_close, close) AS close FROM price_history_730d
+    WHERE company_id = :id AND close > 0 ORDER BY date ASC`, { ':id': companyId });
 }
 
 // --- Startup ---

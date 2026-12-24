@@ -1,0 +1,361 @@
+/** US market: data and screens. us.json and us_prices.json are written by the US picker. */
+
+const us = { status: 'idle', data: null, stocks: [], find: new Map(), prices: null, askedPrices: false };
+
+const US_SECTORS = {
+  'Agriculture': 'Tarım', 'Mining & Energy': 'Enerji ve maden', 'Construction': 'İnşaat',
+  'Consumer & Chemicals': 'Tüketim ve kimya', 'Pharma': 'İlaç', 'Industrial': 'Sanayi',
+  'Tech Hardware': 'Teknoloji donanımı', 'Transport Equipment': 'Taşıt üretimi',
+  'Instruments & Medical': 'Ölçüm ve tıbbi cihaz', 'Transport': 'Taşımacılık', 'Telecom & Media': 'Telekom ve medya',
+  'Utilities': 'Elektrik, su, gaz', 'Wholesale': 'Toptan ticaret', 'Retail': 'Perakende', 'Financial': 'Finans',
+  'Services': 'Hizmet', 'Software & IT': 'Yazılım',
+};
+const US_FLAGS = {
+  'bankruptcy': 'İflas başvurusu yaptı', 'debt called early': 'Borcunun erken ödenmesi istendi',
+  'listing notice': 'Borsadan uyarı aldı', 'auditor changed': 'Denetçisini değiştirdi',
+  'past financials withdrawn': 'Eski mali tablolarını geri çekti', 'late annual report': 'Yıllık raporu gecikti',
+  'late quarterly report': 'Üç aylık raporu gecikti', 'tender offer': 'Satın alma teklifi aldı',
+  'merger vote': 'Birleşme oylaması var', 'no SEC record': 'SEC kaydı bulunamadı', 'no prices any more': 'Artık fiyatı gelmiyor',
+};
+const US_FUNDS = [
+  ['SPY', 'S&P 500 fonu'], ['RSP', 'S&P 500, eşit paylı fon'], ['IWM', 'Küçük şirket fonu'],
+  ['FACTOR_MIX', 'Üç hazır faktör fonu'], ['UNIVERSE_EW', 'Aynı 1000 şirketin hepsi'], ['BIL', 'Kısa vadeli hazine bonosu'],
+];
+
+/** "auditor changed (2026-03-20); listing notice (2026-01-07)" */
+function usFlags(text) {
+  return String(text || '').split('; ').filter(Boolean).map(item => {
+    const [, name, day] = /^(.*?)(?: \((\d{4}-\d{2}-\d{2})\))?$/.exec(item);
+    return `${US_FLAGS[name] || name}${day ? `, ${fullDay(day)}` : ''}`;
+  });
+}
+
+const usDay = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
+
+async function loadUs() {
+  us.status = us.data ? 'ready' : 'loading';
+  try {
+    const response = await fetch('./us.json', { cache: 'no-cache' });
+    if (response.status === 404) { us.status = 'missing'; return; }
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (data.schema !== 1 || !data.holdings?.length || !data.stocks?.rows?.length) throw new Error('unknown layout');
+    const held = new Map(data.holdings.map(item => [item.t, item]));
+    us.stocks = data.stocks.rows.map(row => {
+      const stock = Object.fromEntries(data.stocks.cols.map((name, i) => [name, row[i]]));
+      return { ...stock, ...held.get(stock.t), key: searchKey(`${stock.t} ${stock.name}`) };
+    });
+    us.find = new Map(us.stocks.map(stock => [stock.t, stock]));
+    if (us.data && us.data.prices_to !== data.prices_to) us.prices = null;
+    us.data = data;
+    us.status = 'ready';
+  } catch (error) {
+    console.warn('[US] Data unavailable:', error);
+    us.status = us.data ? 'ready' : 'failed';
+  }
+}
+
+/** Chart prices are a separate, larger file, so the first stock that is opened asks for them. */
+async function loadUsPrices() {
+  if (us.askedPrices) return;
+  us.askedPrices = true;
+  try {
+    const response = await fetch('./us_prices.json', { cache: 'no-cache' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    us.prices = await response.json();
+  } catch (error) {
+    console.warn('[US] Chart prices unavailable:', error);
+    us.prices = { failed: true };
+    us.askedPrices = false;
+  }
+  if (sheet.render && state.market === 'us') paintSheet();
+}
+
+function usSeries(ticker) {
+  const { day, week } = us.prices;
+  const lines = day?.close[ticker] ? day : week;
+  return (lines?.close[ticker] || []).map((close, i) => ({ date: lines.dates[i], close })).filter(row => row.close != null);
+}
+
+const usHoldings = () => us.data.holdings.map(item => us.find.get(item.t));
+
+// --- Portföy ---
+
+function usToday(tradesLeft) {
+  const { trade, sold, holdings, next_signal: signal, next_trade: next } = us.data;
+  const today = usDay.format(Date.now());
+  const ahead = daysBetweenIsoDates(today, trade);
+  if (ahead >= 0) {
+    return [ahead === 0 ? 'Bugün işlem günü' : 'Yeni liste hazır',
+      `${weekDay(trade)}: ${sold.length} satış, ${holdings.filter(item => item.action === 'BUY').length} alım.`];
+  }
+  if (tradesLeft) return [`${tradesLeft} işlem kaldı`, `${longDay(trade)} yenilemesinden. Yaptıklarını aşağıda işaretle.`];
+  if (today > signal) return ['Yeni liste bekleniyor', `İşlem günü ${weekDay(next)}. Liste yayınlanınca burada görünür.`];
+  return ['Bugün işlem yok', `Liste ${weekDay(signal)} kapanışından sonra yenilenecek, ${daysBetweenIsoDates(today, signal)}\u00a0gün var.`];
+}
+
+function usHolding(stock) {
+  return html`<li><button class="holding" data-do="stock" data-ticker="${stock.t}">
+    <span class="pair"><span><b>${stock.t}</b> <small>${stock.name}</small></span><b>${money(stock.price)}</b></span>
+    <span class="pair"><small>1 ayda ${move(stock.m1)}</small>
+      <small>${stock.since ? html`Girişten beri ${move(stock.ret)}` : 'Alınacak'}</small></span>
+    ${rankScale(stock.rank, us.data.rules.hold_rank)}
+  </button></li>`;
+}
+
+function usTickers(items) {
+  return items.length ? items.map((item, i) => html`${i > 0 && ', '}${us.find.has(item.t)
+    ? html`<button class="link" data-do="stock" data-ticker="${item.t}">${item.t}</button>` : item.t}`) : 'yok';
+}
+
+function usPortfolio() {
+  const { trade, next_trade: next, rules, sold, test, record } = us.data;
+  const today = usDay.format(Date.now());
+  const holdings = usHoldings().sort((a, b) => (a.rank || 9999) - (b.rank || 9999));
+  const [bought, kept] = [holdings.filter(item => item.action === 'BUY'), holdings.filter(item => item.action !== 'BUY')];
+  const flagged = holdings.filter(item => item.flags);
+  const falling = holdings.filter(item => !item.rank || item.rank > rules.hold_rank);
+  const trades = openTrades(trade, today,
+    sold.map(item => ({ id: item.t, ticker: item.t, words: item.name, side: '' })),
+    bought.map(item => ({ id: item.t, ticker: item.t, words: item.name, side: buySide(item.t, item.price) })));
+  const [title, words] = usToday(trades.left);
+  const fund = test.vs.SPY;
+  return html`
+    <header class="today">
+      <h1>${title}</h1>
+      <p>${words}</p>
+      ${trade <= today && ruler(trade, next, today)}
+    </header>
+    <button class="notice" data-do="tab" data-tab="sonuclar">${icon('alert')}<span><b>Bu listenin bir fondan iyi olduğu kanıtlanmadı.</b>
+      ${num(fund.years, 1)} yıllık denemede yılda ${pct(fund.own_cagr)}, S&amp;P&nbsp;500 fonu ${pct(fund.bench_cagr)}.</span></button>
+    ${trades.panel}
+
+    <section class="panel">
+      <h2>${holdings.length} hisse, eşit paylı</h2>
+      <p>${record ? html`Yayınlandığından beri ${move(record.own)}, S&amp;P&nbsp;500 fonu ${move(record.bench)}.`
+        : 'Yayınlanan listenin karnesi ilk işlem günüyle başlar.'}
+        ${falling.length > 0 && html`${falling.map(item => item.t).join(', ')} şu an ilk ${rules.hold_rank} dışında. Yenileme günü de öyleyse satılacak.`}</p>
+      ${!trades.panel && html`<div class="buttons"><button class="button strong" data-do="budget">Paramı dağıt</button></div>`}
+      <p class="gauge-key" aria-hidden="true"><span class="k-now">bugünkü sırası</span><span class="k-end">satış sınırı, ${rules.hold_rank}</span></p>
+      <ul class="rows">${holdings.map(usHolding)}</ul>
+    </section>
+
+    ${flagged.length > 0 && html`<section class="panel"><h2>Şirket bildirimlerinde dikkat</h2>
+      <ul class="plain-list">${flagged.map(item => html`<li><button class="link" data-do="stock" data-ticker="${item.t}">${item.t}</button> ${usFlags(item.flags).join('. ')}.</li>`)}</ul>
+      <p class="hint">Son bir yılın SEC bildirimlerinden. Okuman için bir işaret, model bunlara göre satmaz.</p></section>`}
+
+    ${!trades.panel && html`<section class="panel"><h2>${longDay(trade)} yenilemesi</h2>
+      ${facts([['Giren', usTickers(bought)], ['Çıkan', usTickers(sold)], ['Kalan', usTickers(kept)]])}</section>`}`;
+}
+
+// --- Hisseler ---
+
+function usList() {
+  const watched = saved.list(MARKETS.us.watchKey);
+  const { hold_rank: limit } = us.data.rules;
+  return listScreen({
+    columns: ['Sıra', `Fiyat, ${lists.us.sort === 'y1' ? '1 yılda' : '1 ayda'}`],
+    views: [
+      ['ilk50', `İlk ${limit}`, us.stocks.filter(item => item.rank && item.rank <= limit).length],
+      ['takip', 'Takip', us.stocks.filter(item => watched.has(item.t)).length],
+      ['hepsi', 'Tümü', us.stocks.length],
+    ],
+    sectors: [...new Set(us.stocks.map(item => item.sector))].map(id => [id, US_SECTORS[id] || id]).sort((a, b) => a[1].localeCompare(b[1], 'tr')),
+    sorts: [['sira', 'Model sırası'], ['m1', '1 aylık değişim'], ['y1', '1 yıllık değişim'], ['deger', 'Piyasa değeri'], ['ad', 'Kod']],
+    hint: {
+      ilk50: `En iyi 25’i alınır, eldekiler ilk ${limit} içinde kaldıkça tutulur. Aynı sektörden en çok ${us.data.rules.sector_max}.`,
+      takip: 'Bir hisseyi açıp yıldıza basınca buraya eklenir.',
+      hepsi: 'Finans dışındaki en büyük 1000 şirket.',
+    }[lists.us.view],
+  });
+}
+
+function usFilter({ view, sector, sort, query }) {
+  const start = searchKey(query).trim();
+  // A search looks at all stocks. Codes that start with the typed text come first.
+  if (start) return us.stocks.filter(item => matches(item.key, query)).sort((a, b) => b.key.startsWith(start) - a.key.startsWith(start));
+  const watched = saved.list(MARKETS.us.watchKey);
+  const limit = us.data.rules.hold_rank;
+  const rows = us.stocks.filter(item => (view === 'hepsi' || (view === 'takip' ? watched.has(item.t) : item.rank && item.rank <= limit))
+    && (!sector || item.sector === sector));
+  const by = { m1: 'm1', y1: 'y1', deger: 'mcap' }[sort];
+  if (by) rows.sort((a, b) => (b[by] ?? -9) - (a[by] ?? -9));
+  if (sort === 'ad') rows.sort((a, b) => a.t.localeCompare(b.t));
+  return rows;
+}
+
+function usRow(item) {
+  return html`<li><button class="stock" data-do="stock" data-ticker="${item.t}">
+    <span class="score ${item.rank ? '' : 'off'}">${num(item.rank)}</span>
+    <span class="who"><b>${item.t}${item.action && html` <em class="held">portföyde</em>`}</b><small>${item.name}</small></span>
+    <span class="figures"><b>${money(item.price)}</b><small>${move(lists.us.sort === 'y1' ? item.y1 : item.m1)}</small></span>
+  </button></li>`;
+}
+
+// --- One stock ---
+
+function usStock(ticker) {
+  const item = us.find.get(ticker);
+  if (!us.prices) loadUsPrices();
+  const { rules, prices_to: day } = us.data;
+  const flags = usFlags(item.flags);
+  return {
+    title: ticker,
+    note: item.name,
+    watch: ticker,
+    body: html`
+      <div class="price"><b>${money(item.price)}</b> <small>${longDay(day)} kapanışı</small></div>
+      <section class="panel stand">
+        <h3>${item.action ? item.since ? html`Portföyde, ${move(item.ret)}` : 'Alınacak' : 'Portföyde değil'}</h3>
+        <p>${item.action && item.since && `Model hesabında ${longDay(item.since)} kapanışında girdi. `}${item.rank
+          ? `Bugünkü sırası ${num(item.rank)}. ${item.action ? `İlk ${rules.hold_rank} dışına çıkarsa bir sonraki yenilemede satılır.` : `Alınmak için ilk ${rules.size} civarına girmesi gerekir.`}`
+          : 'Şu an ilk 1000 şirket arasında değil, bir sonraki yenilemede satılır.'}</p>
+        ${rankScale(item.rank, rules.hold_rank)}
+      </section>
+      <section class="panel">${!us.prices ? html`<p class="empty">Grafik yükleniyor</p>`
+        : us.prices.failed ? html`<p class="empty">Grafik için bağlantı gerekiyor.</p>`
+          : priceChart(usSeries(ticker), { mark: item.since, note: `Temettü dahil.${item.since ? ' Nokta, modelin girdiği gün.' : ''}` })}</section>
+      ${flags.length > 0 && html`<section class="panel"><h3>Şirket bildirimlerinde dikkat</h3>
+        <ul class="plain-list">${flags.map(text => html`<li>${text}</li>`)}</ul></section>`}
+      ${item.score != null && html`<section class="panel"><h3>Puanı ${num(item.score)} / 100</h3>
+        <p class="hint">80, 1000 şirketin yüzde sekseninden iyi demek. Üçü eşit ağırlıkta.</p>
+        <ul class="bars">${bar('Ucuzluk', item.value, 'Kârına ve nakit akışına göre fiyatı')}${bar('Kalite', item.quality, 'Varlıklarına göre kârı')}${bar('Fiyat gücü', item.mom, 'Son bir ay hariç geçen yılın getirisi')}</ul></section>`}
+      <section class="panel"><h3>Şirket</h3>${facts([
+        ['Sektör', US_SECTORS[item.sector] || item.sector],
+        item.mcap && ['Piyasa değeri', bigMoney(item.mcap * 1e6)],
+        ['Son 1 ay', move(item.m1)], ['Son 3 ay', move(item.m3)], ['Son 1 yıl', move(item.y1)],
+      ])}</section>
+      <p class="links"><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=${encodeURIComponent(ticker)}&amp;type=10-&amp;owner=exclude" target="_blank" rel="noopener noreferrer">SEC raporları</a>
+        <a href="https://tr.tradingview.com/symbols/${encodeURIComponent(ticker)}/" target="_blank" rel="noopener noreferrer">TradingView’de aç</a></p>`,
+  };
+}
+
+// --- Sonuçlar ---
+
+function usResults() {
+  const { test, record, published } = us.data;
+  const fund = test.vs.SPY;
+  const gap = fund.own_cagr - fund.bench_cagr;
+  const dates = test.months.map(month => `${month}-28`);
+  const years = [...new Set(test.months.map(month => month.slice(0, 4)))].map(year => {
+    const last = test.months.findLastIndex(month => month.startsWith(year));
+    const first = test.months.findIndex(month => month.startsWith(year));
+    const base = values => first ? values[first - 1] : 1;
+    return [year, test.own[last] / base(test.own) - 1, test.spy[last] / base(test.spy) - 1];
+  }).reverse();
+  const funds = US_FUNDS.filter(([id]) => test.vs[id]).map(([id, name]) => [name, test.vs[id]]);
+  const reach = Math.max(...funds.flatMap(([, item]) => [Math.abs(item.lo), Math.abs(item.hi)]));
+  const at = v => `${((v / reach + 1) * 50).toFixed(1)}%`;
+  return html`
+    <header class="today">
+      <h1>${gap < 0 ? 'Fonun gerisinde kaldı' : fund.lo > 0 ? 'Fonu geçti' : 'Fonla arasında kanıtlı fark yok'}</h1>
+      <p>${num(fund.years, 1)} yıllık denemede bu kurallar yılda ${pct(fund.own_cagr)}, S&amp;P&nbsp;500 fonu ${pct(fund.bench_cagr)} kazandırdı.</p>
+    </header>
+
+    <section class="panel"><h2>Yayınlanan listelerin karnesi</h2>
+      ${record?.nav?.dates.length > 4 ? chart('us-record', {
+        label: `Listeler ${pct(record.own, 1, true)}, S&P 500 fonu ${pct(record.bench, 1, true)}`,
+        dates: record.nav.dates,
+        series: [{ values: record.nav.own.map(v => v - 1), tone: 'own' }, { values: record.nav.bench.map(v => v - 1), tone: 'other' }],
+        format: (v, digits) => pct(v, Math.max(0, digits - 2)),
+        read: i => legend([['Listeler', move(record.nav.own.at(i ?? -1) - 1), 'own'], ['S&P 500 fonu', move(record.nav.bench.at(i ?? -1) - 1), 'other']]),
+      }) : record ? html`<p>${sinceDay(record.since)} listeler ${move(record.own)}, S&amp;P&nbsp;500 fonu ${move(record.bench)}.</p>`
+        : html`<p>İlk liste ${published ? fullDay(published) : ''} günü yayınlandı. Karne bir sonraki işlem gününün kapanışıyla başlar.</p>`}
+      <p class="hint">Sonradan değiştirilemeyen tek kanıt bu: her liste yayınlandığı gün tarihiyle kaydedilir.</p>
+    </section>
+
+    <section class="panel"><h2>1 dolar ne oldu?</h2>
+      ${chart('us-test', {
+        label: `2012’den beri 1 dolar kurallarla ${num(test.own.at(-1), 1)}, S&P 500 fonuyla ${num(test.spy.at(-1), 1)} dolar oldu`,
+        dates, log: true, height: 240, format: v => `$${num(v)}`,
+        series: [{ values: test.own, tone: 'own' }, { values: test.spy, tone: 'other' }],
+        read: i => legend([['Kurallar', `$${num(test.own.at(i ?? -1), 2)}`, 'own'], ['S&P 500 fonu', `$${num(test.spy.at(i ?? -1), 2)}`, 'other']]),
+        when: i => `${MONTHS[Number(test.months[i].slice(5)) - 1]} ${test.months[i].slice(0, 4)}`,
+      })}
+      ${facts([
+        ['Yolda en derin düşüş', move(test.stats.maxdd, 0), `fon ${pct(fund.bench_maxdd, 0)}`],
+        ['Al-sat maliyeti binde 5 olsaydı', `yılda ${pct(test.cost_cagr['50'])}`],
+      ])}
+      <p class="hint">Gerçek işlem değil: kurallar eski raporlara ve fiyatlara uygulandı. İflas eden veya satın alınan şirketlerin çoğu veride yok, bu da sonucu olduğundan iyi gösterir. Vergi ve kur dahil değil.</p>
+    </section>
+
+    <section class="panel"><h2>Başka ne alınabilirdi?</h2>
+      <p>Nokta yıllık fark, çubuk olası aralığı. Çubuk ortadaki çizgiyi kesiyorsa fark şans olabilir. Çizginin sağı kuralların lehine.</p>
+      <ul class="ranges-list">${funds.map(([name, item]) => html`<li><span>${name}</span>${move(item.excess)}
+        <span class="interval" role="img" aria-label="${pct(item.lo, 0, true)} ile ${pct(item.hi, 0, true)} arası"><i style="left:${at(item.lo)};right:${`${(100 - parseFloat(at(item.hi))).toFixed(1)}%`}"></i><b style="left:${at(item.excess)}"></b></span></li>`)}</ul>
+    </section>
+
+    <section class="panel"><h2>Yıl yıl</h2>
+      <p class="columns"><span>Yıl</span><span>Kurallar</span><span>S&amp;P&nbsp;500</span></p>
+      <ul class="table">${years.map(([year, own, spy]) => html`<li><span>${year}</span>${move(own, 0)}${move(spy, 0)}</li>`)}</ul>
+    </section>`;
+}
+
+// --- Bilgi ---
+
+function usInfo() {
+  const { rules, prices_to: prices, signal, published, generated, next_signal: next, next_trade: trade } = us.data;
+  return html`
+    <header class="today"><h1>Nasıl kullanılır?</h1></header>
+    <section class="panel"><ol class="how">
+      <li><b>Üç ayda bir işlem yap.</b> Liste Şubat, Mayıs, Ağustos ve Kasım’ın son işlem günü kapanışından sonra yenilenir, ertesi işlem günü alınıp satılır.</li>
+      <li><b>Parayı ${rules.size} hisseye eşit böl.</b> “Paramı dağıt” her birine düşen tutarı hesaplar.</li>
+      <li><b>Arada bir şey yapma.</b> Zarar-kes veya hedef yok. Hisse, yenileme günü ilk ${rules.hold_rank} içindeyse kalır.</li>
+      <li><b>Bildirim uyarılarını oku.</b> Model onlara bakmaz, sen bakabilirsin.</li>
+    </ol></section>
+    <section class="panel"><h2>Model nasıl seçiyor?</h2>${facts([
+      ['Baktığı şirketler', `finans dışındaki en büyük ${num(rules.universe)}`],
+      ['Portföy', `${rules.size} hisse, eşit pay`],
+      ['Aynı sektörden', `en çok ${rules.sector_max}`],
+      ['En düşük fiyat', `$${num(rules.min_price)}`],
+      ['Bakılan şeyler', 'ucuzluk, kalite, fiyat gücü'],
+    ])}</section>
+    <section class="panel"><h2>Veri</h2>${facts([
+      ['Son kapanış', fullDay(prices)], ['Son liste', fullDay(signal)], published && ['Listenin yayını', fullDay(published)],
+      ['Dosyanın tarihi', fullDay(generated)], ['Sıradaki liste', fullDay(next)], ['Sıradaki işlem günü', fullDay(trade)],
+    ])}<p class="hint">Mali veriler şirketlerin SEC’e verdiği raporlardan, fiyatlar Yahoo Finance’ten.</p></section>
+    <section class="panel"><h2>Ayarlar</h2>${themeSetting()}</section>
+    ${disclaimer()}`;
+}
+
+function usWaiting() {
+  if (us.status === 'missing') {
+    return html`<div class="blank"><h1>ABD verisi henüz yayınlanmadı</h1><p>Yayınlandığında bu sayfa kendiliğinden dolar. BIST tarafı çalışmaya devam ediyor.</p></div>`;
+  }
+  if (us.status === 'failed') {
+    return html`<div class="blank"><h1>ABD verisi alınamadı</h1><p>Bağlantını kontrol edip yeniden dene.</p><button class="button strong" data-do="refresh">Yeniden dene</button></div>`;
+  }
+  return html`<div class="blank"><p>ABD verisi yükleniyor</p></div>`;
+}
+
+MARKETS.us = {
+  watchKey: 'bp_watch_us_v1',
+  ready: () => Boolean(us.data),
+  waiting: usWaiting,
+  open() {
+    if (!us.data && us.status !== 'loading') loadUs().then(renderPage);
+  },
+  freshness: () => `${longDay(us.data.prices_to)} kapanışı`,
+  screens: { portfoy: usPortfolio, hisseler: usList, sonuclar: usResults, bilgi: usInfo },
+  sheets: {},
+  stock: usStock,
+  filter: usFilter,
+  row: usRow,
+  async refresh() {
+    const before = us.data?.generated;
+    toast('Bakılıyor');
+    await loadUs();
+    renderPage();
+    toast(!us.data ? 'ABD verisi alınamadı.' : us.data.generated === before ? `Veri güncel: ${longDay(us.data.prices_to)} kapanışı.` : 'Yeni veri yüklendi.');
+  },
+  budget() {
+    const days = daysBetweenIsoDates(usDay.format(Date.now()), us.data.next_trade);
+    return {
+      share: 1,
+      size: us.data.rules.size,
+      items: usHoldings().filter(item => item.price).map(item => ({ ticker: item.t, price: item.price })),
+      fractional: true,
+      note: `Model portföyünü son kapanış fiyatıyla kurmak için.${days > 0 ? ` Liste ${days} gün sonra değişecek.` : ''}`,
+    };
+  },
+};

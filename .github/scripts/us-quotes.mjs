@@ -2,6 +2,7 @@
 // node us-quotes.mjs <folder with us.json>   writes us_quotes.json there, or nothing when no newer price exists.
 //
 // us.json is the last full run of the US tool. Its prices end at `prices_to`. This file carries them on:
+//   closed  true when the prices are those of a close
 //   quotes  price now and close of the day before, for each stock of us.json
 //   growth  what one dollar became since `prices_to`, dividends included, for the holdings and SPY
 //   record  the record of the published lists, by the rules of record() and simulate() in the US tool
@@ -47,8 +48,10 @@ async function history(ticker, base) {
   const result = answer?.chart.result?.[0];
   if (!result?.timestamp) return null;
   const closes = result.indicators.adjclose[0].adjclose;
+  const { regularMarketTime: time, currentTradingPeriod: { regular } } = result.meta;
   return {
-    time: result.meta.regularMarketTime,
+    time,
+    closed: time >= regular.end || time < regular.start,
     days: new Map(result.timestamp.map((time, i) => [dayOf(time), closes[i]]).filter(([, close]) => close > 0)),
   };
 }
@@ -121,7 +124,7 @@ export async function build(data, before) {
   if (Object.keys(quotes).length < tickers.length * 0.8) {
     throw new Error(`Only ${Object.keys(quotes).length} of ${tickers.length} prices came.`);
   }
-  return { schema: 1, base, time, quotes, growth: { dates, lines: grown }, record: extendRecord(data, dates, grown) };
+  return { schema: 1, base, time, closed: fund.closed, quotes, growth: { dates, lines: grown }, record: extendRecord(data, dates, grown) };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {

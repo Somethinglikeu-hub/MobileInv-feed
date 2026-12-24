@@ -50,11 +50,12 @@ test('build: prices, a stock that did not trade, nothing new, too few prices', a
   const at = Date.parse('2026-12-24T18:00:00Z') / 1000;
   const closes = { SPY: [100, 101], A: [10, 11], B: [20, 20] };
   let known = ['SPY', 'A', 'B'];
+  let end = at;
   t.mock.method(globalThis, 'fetch', async url => {
     const { pathname, searchParams } = new URL(url);
     if (pathname.startsWith('/v8/')) {
       const adjclose = closes[pathname.split('/').at(-1)];
-      return Response.json({ chart: { result: [{ meta: { regularMarketTime: at }, timestamp: [at - 86_400, at], indicators: { adjclose: [{ adjclose }] } }] } });
+      return Response.json({ chart: { result: [{ meta: { regularMarketTime: at, currentTradingPeriod: { regular: { start: at - 12_600, end } } }, timestamp: [at - 86_400, at], indicators: { adjclose: [{ adjclose }] } }] } });
     }
     const result = searchParams.get('symbols').split(',').filter(symbol => known.includes(symbol)).map(symbol => ({
       symbol, response: [{ meta: { regularMarketPrice: closes[symbol][1], chartPreviousClose: closes[symbol][0], regularMarketTime: symbol === 'B' ? at - 86_400 : at } }],
@@ -64,12 +65,13 @@ test('build: prices, a stock that did not trade, nothing new, too few prices', a
   const data = { prices_to: '2026-12-23', published: '2026-12-24', holdings: list('A'), record: null, rules, stocks: { rows: [['A'], ['B']] } };
   const answer = await build(data, null);
   assert.deepEqual(answer, {
-    schema: 1, base: '2026-12-23', time: '2026-12-24T18:00:00.000Z',
+    schema: 1, base: '2026-12-23', time: '2026-12-24T18:00:00.000Z', closed: true,
     quotes: { SPY: [101, 100], A: [11, 10], B: [20] },
     growth: { dates: ['2026-12-23', '2026-12-24'], lines: { SPY: [1, 1.01], A: [1, 1.1] } }, record: null,
   });
   assert.equal(await build(data, answer), null);
-  assert.ok(await build(data, { ...answer, base: '2026-12-22' }));
+  end = at + 60;
+  assert.equal((await build(data, { ...answer, base: '2026-12-22' })).closed, false);
   known = ['SPY'];
   await assert.rejects(build(data, null), /Only 1 of 3/);
 });

@@ -8,6 +8,7 @@ Public GitHub Pages feed for MobileInv snapshot distribution.
 York is open. It reads `us.json` from the branch `us-data`, asks Yahoo Finance
 for the newest prices and writes `us_quotes.json` next to it. The file holds:
 
+- `time`, `closed`: when the prices were made, and whether they are a close.
 - `quotes`: the price now and the close of the day before, for each stock.
 - `growth`: what one dollar became since the last full run, for the holdings
   and the S&P 500 fund. Dividends are included.

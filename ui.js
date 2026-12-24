@@ -230,6 +230,7 @@ const lists = {
 function listScreen({ views, sectors, sorts, hint, columns }) {
   const list = lists[state.market];
   return html`
+    <h1 class="spoken">Hisseler</h1>
     <div class="search">
       ${icon('search')}
       <input id="stock-search" type="search" inputmode="search" autocomplete="off" autocapitalize="characters"

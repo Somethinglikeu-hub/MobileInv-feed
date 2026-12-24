@@ -541,6 +541,7 @@ function disclaimer() {
 
 /** Look for a newer publication. Prices are refreshed either way. */
 async function bistRefresh() {
+  if (!dbInstance) return;
   toast('Bakılıyor');
   const [manifest] = await Promise.all([fetchSnapshotManifest(), refreshLivePrices()]);
   if (!manifest) toast('Bağlantı kurulamadı. Kayıtlı veri gösteriliyor.');

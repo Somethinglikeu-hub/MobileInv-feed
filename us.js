@@ -344,6 +344,9 @@ MARKETS.us = {
   async refresh() {
     const before = us.data?.generated;
     toast('Bakılıyor');
+    // Offline the service worker answers with the copy it kept, so ask past it first.
+    const reached = await fetch('./us.json', { method: 'HEAD', cache: 'no-store' }).catch(() => null);
+    if (!reached && us.data) return toast('Bağlantı kurulamadı. Kayıtlı veri gösteriliyor.');
     await loadUs();
     renderPage();
     toast(!us.data ? 'ABD verisi alınamadı.' : us.data.generated === before ? `Veri güncel: ${longDay(us.data.prices_to)} kapanışı.` : 'Yeni veri yüklendi.');

@@ -77,6 +77,8 @@ p { text-wrap: pretty; }
 .hint { font-size: 15px; line-height: 1.4; color: var(--ink3); }
 .link { font-weight: 500; text-decoration: underline; text-decoration-color: var(--tick); text-underline-offset: 3px; }
 .empty { padding: 24px 0; color: var(--ink3); }
+/* A page name that only a screen reader needs. */
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* --- Frame --- */
 
@@ -317,7 +319,7 @@ dialog { width: 100%; max-width: none; height: calc(100dvh - env(safe-area-inset
 dialog[open] { display: flex; flex-direction: column; animation: sheet .2s ease-out; }
 dialog::backdrop { background: rgb(0 0 0 / .4); }
 @keyframes sheet { from { transform: translateY(24px); opacity: 0; } }
-dialog > header { display: flex; align-items: center; gap: 4px; padding: 10px 8px 10px var(--side); background: var(--card); border-bottom: 1px solid var(--line); }
+.sheet-top { display: flex; align-items: center; gap: 4px; padding: 10px 8px 10px var(--side); background: var(--card); border-bottom: 1px solid var(--line); }
 #sheet-title { flex: 1; min-width: 0; }
 #sheet-title p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; color: var(--ink3); }
 #sheet-watch[aria-pressed="true"] .icon { fill: var(--accent); stroke: var(--accent); }

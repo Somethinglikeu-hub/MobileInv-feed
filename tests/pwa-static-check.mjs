@@ -8,166 +8,94 @@ import { resolve } from "node:path";
 const root = resolve(import.meta.dirname, "..");
 const read = (path) => readFileSync(resolve(root, path), "utf8");
 
-const indexHtml = read("index.html");
-const serviceWorker = read("sw.js");
-const appJs = read("app.js");
-const indexCss = read("index.css");
+const VERSION = 29;
+const files = Object.fromEntries(
+  ["index.html", "index.css", "sw.js", "app.js", "ui.js", "us.js", "bist.js", "portfolio-costs.js"].map((name) => [name, read(name)]),
+);
+
+function check(ok, message) {
+  if (!ok) throw new Error(message);
+}
+
+/** Every text must be in the file. */
+function needs(file, texts, message) {
+  const missing = texts.filter((text) => !files[file].includes(text));
+  check(!missing.length, `${message} Missing in ${file}: ${missing.join(" | ")}`);
+}
+
+// --- Files and versions ---
+
+// One missing file makes the install of the service worker fail, and installed apps then never update.
+const shell = [...files["sw.js"].match(/const APP_SHELL = \[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map((match) => match[1]);
+for (const asset of shell) {
+  check(existsSync(resolve(root, asset.split("?")[0])), `The service worker lists a file that does not exist: ${asset}`);
+}
+for (const [, asset] of files["index.html"].matchAll(/(?:src|href)="(\.\/[^"]+)"/g)) {
+  check(shell.includes(asset), `index.html uses a file that is not kept for offline use: ${asset}`);
+}
+for (const [, font] of files["index.css"].matchAll(/url\((\.\/fonts\/[^)]+)\)/g)) {
+  check(shell.includes(font), `index.css uses a font that is not kept for offline use: ${font}`);
+}
+for (const name of ["index.html", "sw.js", "app.js"]) {
+  for (const [text, version] of files[name].matchAll(/\?v=(\d+)/g)) {
+    check(Number(version) === VERSION, `${name} still has ${text}, expected v=${VERSION}.`);
+  }
+}
+needs("sw.js", [`bist-picker-shell-v${VERSION}`], "The cache name was not changed with the version.");
+needs("app.js", ["./vendor/${filename}?v=" + VERSION], "The sql.js WASM address has another version.");
+for (const name of ["index.html", "index.css"]) {
+  check(!/(?:src|href)="https?:|url\(["']?https?:|@import/.test(files[name]), `${name} depends on another server.`);
+}
+
 const manifest = JSON.parse(read("manifest.webmanifest"));
-const snapshotManifest = JSON.parse(read("manifest.json"));
+check(manifest.start_url === "./" && manifest.scope === "./" && manifest.display === "standalone",
+  "PWA manifest install scope/display configuration is invalid.");
 
-const requiredFiles = [
-  "app.js",
-  "portfolio-costs.js",
-  "index.css",
-  "manifest.webmanifest",
-  "icons/icon-192.png",
-  "icons/icon-512.png",
-  "vendor/pako.min.js",
-  "vendor/sql-wasm.js",
-  "vendor/sql-wasm.wasm",
-  "vendor/apexcharts.min.js",
-  "mobile_snapshot.db.gz",
-];
+// --- The published snapshot ---
 
-for (const file of requiredFiles) {
-  if (!existsSync(resolve(root, file))) {
-    throw new Error(`Missing required PWA asset: ${file}`);
-  }
-}
+const { snapshot } = JSON.parse(read("manifest.json"));
+const snapshotPath = resolve(root, snapshot.filename);
+check(createHash("sha256").update(readFileSync(snapshotPath)).digest("hex") === snapshot.sha256,
+  "Published snapshot SHA-256 does not match manifest.json.");
+check(statSync(snapshotPath).size === snapshot.size_bytes, "Published snapshot size does not match manifest.json.");
+needs("app.js", ["Snapshot bütünlük kontrolü başarısız"], "Snapshot SHA-256 validation is missing.");
 
-for (const localRuntime of [
-  "./vendor/pako.min.js?v=28",
-  "./vendor/sql-wasm.js?v=28",
-  "./vendor/apexcharts.min.js?v=28",
-]) {
-  if (!indexHtml.includes(localRuntime)) {
-    throw new Error(`index.html does not reference local runtime: ${localRuntime}`);
-  }
-}
+// --- Prices and dates ---
 
-if (/cdnjs\.cloudflare\.com\/ajax\/libs\/(?:pako|sql\.js)|cdn\.jsdelivr\.net\/npm\/apexcharts/.test(indexHtml)) {
-  throw new Error("Core PWA runtime still depends on an external CDN.");
-}
+needs("app.js", ["MobileInv-feed/live-data/live_prices.json"], "The near-live price feed address is missing.");
+needs("app.js", ["getMarketWidePriceDate", "getBenchmarkEndPrice"], "Market-wide price-date safeguards are missing.");
+needs("app.js", ["COALESCE(adjusted_close, close)"], "Charts and daily changes must use prices on today's share count.");
+needs("bist.js", ["Son kapanış", "Son liste", "Yayınlandığı an", "Gün içi fiyatlar"],
+  "The dates of prices, list, publication and quotes must be shown apart.");
+needs("bist.js", ["yaklaşık 15 dakika gecikmeli", "yok, kapanış kullanılıyor", "kapanışı", "Son işlem"],
+  "Fresh, delayed and closing prices must be named apart.");
+needs("bist.js", ["Yenisi gelmeden işlem yapma", "Son kaydedilen veri gösteriliyor"], "Old data is shown without a warning.");
+check(!/loadSimulatedLivePrices|canlıya yakın`/.test(files["app.js"] + files["bist.js"]),
+  "Snapshot prices are still labelled as live prices.");
 
-if (!serviceWorker.includes("bist-picker-shell-v28")) {
-  throw new Error("Service worker cache version was not bumped to v28.");
-}
+// --- The model's rules ---
 
-if (!appJs.includes("Snapshot bütünlük kontrolü başarısız")) {
-  throw new Error("Snapshot SHA-256 validation is missing.");
-}
+// The signal comes from the evening before the trade day. Until prices of that day arrive, a buy is only planned.
+needs("app.js", ["pos.selection_date > pricedThrough", "cycle_date <= :todayDate", "exit_date <= :todayDate"],
+  "The list of tomorrow must not count as traded.");
+needs("bist.js", ["Yarın işlem günü", "Alınacak", "4 haftada bir Pazartesi", "Yerine yenisi alınmaz"], "The rules of the rotation are not explained.");
+// Held positions keep their first selection_date, so the rotation is the newest cycle_ref_date.
+needs("app.js", ["pos.cycle_ref_date || pos.selection_date", "portfolio_cycle_marks", "buildLegacyCohortRecords"],
+  "The history cannot follow positions that stay over a rotation.");
+needs("bist.js", ["5 iş günü aynı kalmadan", "20 gün geçmeden", "[['0–1', 0], ['2', 25], ['3', 50], ['4', 75]]"],
+  "The cash rule is missing or misleading.");
+needs("app.js", ["mixedScalePercent(row.free_float_pct)", "parseQualityFlags"], "Free float or quality flags are read without their guards.");
+needs("bist.js", ["mixedScalePercent(row.free_float_pct)", "DCF_OVERVALUED", "PIOTROSKI_LOW", "LIMITED_DATA", "WEAK_TECHNICAL", "SCORE_IMPLIED"],
+  "Warnings about a stock or the source of its target are missing.");
 
-if (!appJs.includes("mixedScalePercent(company?.free_float_pct)")) {
-  throw new Error("Stock detail free-float percentage scale normalization is missing.");
-}
+// --- Results ---
 
-if (!appJs.includes("MobileInv-feed/live-data/live_prices.json")) {
-  throw new Error("PWA near-live price feed URL is missing.");
-}
-
-if (!appJs.includes("./vendor/${filename}?v=28")) {
-  throw new Error("sql.js WASM locateFile cache version was not bumped to v28.");
-}
-
-if (!indexHtml.includes("./portfolio-costs.js?v=28")) {
-  throw new Error("Portfolio cost profile runtime is missing.");
-}
-
-if (!indexHtml.includes("Model Audit") || indexHtml.includes("4Y Model")) {
-  throw new Error("Backtest summary still presents a stale fixed-year label.");
-}
-
-if (!indexHtml.includes("Portföy Tarihi")
-  || !indexHtml.includes("health-portfolio-date")
-  || !indexHtml.includes("Sinyal Verisi")
-  || !indexHtml.includes("health-signal-date")
-  || !appJs.includes("Portföy: ${priceState.portfolioDate")
-  || !appJs.includes("Sinyal: ${priceState.stockPriceDate")) {
-  throw new Error("Portfolio effective date and T-1 signal date labels are not separated.");
-}
-
-if (!appJs.includes("pos.signal_date")
-  || !appJs.includes("same_day_open")
-  || !appJs.includes("T-1 veri")
-  || !appJs.includes("Yarın İşlem Günü")
-  || !appJs.includes("cycle_date <= :todayDate")
-  || !appJs.includes("exit_date <= :todayDate")) {
-  throw new Error("Pre-open T-1 signal / T execution contract is missing from the PWA.");
-}
-
-if (!appJs.includes("PortfolioCosts.normalizeSettings")
-  || !appJs.includes("PortfolioCosts.calculateTradeReturn")
-  || !appJs.includes("returnCostSettings")
-  || !indexHtml.includes("Midas · maliyet %0")
-  || !indexHtml.includes("cost-profile-label")
-  || !indexHtml.includes("işlem kaydı tutulmaz")) {
-  throw new Error("Broker-cost profile (gross/net) wiring is incomplete.");
-}
-
-if (!appJs.includes("sonraki rotasyona kadar") || (!indexHtml.includes("4 haftada bir Pazartesi") && !indexHtml.includes("2 haftada bir Pazartesi"))) {
-  throw new Error("Rotation hold-rule copy is missing from the PWA.");
-}
-
-// B1 continuity (v16): rotation detection must prefer cycle_ref_date and the
-// history must be able to build from portfolio_cycle_marks with a legacy
-// cohort fallback for pre-B1 snapshots. Rotation date is derived in JS (not
-// SQL) so a snapshot missing the column degrades cleanly instead of throwing.
-if (!appJs.includes("pos.cycle_ref_date || pos.selection_date")
-  || !appJs.includes("portfolio_cycle_marks")
-  || !appJs.includes("buildLegacyCohortRecords")) {
-  throw new Error("B1 continuity support is missing from the PWA.");
-}
-
-if (!appJs.includes("getMarketWidePriceDate")
-  || !appJs.includes("getBenchmarkEndPrice")
-  || !indexHtml.includes("data-health-card")) {
-  throw new Error("PWA data health and market-wide price-date safeguards are missing.");
-}
-
-if (!appJs.includes("summarizeQuoteCoverage")
-  || !appJs.includes("formatQuoteCoverage")
-  || appJs.includes("canlıya yakın`")) {
-  throw new Error("PWA quote coverage must separate fresh, delayed, and snapshot prices.");
-}
-
-if (!appJs.includes("Ham stres sinyali")
-  || !appJs.includes("en az 2/4 seviyesinde 5 iş günü")
-  || !appJs.includes("RİSK DIŞI (%75 Nakit)")) {
-  throw new Error("PWA cash-allocation explanation is missing or misleading.");
-}
-
-if (!appJs.includes("QUALITY_FLAG_META")
-  || !appJs.includes("DCF pahalı")
-  || !appJs.includes("Model hedef")
-  || !appJs.includes("TARGET_SOURCE_META")
-  || !appJs.includes("targetSourceMeta")
-  || !appJs.includes("inferTargetSource")
-  || !appJs.includes("200 günlük ortalamanın")
-  || !appJs.includes("parseQualityFlags")
-  || !indexCss.includes("mini-risk-chip")) {
-  throw new Error("PWA quality-flag risk chips are missing.");
-}
-
-if (!indexCss.includes("height: min(900px, 100vh)")) {
-  throw new Error("Desktop mobile frame must fit inside the viewport height.");
-}
-
-if (appJs.includes("loadSimulatedLivePrices")) {
-  throw new Error("PWA still labels snapshot prices as simulated live prices.");
-}
-
-if (manifest.start_url !== "./" || manifest.scope !== "./" || manifest.display !== "standalone") {
-  throw new Error("PWA manifest install scope/display configuration is invalid.");
-}
-
-const snapshotPath = resolve(root, snapshotManifest.snapshot.filename);
-const snapshotBytes = readFileSync(snapshotPath);
-const actualHash = createHash("sha256").update(snapshotBytes).digest("hex");
-if (actualHash !== snapshotManifest.snapshot.sha256) {
-  throw new Error("Published snapshot SHA-256 does not match manifest.json.");
-}
-if (statSync(snapshotPath).size !== snapshotManifest.snapshot.size_bytes) {
-  throw new Error("Published snapshot size does not match manifest.json.");
-}
+needs("app.js", ["PortfolioCosts.normalizeSettings", "PortfolioCosts.calculateTradeReturn"], "The commission is not part of the results.");
+needs("bist.js", ["cost-buy", "cost-sell", "Komisyon düşülmedi", "Nakitte duran para ve faizi bu hesapta yok"],
+  "The results must say what is and is not deducted.");
+needs("bist.js", ["audit.start_date", "audit.end_date", "cpi_real", "usd", "gram_gold", "max_drawdown_pct", "Gerçek işlem değil"],
+  "The simulation must show its period, inflation, dollar, gold, costs and worst fall.");
+needs("us.js", ["Bu listenin bir fondan iyi olduğu kanıtlanmadı", "bench_cagr", "Gerçek işlem değil"], "The US list must stand next to the plain fund.");
+needs("bist.js", ["Yatırım tavsiyesi değildir"], "The disclaimer is missing.");
 
 console.log("PWA static checks passed.");

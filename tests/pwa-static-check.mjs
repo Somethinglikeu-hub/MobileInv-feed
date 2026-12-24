@@ -1,3 +1,4 @@
+import './snapshot-startup-check.mjs';
 import './market-data-check.mjs';
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -34,9 +35,9 @@ for (const file of requiredFiles) {
 }
 
 for (const localRuntime of [
-  "./vendor/pako.min.js?v=27",
-  "./vendor/sql-wasm.js?v=27",
-  "./vendor/apexcharts.min.js?v=27",
+  "./vendor/pako.min.js?v=28",
+  "./vendor/sql-wasm.js?v=28",
+  "./vendor/apexcharts.min.js?v=28",
 ]) {
   if (!indexHtml.includes(localRuntime)) {
     throw new Error(`index.html does not reference local runtime: ${localRuntime}`);
@@ -47,8 +48,8 @@ if (/cdnjs\.cloudflare\.com\/ajax\/libs\/(?:pako|sql\.js)|cdn\.jsdelivr\.net\/np
   throw new Error("Core PWA runtime still depends on an external CDN.");
 }
 
-if (!serviceWorker.includes("bist-picker-shell-v27")) {
-  throw new Error("Service worker cache version was not bumped to v27.");
+if (!serviceWorker.includes("bist-picker-shell-v28")) {
+  throw new Error("Service worker cache version was not bumped to v28.");
 }
 
 if (!appJs.includes("Snapshot bütünlük kontrolü başarısız")) {
@@ -63,11 +64,11 @@ if (!appJs.includes("MobileInv-feed/live-data/live_prices.json")) {
   throw new Error("PWA near-live price feed URL is missing.");
 }
 
-if (!appJs.includes("./vendor/${filename}?v=27")) {
-  throw new Error("sql.js WASM locateFile cache version was not bumped to v27.");
+if (!appJs.includes("./vendor/${filename}?v=28")) {
+  throw new Error("sql.js WASM locateFile cache version was not bumped to v28.");
 }
 
-if (!indexHtml.includes("./portfolio-costs.js?v=27")) {
+if (!indexHtml.includes("./portfolio-costs.js?v=28")) {
   throw new Error("Portfolio cost profile runtime is missing.");
 }
 

@@ -30,6 +30,8 @@ ABD aracı (Us-Stock-Picker)                     ▼
 - `us-data` dalında `us.json` listeyi, sıralamayı ve sonuçları, `us_prices.json`
   grafik fiyatlarını taşır. İkisini ABD aracı `python main.py --mode live` ile
   yazar. Claude'un hisse notları da `us.json` içindedir (`review`).
+  Seans içinde `main` dalındaki `us-quotes.yml` işi `us_quotes.json` ile yeni fiyatları
+  ekler. `base` alanı `us.json` içindeki `prices_to` ile aynı değilse kullanılmaz.
   Dosyalar yoksa ABD tarafı "veri henüz yayınlanmadı" der, BIST tarafı etkilenmez.
 - Quote zamanı, model tarihi ve son kapanış tarihi birbirinin yerine kullanılmaz.
 - History/performance yalnız backend snapshot sözleşmesinden okunur; sabit veya

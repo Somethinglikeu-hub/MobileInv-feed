@@ -63,7 +63,7 @@ needs("app.js", ["Snapshot bütünlük kontrolü başarısız"], "Snapshot SHA-2
 // --- Prices and dates ---
 
 needs("app.js", ["MobileInv-feed/live-data/live_prices.json"], "The near-live price feed address is missing.");
-needs("us.js", ["MobileInv-feed/us-data", "/us.json", "/us_prices.json"], "The address of the US data is missing.");
+needs("us.js", ["MobileInv-feed/us-data", "/us.json", "/us_prices.json", "/us_quotes.json"], "The address of the US data is missing.");
 needs("app.js", ["getMarketWidePriceDate", "getBenchmarkEndPrice"], "Market-wide price-date safeguards are missing.");
 needs("app.js", ["COALESCE(adjusted_close, close)"], "Charts and daily changes must use prices on today's share count.");
 needs("bist.js", ["Son kapanış", "Son liste", "Yayınlandığı an", "Gün içi fiyatlar"],

@@ -1,8 +1,12 @@
-/** US market: data and screens. us.json and us_prices.json are written by the US picker to the branch us-data. */
+/**
+ * US market: data and screens. A full run of the US picker writes us.json and us_prices.json to the branch us-data.
+ * During the day a job adds us_quotes.json with the newest prices.
+ */
 
 const US_DATA = 'https://raw.githubusercontent.com/Somethinglikeu-hub/MobileInv-feed/us-data';
 
-const us = { status: 'idle', data: null, stocks: [], find: new Map(), prices: null, askedPrices: false };
+const us = { status: 'idle', data: null, quotes: null, now: null, record: null, askedQuotes: 0,
+  stocks: [], find: new Map(), prices: null, askedPrices: false };
 
 const US_SECTORS = {
   'Agriculture': 'Tarım', 'Mining & Energy': 'Enerji ve maden', 'Construction': 'İnşaat',
@@ -48,19 +52,80 @@ async function loadUs() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (data.schema !== 1 || !data.holdings?.length || !data.stocks?.rows?.length) throw new Error('unknown layout');
-    const held = new Map(data.holdings.map(item => [item.t, item]));
-    us.stocks = data.stocks.rows.map(row => {
-      const stock = Object.fromEntries(data.stocks.cols.map((name, i) => [name, row[i]]));
-      return { ...stock, ...held.get(stock.t), read: data.review?.notes[stock.t], key: searchKey(`${stock.t} ${stock.name}`) };
-    });
-    us.find = new Map(us.stocks.map(stock => [stock.t, stock]));
     if (us.data && us.data.prices_to !== data.prices_to) us.prices = null;
     us.data = data;
     us.status = 'ready';
+    joinUs();
   } catch (error) {
     console.warn('[US] Data unavailable:', error);
     us.status = us.data ? 'ready' : 'failed';
   }
+}
+
+/** The full run with the newest prices on top, if they belong to it. */
+function joinUs() {
+  const { data, quotes } = us;
+  us.now = quotes?.base === data.prices_to ? quotes : null;
+  us.record = us.now?.record || data.record;
+  const held = new Map(data.holdings.map(item => [item.t, item]));
+  us.stocks = data.stocks.rows.map(row => {
+    const stock = Object.fromEntries(data.stocks.cols.map((name, i) => [name, row[i]]));
+    const item = held.get(stock.t);
+    const [price, last] = us.now?.quotes[stock.t] || [];
+    return {
+      ...stock, ...item, ...(item && us.now && usGain(item, us.now.growth)),
+      ...(price && { price, today: last ? price / last - 1 : 0 }),
+      read: data.review?.notes[stock.t], key: searchKey(`${stock.t} ${stock.name}`),
+    };
+  });
+  us.find = new Map(us.stocks.map(stock => [stock.t, stock]));
+}
+
+/** Gain of a holding until now. The stocks of a new list are bought after the full run, at the close of the trade day. */
+function usGain({ t, since, ret }, { dates, lines }) {
+  const line = lines[t];
+  const bought = dates.findIndex(day => day >= us.data.trade);
+  if (!line || !since && bought < 0) return {};
+  return since ? { ret: (1 + ret) * line.at(-1) - 1 } : { since: dates[bought], ret: line.at(-1) / line[bought] - 1 };
+}
+
+async function loadUsQuotes() {
+  us.askedQuotes = Date.now();
+  try {
+    const response = await fetch(`${US_DATA}/us_quotes.json`, { cache: 'no-cache', signal: AbortSignal.timeout(10_000) });
+    if (!response.ok) return; // The job has not run yet.
+    const quotes = await response.json();
+    if (quotes.schema !== 1 || quotes.base === us.quotes?.base && quotes.time === us.quotes.time) return;
+    us.quotes = quotes;
+    if (!us.data) return; // us.json is still on its way and joins them.
+    if (quotes.base > us.data.prices_to) await loadUs();
+    else joinUs();
+    if (state.market === 'us') rerenderLivePriceConsumers();
+  } catch (error) {
+    console.warn('[US] Newest prices unavailable:', error);
+  }
+}
+
+/** The job runs every half hour, so a look every four minutes is enough. */
+function askUsQuotes() {
+  if (!us.data || state.market !== 'us' || document.hidden || Date.now() - us.askedQuotes < 240_000) return;
+  loadUsQuotes();
+}
+setInterval(askUsQuotes, 60_000);
+document.addEventListener('visibilitychange', askUsQuotes);
+
+/** Bugün, or the day of the newest price. */
+function usDayWord() {
+  const day = usDay.format(Date.parse(us.now.time));
+  return day === usDay.format(Date.now()) ? 'Bugün' : longDay(day);
+}
+
+function usFreshness(word = 'fiyatları') {
+  if (!us.now) return `${longDay(us.data.prices_to)} kapanışı`;
+  const { time, closed } = us.now;
+  if (closed) return `${longDay(usDay.format(Date.parse(time)))} kapanışı`;
+  const day = localIsoDate(new Date(time));
+  return `${day === localIsoDate() ? '' : `${shortDay(day)} `}${clock(time)} ${word}`;
 }
 
 /** Chart prices are a separate, larger file, so the first stock that is opened asks for them. */
@@ -82,7 +147,11 @@ async function loadUsPrices() {
 function usSeries(ticker) {
   const { day, week } = us.prices;
   const lines = day?.close[ticker] ? day : week;
-  return (lines?.close[ticker] || []).map((close, i) => ({ date: lines.dates[i], close })).filter(row => row.close != null);
+  const series = (lines?.close[ticker] || []).map((close, i) => ({ date: lines.dates[i], close })).filter(row => row.close != null);
+  const last = series.at(-1);
+  const line = us.now?.growth.lines[ticker];
+  if (!line || last?.date !== us.now.base) return series;
+  return [...series, ...line.slice(1).map((grown, i) => ({ date: us.now.growth.dates[i + 1], close: last.close * grown }))];
 }
 
 const usHoldings = () => us.data.holdings.map(item => us.find.get(item.t));
@@ -105,7 +174,7 @@ function usToday(tradesLeft) {
 function usHolding(stock) {
   return html`<li><button class="holding" data-do="stock" data-ticker="${stock.t}">
     <span class="pair"><span><b>${stock.t}</b>${stock.read && stock.read.verdict !== 'keep' && html` <em class="held">uyarı</em>`} <small>${stock.name}</small></span><b>${money(stock.price)}</b></span>
-    <span class="pair"><small>1 ayda ${move(stock.m1)}</small>
+    <span class="pair"><small>${us.now ? html`${usDayWord()} ${move(stock.today)}` : html`1 ayda ${move(stock.m1)}`}</small>
       <small>${stock.since ? html`Girişten beri ${move(stock.ret)}` : 'Alınacak'}</small></span>
     ${rankScale(stock.rank, us.data.rules.hold_rank)}
   </button></li>`;
@@ -114,6 +183,21 @@ function usHolding(stock) {
 function usTickers(items) {
   return items.length ? items.map((item, i) => html`${i > 0 && ', '}${us.find.has(item.t)
     ? html`<button class="link" data-do="stock" data-ticker="${item.t}">${item.t}</button>` : item.t}`) : 'yok';
+}
+
+/** The list against the fund: the last trading day and since its publication. */
+function usStanding(holdings) {
+  const { now, record } = us;
+  const nav = record?.nav.own.length > 1 && record.nav;
+  const step = values => values.at(-1) / values.at(-2) - 1;
+  const [price, last] = now?.quotes.SPY || [];
+  const today = nav ? step(nav.own) : holdings.reduce((sum, item) => sum + (item.today || 0), 0) / holdings.length;
+  return html`${(now || record) && html`<p class="columns"><span></span><span>Liste</span><span>S&amp;P&nbsp;500</span></p>
+    <ul class="table">
+      ${now && html`<li><span>${usDayWord()}</span>${move(today)}${move(nav ? step(nav.bench) : price / last - 1)}</li>`}
+      ${record && html`<li><span>${sinceDay(record.since)}</span>${move(record.own)}${move(record.bench)}</li>`}
+    </ul>`}
+    ${!record && html`<p>Yayınlanan listenin karnesi ilk işlem gününün kapanışıyla başlar.</p>`}`;
 }
 
 function usReading(holdings) {
@@ -129,7 +213,7 @@ function usReading(holdings) {
 }
 
 function usPortfolio() {
-  const { trade, next_trade: next, rules, sold, test, record } = us.data;
+  const { trade, next_trade: next, prices_to: day, rules, sold, test } = us.data;
   const today = usDay.format(Date.now());
   const holdings = usHoldings().sort((a, b) => (a.rank || 9999) - (b.rank || 9999));
   const [bought, kept] = [holdings.filter(item => item.action === 'BUY'), holdings.filter(item => item.action !== 'BUY')];
@@ -152,11 +236,10 @@ function usPortfolio() {
 
     <section class="panel">
       <h2>${holdings.length} hisse, eşit paylı</h2>
-      <p>${record ? html`Yayınlandığından beri ${move(record.own)}, S&amp;P&nbsp;500 fonu ${move(record.bench)}.`
-        : 'Yayınlanan listenin karnesi ilk işlem günüyle başlar.'}
-        ${falling.length > 0 && html`${falling.map(item => item.t).join(', ')} şu an ilk ${rules.hold_rank} dışında. Yenileme günü de öyleyse satılacak.`}</p>
+      ${usStanding(holdings)}
+      ${falling.length > 0 && html`<p>${falling.map(item => item.t).join(', ')} ilk ${rules.hold_rank} dışında. Yenileme günü de öyleyse satılacak.</p>`}
       ${!trades.panel && html`<div class="buttons"><button class="button strong" data-do="budget">Paramı dağıt</button></div>`}
-      <p class="gauge-key" aria-hidden="true"><span class="k-now">bugünkü sırası</span><span class="k-end">satış sınırı, ${rules.hold_rank}</span></p>
+      <p class="gauge-key" aria-hidden="true"><span class="k-now">${longDay(day)} sırası</span><span class="k-end">satış sınırı, ${rules.hold_rank}</span></p>
       <ul class="rows">${holdings.map(usHolding)}</ul>
     </section>
 
@@ -171,18 +254,24 @@ function usPortfolio() {
 
 // --- Hisseler ---
 
+/** What stands under a price in the list. */
+function usChange() {
+  return { y1: ['1 yılda', 'y1'], m1: ['1 ayda', 'm1'] }[lists.us.sort]
+    || (us.now ? [usDayWord().toLocaleLowerCase('tr-TR'), 'today'] : ['1 ayda', 'm1']);
+}
+
 function usList() {
   const watched = saved.list(MARKETS.us.watchKey);
   const { hold_rank: limit } = us.data.rules;
   return listScreen({
-    columns: ['Sıra', `Fiyat, ${lists.us.sort === 'y1' ? '1 yılda' : '1 ayda'}`],
+    columns: ['Sıra', `Fiyat, ${usChange()[0]}`],
     views: [
       ['ilk50', `İlk ${limit}`, us.stocks.filter(item => item.rank && item.rank <= limit).length],
       ['takip', 'Takip', us.stocks.filter(item => watched.has(item.t)).length],
       ['hepsi', 'Tümü', us.stocks.length],
     ],
     sectors: [...new Set(us.stocks.map(item => item.sector))].map(id => [id, US_SECTORS[id] || id]).sort((a, b) => a[1].localeCompare(b[1], 'tr')),
-    sorts: [['sira', 'Model sırası'], ['m1', '1 aylık değişim'], ['y1', '1 yıllık değişim'], ['deger', 'Piyasa değeri'], ['ad', 'Kod']],
+    sorts: [['sira', 'Model sırası'], us.now && ['today', 'Günün değişimi'], ['m1', '1 aylık değişim'], ['y1', '1 yıllık değişim'], ['deger', 'Piyasa değeri'], ['ad', 'Kod']].filter(Boolean),
     hint: {
       ilk50: `En iyi 25’i alınır, eldekiler ilk ${limit} içinde kaldıkça tutulur. Aynı sektörden en çok ${us.data.rules.sector_max}.`,
       takip: 'Bir hisseyi açıp yıldıza basınca buraya eklenir.',
@@ -199,7 +288,7 @@ function usFilter({ view, sector, sort, query }) {
   const limit = us.data.rules.hold_rank;
   const rows = us.stocks.filter(item => (view === 'hepsi' || (view === 'takip' ? watched.has(item.t) : item.rank && item.rank <= limit))
     && (!sector || item.sector === sector));
-  const by = { m1: 'm1', y1: 'y1', deger: 'mcap' }[sort];
+  const by = { today: 'today', m1: 'm1', y1: 'y1', deger: 'mcap' }[sort];
   if (by) rows.sort((a, b) => (b[by] ?? -9) - (a[by] ?? -9));
   if (sort === 'ad') rows.sort((a, b) => a.t.localeCompare(b.t));
   return rows;
@@ -209,7 +298,7 @@ function usRow(item) {
   return html`<li><button class="stock" data-do="stock" data-ticker="${item.t}">
     <span class="score ${item.rank ? '' : 'off'}">${num(item.rank)}</span>
     <span class="who"><b>${item.t}${item.action && html` <em class="held">portföyde</em>`}</b><small>${item.name}</small></span>
-    <span class="figures"><b>${money(item.price)}</b><small>${move(lists.us.sort === 'y1' ? item.y1 : item.m1)}</small></span>
+    <span class="figures"><b>${money(item.price)}</b><small>${move(item[usChange()[1]])}</small></span>
   </button></li>`;
 }
 
@@ -225,12 +314,13 @@ function usStock(ticker) {
     note: item.name,
     watch: ticker,
     body: html`
-      <div class="price"><b>${money(item.price)}</b> <small>${longDay(day)} kapanışı</small></div>
+      <div class="price"><b>${money(item.price)}</b> ${item.today != null && html`<span>${move(item.today, 2)} ${usDayWord() === 'Bugün' && 'bugün'}</span>`}
+        <small>${usFreshness('fiyatı')}</small></div>
       <section class="panel stand">
         <h3>${item.action ? item.since ? html`Portföyde, ${move(item.ret)}` : 'Alınacak' : 'Portföyde değil'}</h3>
         <p>${item.action && item.since && `Model hesabında ${longDay(item.since)} kapanışında girdi. `}${item.rank
-          ? `Bugünkü sırası ${num(item.rank)}. ${item.action ? `İlk ${rules.hold_rank} dışına çıkarsa bir sonraki yenilemede satılır.` : `Alınmak için ilk ${rules.size} civarına girmesi gerekir.`}`
-          : 'Şu an ilk 1000 şirket arasında değil, bir sonraki yenilemede satılır.'}</p>
+          ? `${longDay(day)} kapanışına göre ${num(item.rank)}. sırada. ${item.action ? `İlk ${rules.hold_rank} dışına çıkarsa bir sonraki yenilemede satılır.` : `Alınmak için ilk ${rules.size} civarına girmesi gerekir.`}`
+          : 'İlk 1000 şirket arasında değil, bir sonraki yenilemede satılır.'}</p>
         ${rankScale(item.rank, rules.hold_rank)}
       </section>
       ${item.read && html`<section class="panel"><h3>Claude’un notu</h3>
@@ -238,7 +328,7 @@ function usStock(ticker) {
         <p class="hint">${longDay(us.data.review.day)} tarihli yorum, yanılabilir. Kaynak: <a href="${item.read.source}" target="_blank" rel="noopener noreferrer">${new URL(item.read.source).hostname.replace('www.', '')}</a></p></section>`}
       <section class="panel">${!us.prices ? html`<p class="empty">Grafik yükleniyor</p>`
         : us.prices.failed ? html`<p class="empty">Grafik için bağlantı gerekiyor.</p>`
-          : priceChart(usSeries(ticker), { mark: item.since, note: `Temettü dahil.${item.since ? ' Nokta, modelin girdiği gün.' : ''}` })}</section>
+          : priceChart(usSeries(ticker), { mark: item.since, note: `Temettü dahil.${item.since ? ' Nokta, modelin girdiği gün.' : us.now ? ` ${longDay(day)} kapanışına kadar.` : ''}` })}</section>
       ${flags.length > 0 && html`<section class="panel"><h3>Şirket bildirimlerinde dikkat</h3>
         <ul class="plain-list">${flags.map(text => html`<li>${text}</li>`)}</ul></section>`}
       ${item.score != null && html`<section class="panel"><h3>Puanı ${num(item.score)} / 100</h3>
@@ -248,7 +338,7 @@ function usStock(ticker) {
         ['Sektör', US_SECTORS[item.sector] || item.sector],
         item.mcap && ['Piyasa değeri', bigMoney(item.mcap * 1e6)],
         ['Son 1 ay', move(item.m1)], ['Son 3 ay', move(item.m3)], ['Son 1 yıl', move(item.y1)],
-      ])}</section>
+      ])}${us.now && html`<p class="hint">${longDay(day)} kapanışına göre.</p>`}</section>
       <p class="links"><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=${encodeURIComponent(ticker)}&amp;type=10-&amp;owner=exclude" target="_blank" rel="noopener noreferrer">SEC raporları</a>
         <a href="https://tr.tradingview.com/symbols/${encodeURIComponent(ticker)}/" target="_blank" rel="noopener noreferrer">TradingView’de aç</a></p>`,
   };
@@ -257,7 +347,8 @@ function usStock(ticker) {
 // --- Sonuçlar ---
 
 function usResults() {
-  const { test, record, published } = us.data;
+  const { test, published } = us.data;
+  const { record } = us;
   const fund = test.vs.SPY;
   const gap = fund.own_cagr - fund.bench_cagr;
   const dates = test.months.map(month => `${month}-28`);
@@ -335,9 +426,9 @@ function usInfo() {
       ['Bakılan şeyler', 'ucuzluk, kalite, fiyat gücü'],
     ])}</section>
     <section class="panel"><h2>Veri</h2>${facts([
-      ['Son kapanış', fullDay(prices)], ['Son liste', fullDay(signal)], published && ['Listenin yayını', fullDay(published)],
+      ['Fiyatlar', usFreshness()], ['Sıralama', `${fullDay(prices)} kapanışı`], ['Son liste', fullDay(signal)], published && ['Listenin yayını', fullDay(published)],
       ['Dosyanın tarihi', fullDay(generated)], ['Sıradaki liste', fullDay(next)], ['Sıradaki işlem günü', fullDay(trade)],
-    ])}<p class="hint">Mali veriler şirketlerin SEC’e verdiği raporlardan, fiyatlar Yahoo Finance’ten.</p></section>
+    ])}<p class="hint">Mali veriler şirketlerin SEC’e verdiği raporlardan, fiyatlar Yahoo Finance’ten. New York açıkken fiyatlar yarım saatte bir yenilenir.</p></section>
     <section class="panel"><h2>Ayarlar</h2>${themeSetting()}</section>
     ${disclaimer()}`;
 }
@@ -357,9 +448,11 @@ MARKETS.us = {
   ready: () => Boolean(us.data),
   waiting: usWaiting,
   open() {
-    if (!us.data && us.status !== 'loading') loadUs().then(renderPage);
+    if (us.data || us.status === 'loading') return askUsQuotes();
+    loadUs().then(renderPage);
+    loadUsQuotes();
   },
-  freshness: () => `${longDay(us.data.prices_to)} kapanışı`,
+  freshness: usFreshness,
   screens: { portfoy: usPortfolio, hisseler: usList, sonuclar: usResults, bilgi: usInfo },
   sheets: {},
   stock: usStock,
@@ -371,9 +464,9 @@ MARKETS.us = {
     // Offline the service worker answers with the copy it kept, so ask past it first.
     const reached = await fetch(`${US_DATA}/us.json`, { method: 'HEAD', cache: 'no-store' }).catch(() => null);
     if (!reached && us.data) return toast('Bağlantı kurulamadı. Kayıtlı veri gösteriliyor.');
-    await loadUs();
+    await Promise.all([loadUs(), loadUsQuotes()]);
     renderPage();
-    toast(us.status === 'missing' ? 'ABD verisi henüz yayınlanmadı.' : !us.data ? 'ABD verisi alınamadı.' : us.data.generated === before ? `Veri güncel: ${longDay(us.data.prices_to)} kapanışı.` : 'Yeni veri yüklendi.');
+    toast(us.status === 'missing' ? 'ABD verisi henüz yayınlanmadı.' : !us.data ? 'ABD verisi alınamadı.' : us.data.generated === before ? `Veri güncel: ${usFreshness()}.` : 'Yeni veri yüklendi.');
   },
   budget() {
     const days = daysBetweenIsoDates(usDay.format(Date.now()), us.data.next_trade);
@@ -382,7 +475,7 @@ MARKETS.us = {
       size: us.data.rules.size,
       items: usHoldings().filter(item => item.price).map(item => ({ ticker: item.t, price: item.price })),
       fractional: true,
-      note: `Model portföyünü son kapanış fiyatıyla kurmak için.${days > 0 ? ` Liste ${days} gün sonra değişecek.` : ''}`,
+      note: `Model portföyünü ${us.now ? 'en yeni fiyatlarla' : 'son kapanış fiyatıyla'} kurmak için.${days > 0 ? ` Liste ${days} gün sonra değişecek.` : ''}`,
     };
   },
 };

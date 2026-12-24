@@ -801,13 +801,12 @@ function buildCycleMarkRecords(marks, dbPositions, livePrices) {
   const cycleDates = [...byCycle.keys()].sort();
   const records = [];
 
-  // A stop on the rotation day itself belongs to the cycle it opened.
-  const findExit = (ticker, afterDate, uptoDate) => {
-    const exits = exitRows.filter(row =>
-      row.ticker === ticker && row.exit_date >= afterDate
-      && (!uptoDate || row.exit_date <= uptoDate));
-    return exits.find(row => row.exit_date > afterDate) || exits.at(-1);
-  };
+  // A stop, target or thesis exit that ended a position before the next rotation. A thesis exit
+  // found in Friday's data is dated before the Monday it belongs to.
+  const findSale = (ticker, start, end) => exitRows.find(row => row.ticker === ticker
+    && row.exit_reason !== 'REBALANCE' && finiteNumber(row.exit_price) > 0
+    && (row.exit_date >= start || row.selection_date === start)
+    && (!end || row.exit_date < end));
   const findPendingExit = ticker => pendingExitRows.find(row => row.ticker === ticker);
   const selectionDateFor = (ticker, cycleDate) => {
     const candidates = [
@@ -829,11 +828,12 @@ function buildCycleMarkRecords(marks, dbPositions, livePrices) {
     byCycle.get(c1).forEach(mark => {
       const ref = finiteNumber(mark.ref_price);
       if (!(ref > 0)) return;
-      const nextMark = nextByTicker.get(mark.ticker);
+      // The sale comes first: the next rotation may have bought the same stock again.
+      let exitRow = findSale(mark.ticker, c1, c2);
+      const nextMark = exitRow ? null : nextByTicker.get(mark.ticker);
       let endPrice = nextMark ? finiteNumber(nextMark.ref_price, null) : null;
-      let exitRow = null;
       if (endPrice == null) {
-        exitRow = findExit(mark.ticker, c1, c2);
+        exitRow ||= exitRows.find(row => row.ticker === mark.ticker && row.exit_date === c2);
         if (exitRow && exitRow.exit_price != null) endPrice = finiteNumber(exitRow.exit_price, null);
       }
       if (endPrice == null || !(endPrice > 0)) return;
@@ -898,7 +898,7 @@ function buildCycleMarkRecords(marks, dbPositions, livePrices) {
       }));
       return;
     }
-    const exitRow = findExit(mark.ticker, cLast, null);
+    const exitRow = findSale(mark.ticker, cLast, null);
     if (exitRow && exitRow.exit_price != null && finiteNumber(exitRow.exit_price) > 0) {
       activeStocks.push(modelCyclePositionResult({
         ticker: mark.ticker,

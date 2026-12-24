@@ -20,16 +20,16 @@ MobileInv backend
   └─ live_prices.json ──────────────────────► live-data
                                                 │
 ABD aracı (Us-Stock-Picker)                     ▼
-  └─ us.json + us_prices.json ────────────► PWA/WebUI
+  └─ us.json + us_prices.json ─► us-data ─► PWA/WebUI
 ```
 
 - `manifest.json` küçük pointer ve doğrulama özetidir.
 - Şirketler, skorlar, pozisyonlar, history ve performans gzip SQLite snapshot
   içindedir.
 - Live feed yoksa PWA son işlem/snapshot fiyatına düşer ve kaynağı etiketler.
-- `us.json` listeyi, sıralamayı ve sonuçları, `us_prices.json` grafik fiyatlarını
-  taşır. İkisini ABD aracı `python main.py live` ile yazar. Dosyalar yoksa ABD
-  tarafı "veri henüz yayınlanmadı" der, BIST tarafı etkilenmez.
+- `us-data` dalında `us.json` listeyi, sıralamayı ve sonuçları, `us_prices.json`
+  grafik fiyatlarını taşır. İkisini ABD aracı `python main.py live` ile yazar.
+  Dosyalar yoksa ABD tarafı "veri henüz yayınlanmadı" der, BIST tarafı etkilenmez.
 - Quote zamanı, model tarihi ve son kapanış tarihi birbirinin yerine kullanılmaz.
 - History/performance yalnız backend snapshot sözleşmesinden okunur; sabit veya
   `localStorage` performans verisi üretilmez.

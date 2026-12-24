@@ -1,4 +1,6 @@
-/** US market: data and screens. us.json and us_prices.json are written by the US picker. */
+/** US market: data and screens. us.json and us_prices.json are written by the US picker to the branch us-data. */
+
+const US_DATA = 'https://raw.githubusercontent.com/Somethinglikeu-hub/MobileInv-feed/us-data';
 
 const us = { status: 'idle', data: null, stocks: [], find: new Map(), prices: null, askedPrices: false };
 
@@ -35,7 +37,7 @@ const usDay = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', y
 async function loadUs() {
   us.status = us.data ? 'ready' : 'loading';
   try {
-    const response = await fetch('./us.json', { cache: 'no-cache' });
+    const response = await fetch(`${US_DATA}/us.json`, { cache: 'no-cache' });
     if (response.status === 404) { us.status = 'missing'; return; }
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
@@ -60,7 +62,7 @@ async function loadUsPrices() {
   if (us.askedPrices) return;
   us.askedPrices = true;
   try {
-    const response = await fetch('./us_prices.json', { cache: 'no-cache' });
+    const response = await fetch(`${US_DATA}/us_prices.json`, { cache: 'no-cache' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     us.prices = await response.json();
   } catch (error) {
@@ -345,7 +347,7 @@ MARKETS.us = {
     const before = us.data?.generated;
     toast('Bakılıyor');
     // Offline the service worker answers with the copy it kept, so ask past it first.
-    const reached = await fetch('./us.json', { method: 'HEAD', cache: 'no-store' }).catch(() => null);
+    const reached = await fetch(`${US_DATA}/us.json`, { method: 'HEAD', cache: 'no-store' }).catch(() => null);
     if (!reached && us.data) return toast('Bağlantı kurulamadı. Kayıtlı veri gösteriliyor.');
     await loadUs();
     renderPage();

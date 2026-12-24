@@ -286,7 +286,7 @@ function matches(key, query) {
 
 const wide = window.matchMedia('(min-width: 1100px)');
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-const sheet = { render: null };
+const sheet = { render: null, closing: false };
 const dialog = document.getElementById('sheet');
 
 function paintSheet() {
@@ -318,16 +318,22 @@ function openSheet(render) {
 /** The back button does the same, so both leave the history as it was. */
 function closeSheet() {
   sheet.render = null;
-  if (dialog.open) window.history.back();
+  // Going back takes a moment. A second tap in that time would leave the app.
+  if (sheet.closing || !window.history.state?.sheet) return;
+  sheet.closing = true;
+  window.history.back();
 }
 
 window.addEventListener('popstate', () => {
+  sheet.closing = false;
   if (!dialog.open) return;
   dialog.close();
   sheet.render = null;
   paint(document.getElementById('sheet-body'), '');
 });
 dialog.addEventListener('cancel', event => { event.preventDefault(); closeSheet(); });
+// A second back gesture can close the dialog without a cancel event.
+dialog.addEventListener('close', () => { if (window.history.state?.sheet) closeSheet(); });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && dialog.open && wide.matches) closeSheet();
 });

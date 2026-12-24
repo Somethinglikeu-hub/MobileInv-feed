@@ -801,9 +801,13 @@ function buildCycleMarkRecords(marks, dbPositions, livePrices) {
   const cycleDates = [...byCycle.keys()].sort();
   const records = [];
 
-  const findExit = (ticker, afterDate, uptoDate) => exitRows.find(row =>
-    row.ticker === ticker && row.exit_date > afterDate
-    && (!uptoDate || row.exit_date <= uptoDate));
+  // A stop on the rotation day itself belongs to the cycle it opened.
+  const findExit = (ticker, afterDate, uptoDate) => {
+    const exits = exitRows.filter(row =>
+      row.ticker === ticker && row.exit_date >= afterDate
+      && (!uptoDate || row.exit_date <= uptoDate));
+    return exits.find(row => row.exit_date > afterDate) || exits.at(-1);
+  };
   const findPendingExit = ticker => pendingExitRows.find(row => row.ticker === ticker);
   const selectionDateFor = (ticker, cycleDate) => {
     const candidates = [

@@ -1,3 +1,4 @@
+import './same-day-exit-check.mjs';
 import './snapshot-startup-check.mjs';
 import './market-data-check.mjs';
 import { createHash } from "node:crypto";

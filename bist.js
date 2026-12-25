@@ -131,7 +131,8 @@ function bistStanding(positions, rotationDate) {
   const quote = getQuoteStatus('XU100');
   const [last, previous] = queryAll(`SELECT close FROM price_history_730d WHERE close > 0
     AND company_id = (SELECT id FROM companies WHERE ticker = 'XU100') ORDER BY date DESC LIMIT 2`);
-  const index = !previous ? null
+  // Without the index of the same day there is nothing to compare with.
+  const index = !previous || quote.kind === 'close' && getIndexCloseDay() < getPriceDataState().stockPriceDate ? null
     : quote.kind === 'close' ? last.close / previous.close - 1 : window.livePrices.XU100 / last.close - 1;
   const period = getBistRecord().periods.at(-1);
   return html`<p class="columns"><span></span><span>Portföy</span><span>BIST 100</span></p>
@@ -371,6 +372,7 @@ function bistResults() {
   const lost = results.filter(value => value < 0);
   const mean = values => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
   const gap = record.own - record.index;
+  const behind = getQuoteStatus('XU100').kind === 'close' && getIndexCloseDay() < getPriceDataState().stockPriceDate;
   const costs = returnCostSettings;
   const costWords = costs.returnView === 'net' && (costs.buyCostPct || costs.sellCostPct)
     ? `Alışta %${num(costs.buyCostPct, 2)}, satışta %${num(costs.sellCostPct, 2)} komisyon düşüldü.` : 'Komisyon düşülmedi.';
@@ -380,7 +382,8 @@ function bistResults() {
   return html`
     <header class="today">
       <h1>${Math.abs(gap) < 0.01 ? 'Endeksle başa baş' : gap > 0 ? `Endeksin ${points(gap)} önünde` : `Endeksin ${points(gap)} gerisinde`}</h1>
-      <p>${record.start && sinceDay(record.start)} portföy ${move(record.own)}, BIST&nbsp;100 ${move(record.index)}.</p>
+      <p>${record.start && sinceDay(record.start)} portföy ${move(record.own)}, BIST&nbsp;100 ${move(record.index)}.
+        ${behind && `Endeksin son kapanışı ${longDay(getIndexCloseDay())} gününden, bir gün geride.`}</p>
     </header>
 
     <section class="panel">

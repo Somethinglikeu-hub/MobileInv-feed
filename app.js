@@ -434,6 +434,23 @@ function validateLivePriceFeed(value) {
   return value;
 }
 
+/** The last day of the BIST 100 in the snapshot. In the evening it can be one day behind the stocks. */
+function getIndexCloseDay() {
+  return queryOne(`SELECT MAX(date) AS date FROM price_history_730d
+    WHERE close > 0 AND company_id = (SELECT id FROM companies WHERE ticker = 'XU100')`)?.date || null;
+}
+
+/** Then the quote of that day is its close. */
+function fillIndexClose(quote) {
+  const day = getPriceDataState().stockPriceDate;
+  if (!(getIndexCloseDay() < day) || !usableQuote(quote?.quote_time, null)
+    || marketDay.format(Date.parse(quote.quote_time)) !== day) return;
+  dbInstance.run(`INSERT OR REPLACE INTO price_history_730d (company_id, date, close, adjusted_close)
+    SELECT id, :day, :price, :price FROM companies WHERE ticker = 'XU100'`, { ':day': day, ':price': quote.price });
+  window.snapshotPrices.XU100 = window.livePrices.XU100 = quote.price;
+  rerenderLivePriceConsumers();
+}
+
 async function refreshLivePrices() {
   const controller = new AbortController();
   const timeout = setTimeout(
@@ -450,6 +467,7 @@ async function refreshLivePrices() {
     }
     const feed = validateLivePriceFeed(await response.json());
     window.liveFeedGeneratedAt = feed.generated_at || null;
+    fillIndexClose(feed.prices.XU100);
     const closeDay = getPriceDataState().stockPriceDate;
     const nextPrices = { ...window.snapshotPrices };
     const nextDetails = {};

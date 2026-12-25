@@ -30,7 +30,8 @@ Eski dated handoff/progress belgelerini güncel talimat olarak kullanma.
   `tests/pwa-static-check.mjs` birlikte güncellenir.
 - `vendor/` runtime dosyaları CDN bağımlılığını kaldırır; lisans/sürüm birlikte
   korunur.
-- `app.js` veri ve hesap, `ui.js` ortak parçalar, `bist.js` ve `us.js` ekranlardır.
+- `app.js` veri ve hesap, `ui.js` ortak parçalar, `mine.js` kullanıcının cihazda duran kendi
+  portföyü, `bist.js` ve `us.js` ekranlardır.
   Sırf satır sayısı için bölme veya silme yapma; refactor ayrı PR, statik + etkileşimli regresyon testi ister.
 - Android aktif geliştirme hedefi değildir.
 

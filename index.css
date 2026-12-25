@@ -59,6 +59,7 @@ body {
 h1 { font-size: 31px; line-height: 1.12; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
 h2 { font-size: 20px; line-height: 1.25; font-weight: 600; text-wrap: balance; }
 h3 { font-size: 17px; line-height: 1.3; font-weight: 600; }
+.total { font-size: 31px; line-height: 1.12; }
 b, em { font-weight: 600; font-style: normal; }
 small { font-size: 15px; line-height: 1.35; }
 ul, ol { padding: 0; list-style: none; }
@@ -75,7 +76,7 @@ button { padding: 0; border: 0; background: none; text-align: inherit; cursor: p
 .up, .down, .flat { white-space: nowrap; }
 p { text-wrap: pretty; }
 .hint { font-size: 15px; line-height: 1.4; color: var(--ink3); }
-.hint a { color: inherit; text-underline-offset: 3px; }
+:is(.hint, .today) a { color: inherit; text-underline-offset: 3px; }
 .link { font-weight: 500; text-decoration: underline; text-decoration-color: var(--tick); text-underline-offset: 3px; }
 .empty { padding: 24px 0; color: var(--ink3); }
 /* A page name that only a screen reader needs. */
@@ -95,6 +96,8 @@ p { text-wrap: pretty; }
 .segment { display: inline-flex; padding: 3px; border-radius: 8px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
 .segment button { min-width: 60px; min-height: 38px; padding: 0 14px; border-radius: 6px; text-align: center; font-weight: 500; color: var(--ink2); }
 .segment button[aria-pressed="true"] { background: var(--ink); color: var(--card); font-weight: 600; }
+
+.segment.whole { display: grid; grid-template-columns: 1fr 1fr; }
 
 .tabs {
   position: fixed; inset: auto 0 0; z-index: 3;
@@ -231,6 +234,7 @@ main { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .table li { padding: 10px 0; border-top: 1px solid var(--line); }
 .table li > span:first-child { color: var(--ink2); }
 .columns + .table { margin-top: 6px; }
+.table.sums li { grid-template-columns: minmax(0, 1fr) auto minmax(84px, auto); }
 .period { border-top: 1px solid var(--line); }
 .columns + .period { margin-top: 6px; }
 .period + .period { margin-top: 0; }
@@ -284,6 +288,11 @@ select { display: block; width: 100%; height: 44px; margin-top: 2px; padding: 0 
 .setting .segment button { min-width: 0; padding: 0 12px; }
 .costs { display: flex; gap: 12px; }
 .costs input { width: 74px; height: 44px; margin-left: 4px; padding: 0 10px; border: 1px solid var(--tick); border-radius: 6px; background: var(--card); text-align: right; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+.fields label { font-size: 15px; line-height: 1.3; color: var(--ink2); }
+.fields input, #mine-cash { width: 100%; height: 48px; padding: 0 12px; border: 1px solid var(--tick); border-radius: 6px; background: var(--card); color: var(--ink); font-size: 17px; }
+.fields input { margin-top: 4px; }
+#mine-cash { width: 140px; text-align: right; }
 .amount { display: block; font-weight: 500; }
 .amount input { display: block; width: 100%; height: 60px; margin-top: 6px; padding: 0 14px; border: 1px solid var(--tick); border-radius: 6px; background: var(--card); font-size: 28px; font-weight: 600; }
 

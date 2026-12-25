@@ -38,8 +38,8 @@ function usFlags(text) {
 
 /** Claude's reading of the list is about one day. A warning that came later must not hide behind it. */
 function usUnread(item) {
-  const { day, notes = {} } = us.data.review || {};
-  return !notes[item.t] || item.flags.split('; ').some(text => !(/\((.+)\)$/.exec(text)?.[1] <= day));
+  const note = us.data.review?.notes[item.t];
+  return !note || item.flags.split('; ').some(text => !(/\((.+)\)$/.exec(text)?.[1] <= note.reviewed));
 }
 
 const usDay = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
@@ -164,11 +164,11 @@ function usToday(tradesLeft) {
   const ahead = daysBetweenIsoDates(today, trade);
   if (ahead >= 0) {
     return [ahead === 0 ? 'Bugün işlem günü' : 'Yeni liste hazır',
-      `${weekDay(trade)}: ${sold.length} satış, ${holdings.filter(item => item.action === 'BUY').length} alım.`];
+      `${weekDay(trade)}: ${sold.length} satış, ${holdings.filter(item => item.action === 'BUY').length} alım.`, ahead > 0 && trade];
   }
   if (tradesLeft) return [`${tradesLeft} işlem kaldı`, `${longDay(trade)} yenilemesinden. Yaptıklarını aşağıda işaretle.`];
-  if (today > signal) return ['Yeni liste bekleniyor', `İşlem günü ${weekDay(next)}. Liste yayınlanınca burada görünür.`];
-  return ['Bugün işlem yok', `Liste ${weekDay(signal)} kapanışından sonra yenilenecek, ${daysBetweenIsoDates(today, signal)}\u00a0gün var.`];
+  if (today > signal) return ['Yeni liste bekleniyor', `İşlem günü ${weekDay(next)}. Liste yayınlanınca burada görünür.`, today < next && next];
+  return ['Bugün işlem yok', `Liste ${weekDay(signal)} kapanışından sonra yenilenecek, ${daysBetweenIsoDates(today, signal)}\u00a0gün var.`, next];
 }
 
 function usHolding(stock) {
@@ -222,12 +222,12 @@ function usPortfolio() {
   const trades = openTrades(trade, today,
     sold.map(item => ({ id: item.t, ticker: item.t, words: item.name, side: '' })),
     bought.map(item => ({ id: item.t, ticker: item.t, words: item.name, side: buySide(item.t, item.price) })));
-  const [title, words] = usToday(trades.left);
+  const [title, words, remember] = usToday(trades.left);
   const fund = test.vs.SPY;
   return html`
     <header class="today">
       <h1>${title}</h1>
-      <p>${words}</p>
+      <p>${words} ${remember && calendarLink(remember, 'ABD işlem günü', '0930', '1000', 'America/New_York')}</p>
       ${trade <= today && ruler(trade, next, today)}
     </header>
     <button class="notice" data-do="tab" data-tab="sonuclar">${icon('alert')}<span><b>Bu listenin bir fondan iyi olduğu kanıtlanmadı.</b>
@@ -235,12 +235,13 @@ function usPortfolio() {
     ${trades.panel}
 
     <section class="panel">
-      <h2>${holdings.length} hisse, eşit paylı</h2>
+      ${sideSwitch()}
+      ${showsMine() ? mineHoldings(trades) : html`<h2>${holdings.length} hisse, eşit paylı</h2>
       ${usStanding(holdings)}
       ${falling.length > 0 && html`<p>${falling.map(item => item.t).join(', ')} ilk ${rules.hold_rank} dışında. Yenileme günü de öyleyse satılacak.</p>`}
       ${!trades.panel && html`<div class="buttons"><button class="button strong" data-do="budget">Paramı dağıt</button></div>`}
       <p class="gauge-key" aria-hidden="true"><span class="k-now">${longDay(day)} sırası</span><span class="k-end">satış sınırı, ${rules.hold_rank}</span></p>
-      <ul class="rows">${holdings.map(usHolding)}</ul>
+      <ul class="rows">${holdings.map(usHolding)}</ul>`}
     </section>
 
     ${us.data.review && usReading(holdings)}
@@ -320,12 +321,13 @@ function usStock(ticker) {
         <h3>${item.action ? item.since ? html`Portföyde, ${move(item.ret)}` : 'Alınacak' : 'Portföyde değil'}</h3>
         <p>${item.action && item.since && `Model hesabında ${longDay(item.since)} kapanışında girdi. `}${item.rank
           ? `${longDay(day)} kapanışına göre ${num(item.rank)}. sırada. ${item.action ? `İlk ${rules.hold_rank} dışına çıkarsa bir sonraki yenilemede satılır.` : `Alınmak için ilk ${rules.size} civarına girmesi gerekir.`}`
-          : 'İlk 1000 şirket arasında değil, bir sonraki yenilemede satılır.'}</p>
+          : 'Artık sıralamada değil, bir sonraki yenilemede satılır.'}</p>
         ${rankScale(item.rank, rules.hold_rank)}
       </section>
+      ${mineOne(ticker)}
       ${item.read && html`<section class="panel"><h3>Claude’un notu</h3>
         <p>${item.read.note}</p>
-        <p class="hint">${longDay(us.data.review.day)} tarihli yorum, yanılabilir. Kaynak: <a href="${item.read.source}" target="_blank" rel="noopener noreferrer">${new URL(item.read.source).hostname.replace('www.', '')}</a></p></section>`}
+        <p class="hint">${longDay(item.read.reviewed)} tarihli yorum, yanılabilir. Kaynak: <a href="${item.read.source}" target="_blank" rel="noopener noreferrer">${new URL(item.read.source).hostname.replace('www.', '')}</a></p></section>`}
       <section class="panel">${!us.prices ? html`<p class="empty">Grafik yükleniyor</p>`
         : us.prices.failed ? html`<p class="empty">Grafik için bağlantı gerekiyor.</p>`
           : priceChart(usSeries(ticker), { mark: item.since, note: `Temettü dahil.${item.since ? ' Nokta, modelin girdiği gün.' : us.now ? ` ${longDay(day)} kapanışına kadar.` : ''}` })}</section>
@@ -455,6 +457,16 @@ MARKETS.us = {
   freshness: usFreshness,
   screens: { portfoy: usPortfolio, hisseler: usList, sonuclar: usResults, bilgi: usInfo },
   sheets: {},
+  fractional: true,
+  dayWord: () => us.now ? usDayWord() : longDay(us.data.prices_to),
+  quote(ticker) {
+    const item = us.find.get(ticker);
+    return item && { name: item.name, price: item.price, today: item.today };
+  },
+  /** Shares today for one share on that day. */
+  split(ticker, day) {
+    return [...us.data.splits[ticker] || [], ...us.now?.splits?.[ticker] || []].reduce((all, [on, ratio]) => on > day ? all * ratio : all, 1);
+  },
   stock: usStock,
   filter: usFilter,
   row: usRow,
@@ -473,8 +485,7 @@ MARKETS.us = {
     return {
       share: 1,
       size: us.data.rules.size,
-      items: usHoldings().filter(item => item.price).map(item => ({ ticker: item.t, price: item.price })),
-      fractional: true,
+      items: usHoldings().map(item => ({ ticker: item.t, price: item.price })),
       note: `Model portföyünü ${us.now ? 'en yeni fiyatlarla' : 'son kapanış fiyatıyla'} kurmak için.${days > 0 ? ` Liste ${days} gün sonra değişecek.` : ''}`,
     };
   },

@@ -6,6 +6,7 @@ const APP_SHELL = [
   './portfolio-costs.js?v=29',
   './app.js?v=29',
   './ui.js?v=29',
+  './mine.js?v=29',
   './us.js?v=29',
   './bist.js?v=29',
   './manifest.webmanifest?v=29',

@@ -28,6 +28,7 @@ function paint(el, content) {
     const field = document.activeElement;
     const focused = el.contains(field) ? field.id : '';
     const caret = focused ? field.selectionStart : null;
+    const typed = focused && field.matches('input') ? field.value : null;
     el.painted = text;
     el.innerHTML = text;
     for (const [id, isOpen] of open) {
@@ -37,6 +38,7 @@ function paint(el, content) {
     const again = focused && document.getElementById(focused);
     if (again) {
       again.focus({ preventScroll: true });
+      if (typed != null) again.value = typed;
       if (caret != null) again.setSelectionRange(caret, caret);
     }
   }
@@ -588,6 +590,14 @@ function bar(name, value, words) {
     <span class="bar"><i style="width:${Math.max(0, Math.min(100, value || 0)).toFixed(0)}%"></i></span><small>${words}</small></li>`;
 }
 
+/** Opens Google Calendar with the first half hour of the trade day filled in, in the time of its market. */
+function calendarLink(day, name, from, to, zone) {
+  const at = time => `${day.replaceAll('-', '')}T${time}00`;
+  const query = new URLSearchParams({ action: 'TEMPLATE', text: name, dates: `${at(from)}/${at(to)}`, ctz: zone,
+    details: 'Satılacakları ve alınacakları uygulamanın Portföy sayfası gösterir.' });
+  return html`<a href="https://calendar.google.com/calendar/render?${String(query)}" target="_blank" rel="noopener noreferrer">Takvime ekle</a>`;
+}
+
 function facts(rows) {
   return html`<dl class="facts">${rows.filter(Boolean).map(([name, value, note]) => html`<div><dt>${name}</dt><dd>${value}${
     note && html`<small>${note}</small>`}</dd></div>`)}</dl>`;
@@ -608,23 +618,24 @@ function checklist(key, trades) {
 
 /** Price of a stock to buy, and how many when the sum is known. */
 function buySide(ticker, price) {
-  const plan = market().budget();
-  const row = shareOut(plan, budgetAmount()).find(item => item.ticker === ticker);
-  return row?.count ? html`<b>${pieces(row.count, plan)}</b><small>${money(price)}</small>` : html`<b>${money(price)}</b>`;
+  const row = shareOut(market().budget(), budgetAmount()).find(item => item.ticker === ticker);
+  return row?.count ? html`<b>${pieces(row.count)}</b><small>${money(price)}</small>` : html`<b>${money(price)}</b>`;
 }
 
 /**
  * The trades of a new list. They stay on the page from the day the list is out until four days after the trade day,
- * or until all are ticked.
+ * or until all are ticked. `exits` were sold by the model after that day. The fresh ones are still to do.
  */
-function openTrades(day, today, sells, buys) {
+function openTrades(day, today, sells, buys, exits = []) {
+  if (ownsAny()) return mineTrades(day, today, sells, exits);
   const key = `bp_trade_done_${state.market === 'us' ? 'us_' : ''}${day}`;
   const passed = day ? daysBetweenIsoDates(day, today) : 5;
   const done = saved.list(key);
   const left = [...sells, ...buys].filter(trade => !done.has(trade.id)).length;
-  if (!sells.length && !buys.length || passed > 4 || passed > 0 && !left) return { key, left: 0, panel: '' };
+  const fresh = exits.filter(row => !done.has(row.id) && daysBetweenIsoDates(row.day, today) <= 4);
+  if (!sells.length && !buys.length || passed > 4 || passed > 0 && !left) return { key, left: 0, fresh, panel: '' };
   const amount = budgetAmount();
-  return { key, left: passed > 0 ? left : 0, panel: html`<section class="panel">
+  return { key, left: passed > 0 ? left : 0, fresh, panel: html`<section class="panel">
     <h2>${longDay(day)} işlemleri</h2>
     ${sells.length > 0 && html`<h3>Önce ${sells.length} satış</h3>${checklist(key, sells)}`}
     ${buys.length > 0 && html`<h3>${sells.length ? 'Sonra ' : ''}${buys.length} alış</h3>${checklist(key, buys)}`}
@@ -639,17 +650,24 @@ function openTrades(day, today, sells, buys) {
 const budgetKey = () => `bp_budget_${state.market}_v1`;
 const budgetAmount = () => Number(saved.get(budgetKey())) || 0;
 
-/** plan: { size, share, fractional, items: [{ ticker, price }] }. Every one of `size` stocks gets the same sum. */
+/** plan: { size, share, items: [{ ticker, price }] }. Every one of `size` stocks gets the same sum. */
 function shareOut(plan, amount) {
   const each = amount * plan.share / plan.size;
   return plan.items.filter(item => item.price).map(item => {
-    const count = plan.fractional ? each / item.price : Math.floor(each / item.price);
+    const count = roundPieces(each / item.price);
     return { ...item, count, cost: count * item.price };
   });
 }
 
-function pieces(count, plan) {
-  return `${num(count, plan.fractional && count < 100 ? 2 : 0)} adet`;
+/** BIST sells whole pieces. Brokers sell parts of US stocks. */
+const pieceDigits = count => !market().fractional || count >= 100 ? 0 : count >= 1 ? 2 : 4;
+
+function roundPieces(count) {
+  return market().fractional ? Number(count.toFixed(pieceDigits(count))) : Math.floor(count);
+}
+
+function pieces(count) {
+  return `${num(count, pieceDigits(count))} adet`;
 }
 
 function budgetSheet() {
@@ -682,8 +700,10 @@ function budgetResult(plan, amount) {
       rest >= 1 && ['Küsurattan artan', money(rest, 0)],
     ])}</section>
     <section class="panel"><ul class="rows">${rows.map(row => html`<li class="plain"><span class="who"><b>${row.ticker}</b><small>${money(row.price)}</small></span>
-      <span class="figures"><b>${pieces(row.count, plan)}</b><small>${money(row.cost, 0)}</small></span></li>`)}</ul>
+      <span class="figures"><b>${pieces(row.count)}</b><small>${money(row.cost, 0)}</small></span></li>`)}</ul>
       ${rows.some(row => !row.count) && html`<p class="hint">0 görünen hissede bir adet bile bu paya sığmıyor.</p>`}
+      <div class="buttons"><button class="button strong" data-do="mine-bought">${ownsAny() ? 'Bunları da aldım, portföyüme ekle' : 'Bunları aldım, portföyüme yaz'}</button></div>
+      <p class="hint">Farklı fiyattan veya adetten aldıysan sonra hisse sayfasında düzelt.</p>
     </section>`;
 }
 

@@ -65,12 +65,12 @@ function bistDataWarnings() {
 
 // --- Portföy ---
 
-/** The first thing to read: is there anything to do today? */
+/** The first thing to read: is there anything to do today? The third value is a day to put into the calendar. */
 function bistToday({ rotationDate, sells, buys, holds }, period, openExits, tradesLeft) {
   const ahead = rotationDate ? daysBetweenIsoDates(localIsoDate(), rotationDate) : null;
   if (ahead != null && ahead >= 0) {
     return [ahead === 0 ? 'Bugün işlem günü' : ahead === 1 ? 'Yarın işlem günü' : 'Yeni liste hazır',
-      `${weekDay(rotationDate)}: ${sells.length} satış, ${buys.length} alım. ${holds.length} hisse kalıyor.`];
+      `${weekDay(rotationDate)}: ${sells.length} satış, ${buys.length} alım. ${holds.length} hisse kalıyor.`, ahead > 0 && rotationDate];
   }
   if (openExits.length) {
     return [openExits.length === 1 ? `${openExits[0].ticker} satılmalı` : `${openExits.length} hisse satılmalı`,
@@ -80,7 +80,7 @@ function bistToday({ rotationDate, sells, buys, holds }, period, openExits, trad
   if (period.left === 0) return ['Bugün yenileme günü', 'Yeni liste henüz gelmedi. Birazdan yeniden bak.'];
   if (period.left == null) return ['Yeni liste bekleniyor', 'Yenileme tarihi geçti ama yeni liste yayınlanmadı.'];
   return [period.left === 1 ? 'Bugün işlem yok, yarın yenileme var' : 'Bugün işlem yok',
-    `Liste ${weekDay(period.next)} günü yenilenecek, ${period.left}\u00a0gün var.`];
+    `Liste ${weekDay(period.next)} günü yenilenecek, ${period.left}\u00a0gün var.`, period.next];
 }
 
 function bistAlerts(positions) {
@@ -148,13 +148,12 @@ function bistPortfolio() {
   const today = localIsoDate();
   const result = row => move(row.entry_price > 0 ? row.exit_price / row.entry_price - 1 : null);
 
+  const exits = riskExits.map(row => ({ id: `${row.ticker}@${row.exit_date}`, ticker: row.ticker, day: row.exit_date,
+    words: `${longDay(row.exit_date)}, ${exitWords(row.exit_reason)}`, side: result(row) }));
   const trades = openTrades(rotationDate, today,
     sells.map(row => ({ id: row.ticker, ticker: row.ticker, words: companyName(row.name), side: result(row) })),
-    buys.map(pos => ({ id: pos.ticker, ticker: pos.ticker, words: companyName(pos.name), side: buySide(pos.ticker, pos.price) })));
-  const done = saved.list(trades.key);
-  const exits = riskExits.map(row => ({ ...row, id: `${row.ticker}@${row.exit_date}` }));
-  const freshExits = exits.filter(row => !done.has(row.id) && daysBetweenIsoDates(row.exit_date, today) <= 4);
-  const [title, words] = bistToday(decisions, period, freshExits, trades.left);
+    buys.map(pos => ({ id: pos.ticker, ticker: pos.ticker, words: companyName(pos.name), side: buySide(pos.ticker, pos.price) })), exits);
+  const [title, words, remember] = bistToday(decisions, period, trades.fresh, trades.left);
   const ahead = rotationDate > today;
 
   const cash = finiteNumber(homeSummary().cash_pct, 0);
@@ -162,7 +161,7 @@ function bistPortfolio() {
   return html`
     <header class="today">
       <h1>${title}</h1>
-      <p>${words}</p>
+      <p>${words} ${remember && calendarLink(remember, 'BIST işlem günü', '1000', '1030', 'Europe/Istanbul')}</p>
       ${ahead ? ruler(addDays(rotationDate, -period.weeks * 7), rotationDate, today)
         : period.left != null && ruler(rotationDate, period.next, today)}
     </header>
@@ -170,10 +169,9 @@ function bistPortfolio() {
     ${bistAlerts(positions).map(([pos, what, detail]) => html`<button class="notice" data-do="stock" data-ticker="${pos.ticker}">
       ${icon('alert')}<span><b>${pos.ticker} ${what}.</b> ${detail}</span></button>`)}
 
-    ${exits.length > 0 && html`<section class="panel">
+    ${exits.length > 0 && !ownsAny() && html`<section class="panel">
       <h2>Yenilemeden sonra satılanlar</h2>
-      ${checklist(trades.key, exits.map(row => ({ id: row.id, ticker: row.ticker,
-        words: `${longDay(row.exit_date)}, ${exitWords(row.exit_reason)}`, side: result(row) })))}
+      ${checklist(trades.key, exits)}
       <p class="hint">Sattığını veya sende olmadığını işaretle. Uygulama emir göndermez.</p>
     </section>`}
     ${trades.panel}
@@ -184,16 +182,17 @@ function bistPortfolio() {
       <p class="split-words"><span><b>${pct(1 - cash, 0)}</b> hisse</span><span><b>${pct(cash, 0)}</b> nakit</span></p>
       ${empty > 0 && html`<p class="hint">Satılan ${empty} hissenin payı da yenilemeye kadar nakitte bekler.</p>`}
       <div class="buttons">
-        ${!trades.panel && html`<button class="button strong" data-do="budget">Paramı dağıt</button>`}
+        ${!trades.panel && !showsMine() && html`<button class="button strong" data-do="budget">Paramı dağıt</button>`}
         <button class="button" data-do="sheet" data-sheet="nakit">${cash > 0 ? 'Neden nakit var?' : 'Nakit kuralı'}</button>
       </div>
     </section>
 
     <section class="panel">
-      <h2>${positions.length} hisse, ${empty > 0 ? `${empty} yer boş` : 'eşit paylı'}</h2>
+      ${sideSwitch()}
+      ${showsMine() ? mineHoldings(trades) : html`<h2>${positions.length} hisse, ${empty > 0 ? `${empty} yer boş` : 'eşit paylı'}</h2>
       ${bistStanding(positions, rotationDate)}
       <p class="gauge-key" aria-hidden="true"><span class="k-end">zarar-kes</span><span class="k-entry">giriş</span><span class="k-now">şimdi</span><span class="k-end">hedef</span></p>
-      <ul class="rows">${positions.map(bistHolding)}</ul>
+      <ul class="rows">${positions.map(bistHolding)}</ul>`}
     </section>
 
     ${rotationDate && !trades.panel && html`<section class="panel">
@@ -302,6 +301,7 @@ function bistStock(ticker) {
           : row.place ? `Alınabilir ${getBistStocks().filter(item => !item.blocker).length} hisse arasında puan sırası ${row.place}.`
             : 'Artık işlem görmüyor veya puanlanmıyor.'}</p>
       </section>`}
+      ${mineOne(ticker)}
 
       <section class="panel">${priceChart(series, {
         levels: pos && !pos.planned ? [
@@ -561,6 +561,18 @@ MARKETS.bist = {
   filter: bistFilter,
   row: bistRow,
   refresh: bistRefresh,
+  fractional: false,
+  dayWord: () => quoteDayWord('XU100'),
+  quote(ticker) {
+    const row = getBistStocks().find(item => item.ticker === ticker);
+    return row && { name: companyName(row.name), price: window.livePrices[ticker] ?? row.close, today: bistDayChange(row) };
+  },
+  /** Shares today for one share on that day. Bonus shares are frequent on BIST. */
+  split(ticker, day) {
+    return queryOne(`SELECT close / adjusted_close AS split FROM price_history_730d
+      WHERE company_id = (SELECT id FROM companies WHERE ticker = :t) AND date <= :day AND close > 0 AND adjusted_close > 0
+      ORDER BY date DESC LIMIT 1`, { ':t': ticker, ':day': day })?.split || 1;
+  },
   budget() {
     const positions = getBistPositions();
     const { left } = getRotationPeriod(getPriceDataState().portfolioDate);
@@ -569,7 +581,6 @@ MARKETS.bist = {
       // A place that a stop has emptied stays empty until the next list.
       size: Math.max(positions.length, Number(window.feedManifest?.rotation?.target_portfolio_size) || 0),
       items: positions.map(pos => ({ ticker: pos.ticker, price: pos.price })),
-      fractional: false,
       note: `Model portföyünü bugünkü fiyatla kurmak için.${left > 0 ? ` Liste ${left} gün sonra değişecek.` : ''}`,
     };
   },

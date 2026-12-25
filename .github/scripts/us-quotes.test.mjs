@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { build, extendRecord, growth } from './us-quotes.mjs';
+import { build, extendRecord, growth, realSplits } from './us-quotes.mjs';
 
 const rules = { cost_bps: 15 };
 const list = (...tickers) => tickers.map(t => ({ t }));
@@ -46,19 +46,27 @@ test('a new list replaces the old one and pays for what is traded', () => {
   assert.deepEqual(nav.own.slice(2), [1.0984, 1.2631]); // 1.1 * 0.9985, then * (1.2 + 1.1) / 2
 });
 
+test('only real splits count, and each of them once', () => {
+  const event = (day, numerator, denominator) => ({ date: Date.parse(`${day}T14:30:00Z`) / 1000, numerator, denominator });
+  assert.deepEqual(realSplits([event('2027-01-05', 8, 1), event('2027-01-06', 8, 1), event('2027-01-20', 1281, 1000), event('2027-02-01', 3, 2),
+    event('2027-02-02', 1, 15)]), [['2027-01-05', 8], ['2027-02-01', 1.5], ['2027-02-02', 1 / 15]]);
+});
+
 test('build: prices, a stock that did not trade, nothing new, too few prices', async t => {
   const at = Date.parse('2026-12-24T18:00:00Z') / 1000;
   const closes = { SPY: [100, 101], A: [10, 11], B: [20, 20] };
+  const prices = { SPY: 101, A: 11, B: 20 };
   let known = ['SPY', 'A', 'B'];
   let end = at;
   t.mock.method(globalThis, 'fetch', async url => {
     const { pathname, searchParams } = new URL(url);
     if (pathname.startsWith('/v8/')) {
       const adjclose = closes[pathname.split('/').at(-1)];
-      return Response.json({ chart: { result: [{ meta: { regularMarketTime: at, currentTradingPeriod: { regular: { start: at - 12_600, end } } }, timestamp: [at - 86_400, at], indicators: { adjclose: [{ adjclose }] } }] } });
+      return Response.json({ chart: { result: [{ meta: { regularMarketTime: at, regularMarketPrice: prices[pathname.split('/').at(-1)], currentTradingPeriod: { regular: { start: at - 12_600, end } } }, timestamp: [at - 86_400, at],
+        events: { splits: { a: { date: at - 86_400, numerator: 3, denominator: 1 }, b: { date: at, numerator: 2, denominator: 1 } } }, indicators: { adjclose: [{ adjclose }] } }] } });
     }
     const result = searchParams.get('symbols').split(',').filter(symbol => known.includes(symbol)).map(symbol => ({
-      symbol, response: [{ meta: { regularMarketPrice: closes[symbol][1], chartPreviousClose: closes[symbol][0], regularMarketTime: symbol === 'B' ? at - 86_400 : at } }],
+      symbol, response: [{ meta: { regularMarketPrice: prices[symbol], chartPreviousClose: closes[symbol][0], regularMarketTime: symbol === 'B' ? at - 86_400 : at } }],
     }));
     return Response.json({ spark: { result } });
   });
@@ -67,11 +75,13 @@ test('build: prices, a stock that did not trade, nothing new, too few prices', a
   assert.deepEqual(answer, {
     schema: 1, base: '2026-12-23', time: '2026-12-24T18:00:00.000Z', closed: true,
     quotes: { SPY: [101, 100], A: [11, 10], B: [20] },
-    growth: { dates: ['2026-12-23', '2026-12-24'], lines: { SPY: [1, 1.01], A: [1, 1.1] } }, record: null,
+    growth: { dates: ['2026-12-23', '2026-12-24'], lines: { SPY: [1, 1.01], A: [1, 1.1] } }, splits: { A: [['2026-12-24', 2]] }, record: null,
   });
   assert.equal(await build(data, answer), null);
   end = at + 60;
   assert.equal((await build(data, { ...answer, base: '2026-12-22' })).closed, false);
+  closes.A = [10, null]; // Yahoo has no close yet, only the last trade.
+  assert.deepEqual((await build(data, null)).growth.lines.A, [1, 1.1]);
   known = ['SPY'];
   await assert.rejects(build(data, null), /Only 1 of 3/);
 });

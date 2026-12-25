@@ -417,7 +417,8 @@ function usInfo() {
     <header class="today"><h1>Nasıl kullanılır?</h1></header>
     <section class="panel"><ol class="how">
       <li><b>Üç ayda bir işlem yap.</b> Liste Şubat, Mayıs, Ağustos ve Kasım’ın son işlem günü kapanışından sonra yenilenir, ertesi işlem günü alınıp satılır.</li>
-      <li><b>Parayı ${rules.size} hisseye eşit böl.</b> “Paramı dağıt” her birine düşen tutarı hesaplar.</li>
+      <li><b>Parayı ${rules.size} hisseye eşit böl.</b> “Paramı dağıt” her birine düşen adedi hesaplar.</li>
+      <li><b>Aldıklarını “Benim” tarafına yaz.</b> Uygulama her yenilemede senin adetlerine göre neyi satıp neyi alacağını söyler. Yazdıkların bu cihazda kalır.</li>
       <li><b>Arada bir şey yapma.</b> Zarar-kes veya hedef yok. Hisse, yenileme günü ilk ${rules.hold_rank} içindeyse kalır.</li>
       <li><b>Notları ve uyarıları oku.</b> Claude her yeni listede hesabın göremediği şeyleri yazar. Model onlara göre alıp satmaz, karar senin.</li>
     </ol></section>

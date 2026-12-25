@@ -500,6 +500,7 @@ function bistInfo() {
       <ol class="how">
         <li><b>Dört haftada bir Pazartesi işlem yap.</b> O gün Portföy sayfası satılacakları ve alınacakları sırayla gösterir.</li>
         <li><b>Hisse payını 8’e eşit böl.</b> “Paramı dağıt” her hisseden kaç adet düştüğünü hesaplar.</li>
+        <li><b>Aldıklarını “Benim” tarafına yaz.</b> Uygulama her yenilemede senin adetlerine göre neyi satıp neyi alacağını söyler. Yazdıkların bu cihazda kalır.</li>
         <li><b>Arada yalnızca uyarıya bak.</b> Bir hisse zarar-kes sınırına inerse veya hedefine çıkarsa model o akşam satar ve sayfanın en üstünde yazar.</li>
         <li><b>Nakit payına uy.</b> Model piyasayı riskli bulduğunda paranın bir kısmını nakitte tutar.</li>
       </ol>

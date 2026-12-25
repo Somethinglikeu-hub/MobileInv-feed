@@ -116,7 +116,7 @@ function mineTradeList(reasons = []) {
   return html`
     ${sells.length > 0 && html`<h3>${buys.length ? 'Önce ' : ''}${sells.length} satış</h3>${tradeRows(sells, ticker => why.get(ticker) || name(ticker))}`}
     ${buys.length > 0 && html`<h3>${sells.length ? 'Sonra ' : ''}${buys.length} alış</h3>${tradeRows(buys, name)}`}
-    <p class="hint">Yaptığın işleme dokun, portföyüne yazılsın. Kalan hisselerin adedini değiştirmen gerekmez. Uygulama emir göndermez.</p>`;
+    <p class="hint">Yaptığın işleme dokun, portföyüne yazılsın. Kalan hisselerin adedi aynı kalabilir. Uygulama emir göndermez.</p>`;
 }
 
 /** Like openTrades(), but for the user's own pieces: what is still missing is still to do. */

@@ -42,8 +42,7 @@ const sumOf = (rows, value) => rows.reduce((sum, row) => sum + value(row), 0);
 
 /**
  * What it takes to hold what the model holds. Stocks that left the list are sold, and that money goes in equal parts
- * to the free places. Stocks that stay are left alone. In the US test, evening them out doubled the trades and changed
- * the result by only 0.2 points a year.
+ * to the free places. Stocks that stay are left alone, which halves the number of trades.
  */
 function modelTrades({ cash, rows }, { items, size, share }) {
   const listed = new Set(items.map(item => item.ticker));

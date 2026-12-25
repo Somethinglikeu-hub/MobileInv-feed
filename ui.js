@@ -786,6 +786,7 @@ document.addEventListener('change', event => {
 document.addEventListener('DOMContentLoaded', () => {
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
   if (window.history.state?.sheet) window.history.replaceState(null, '');
+  if (!market()) state.market = 'bist';
   market().open?.();
   renderPage();
   initApp();

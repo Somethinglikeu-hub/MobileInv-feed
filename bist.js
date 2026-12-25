@@ -66,17 +66,18 @@ function bistDataWarnings() {
 // --- Portföy ---
 
 /** The first thing to read: is there anything to do today? The third value is a day to put into the calendar. */
-function bistToday({ rotationDate, sells, buys, holds }, period, openExits, tradesLeft) {
+function bistToday({ rotationDate, sells, buys, holds }, period, { fresh, left, done }) {
   const ahead = rotationDate ? daysBetweenIsoDates(localIsoDate(), rotationDate) : null;
+  if (done) return ['Bugünün işlemleri tamam', `Sıradaki liste ${weekDay(period.next)} günü.`, period.next];
   if (ahead != null && ahead >= 0) {
     return [ahead === 0 ? 'Bugün işlem günü' : ahead === 1 ? 'Yarın işlem günü' : 'Yeni liste hazır',
       `${weekDay(rotationDate)}: ${sells.length} satış, ${buys.length} alım. ${holds.length} hisse kalıyor.`, ahead > 0 && rotationDate];
   }
-  if (openExits.length) {
-    return [openExits.length === 1 ? `${openExits[0].ticker} satılmalı` : `${openExits.length} hisse satılmalı`,
+  if (fresh.length) {
+    return [fresh.length === 1 ? `${fresh[0].ticker} satılmalı` : `${fresh.length} hisse satılmalı`,
       'Model yenileme gününü beklemeden çıktı. Yerine yenisi alınmaz, para nakitte bekler.'];
   }
-  if (tradesLeft) return [`${tradesLeft} işlem kaldı`, `${longDay(rotationDate)} yenilemesinden. Yaptıklarını aşağıda işaretle.`];
+  if (left) return [`${left} işlem kaldı`, `${longDay(rotationDate)} yenilemesinden. Yaptıklarını aşağıda işaretle.`];
   if (period.left === 0) return ['Bugün yenileme günü', 'Yeni liste henüz gelmedi. Birazdan yeniden bak.'];
   if (period.left == null) return ['Yeni liste bekleniyor', 'Yenileme tarihi geçti ama yeni liste yayınlanmadı.'];
   return [period.left === 1 ? 'Bugün işlem yok, yarın yenileme var' : 'Bugün işlem yok',
@@ -153,7 +154,7 @@ function bistPortfolio() {
   const trades = openTrades(rotationDate, today,
     sells.map(row => ({ id: row.ticker, ticker: row.ticker, words: companyName(row.name), side: result(row) })),
     buys.map(pos => ({ id: pos.ticker, ticker: pos.ticker, words: companyName(pos.name), side: buySide(pos.ticker, pos.price) })), exits);
-  const [title, words, remember] = bistToday(decisions, period, trades.fresh, trades.left);
+  const [title, words, remember] = bistToday(decisions, period, trades);
   const ahead = rotationDate > today;
 
   const cash = finiteNumber(homeSummary().cash_pct, 0);

@@ -23,7 +23,7 @@ const showsMine = () => saved.get(sideKey()) === 'mine';
 
 /** Pieces and cost today. A split since the day that was written changes both. */
 function afterSplit(ticker, { n, c, d }) {
-  const split = market().split(ticker, d);
+  const split = Number(market().split(ticker, d).toFixed(6));
   return { split, count: split === 1 ? n : roundPieces(n * split), cost: c ? c / split : null };
 }
 
@@ -71,7 +71,10 @@ function book(mine, ticker, count, price) {
 /** Keep it and, when there is something to say, offer the way back. */
 let mineBefore = null;
 function saveMine(mine, words) {
-  if (!ownsAny()) saved.set(sideKey(), 'mine');
+  if (!ownsAny()) {
+    saved.set(sideKey(), 'mine');
+    navigator.storage?.persist?.(); // Typed by hand, so the browser should not clear it when space runs out.
+  }
   mineBefore = [mineKey(), saved.get(mineKey())];
   saved.set(mineKey(), JSON.stringify(mine));
   renderPage();
@@ -125,7 +128,7 @@ function mineTrades(day, today, sells, exits) {
   const count = todo.sells.length + todo.buys.length;
   const fresh = exits.filter(row => held.has(row.ticker) && daysBetweenIsoDates(row.day, today) <= 4);
   const open = count > 0 && (passed <= 4 || fresh.length > 0);
-  return { left: open && passed > 0 && passed <= 4 ? count : 0, fresh, panel: open && html`<section class="panel">
+  return { left: open && passed > 0 && passed <= 4 ? count : 0, done: !count && passed === 0, fresh, panel: open && html`<section class="panel">
     <h2>${passed <= 4 ? `${longDay(day)} işlemlerin` : 'Satman gereken'}</h2>
     ${mineTradeList([...exits, ...sells])}</section>` };
 }
@@ -140,7 +143,8 @@ function mineHoldings(trades) {
   if (!rows.length && !cash) {
     return html`<h2>Kendi portföyün henüz boş</h2>
       <p>Aldığın hisseleri bir kez yaz. Her yenilemede neyi kaç adet alıp satacağını, kârını ve zararını burada gör. Yazdıkların bu cihazdan çıkmaz.</p>
-      <div class="buttons"><button class="button strong" data-do="budget">Paramı dağıt</button></div>
+      <div class="buttons"><button class="button strong" data-do="budget">Paramı dağıt</button>
+        ${mineBefore?.[0] === mineKey() && mineBefore[1] && html`<button class="button" data-do="mine-undo">Sildiğimi geri getir</button>`}</div>
       <p class="hint">Hissen varsa: hisseye dokun, “Bende var” bölümüne adedini yaz.</p>`;
   }
   const plan = market().budget();

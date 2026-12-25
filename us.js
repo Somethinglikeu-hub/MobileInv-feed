@@ -158,15 +158,16 @@ const usHoldings = () => us.data.holdings.map(item => us.find.get(item.t));
 
 // --- Portföy ---
 
-function usToday(tradesLeft) {
+function usToday({ left, done }) {
   const { trade, sold, holdings, next_signal: signal, next_trade: next } = us.data;
   const today = usDay.format(Date.now());
   const ahead = daysBetweenIsoDates(today, trade);
+  if (done) return ['Bugünün işlemleri tamam', `Sıradaki liste ${weekDay(signal)} kapanışından sonra.`, next];
   if (ahead >= 0) {
     return [ahead === 0 ? 'Bugün işlem günü' : 'Yeni liste hazır',
       `${weekDay(trade)}: ${sold.length} satış, ${holdings.filter(item => item.action === 'BUY').length} alım.`, ahead > 0 && trade];
   }
-  if (tradesLeft) return [`${tradesLeft} işlem kaldı`, `${longDay(trade)} yenilemesinden. Yaptıklarını aşağıda işaretle.`];
+  if (left) return [`${left} işlem kaldı`, `${longDay(trade)} yenilemesinden. Yaptıklarını aşağıda işaretle.`];
   if (today > signal) return ['Yeni liste bekleniyor', `İşlem günü ${weekDay(next)}. Liste yayınlanınca burada görünür.`, today < next && next];
   return ['Bugün işlem yok', `Liste ${weekDay(signal)} kapanışından sonra yenilenecek, ${daysBetweenIsoDates(today, signal)}\u00a0gün var.`, next];
 }
@@ -222,7 +223,7 @@ function usPortfolio() {
   const trades = openTrades(trade, today,
     sold.map(item => ({ id: item.t, ticker: item.t, words: item.name, side: '' })),
     bought.map(item => ({ id: item.t, ticker: item.t, words: item.name, side: buySide(item.t, item.price) })));
-  const [title, words, remember] = usToday(trades.left);
+  const [title, words, remember] = usToday(trades);
   const fund = test.vs.SPY;
   return html`
     <header class="today">
@@ -465,7 +466,7 @@ MARKETS.us = {
   },
   /** Shares today for one share on that day. */
   split(ticker, day) {
-    return [...us.data.splits[ticker] || [], ...us.now?.splits?.[ticker] || []].reduce((all, [on, ratio]) => on > day ? all * ratio : all, 1);
+    return [...us.data.splits?.[ticker] || [], ...us.now?.splits?.[ticker] || []].reduce((all, [on, ratio]) => on > day ? all * ratio : all, 1);
   },
   stock: usStock,
   filter: usFilter,

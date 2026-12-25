@@ -635,7 +635,7 @@ function openTrades(day, today, sells, buys, exits = []) {
   const fresh = exits.filter(row => !done.has(row.id) && daysBetweenIsoDates(row.day, today) <= 4);
   if (!sells.length && !buys.length || passed > 4 || passed > 0 && !left) return { key, left: 0, fresh, panel: '' };
   const amount = budgetAmount();
-  return { key, left: passed > 0 ? left : 0, fresh, panel: html`<section class="panel">
+  return { key, left: passed > 0 ? left : 0, done: !left && passed === 0, fresh, panel: html`<section class="panel">
     <h2>${longDay(day)} işlemleri</h2>
     ${sells.length > 0 && html`<h3>Önce ${sells.length} satış</h3>${checklist(key, sells)}`}
     ${buys.length > 0 && html`<h3>${sells.length ? 'Sonra ' : ''}${buys.length} alış</h3>${checklist(key, buys)}`}
@@ -663,7 +663,7 @@ function shareOut(plan, amount) {
 const pieceDigits = count => !market().fractional || count >= 100 ? 0 : count >= 1 ? 2 : 4;
 
 function roundPieces(count) {
-  return market().fractional ? Number(count.toFixed(pieceDigits(count))) : Math.floor(count);
+  return market().fractional ? Number(count.toFixed(pieceDigits(count))) : Math.floor(count + 1e-6);
 }
 
 function pieces(count) {
@@ -702,8 +702,8 @@ function budgetResult(plan, amount) {
     <section class="panel"><ul class="rows">${rows.map(row => html`<li class="plain"><span class="who"><b>${row.ticker}</b><small>${money(row.price)}</small></span>
       <span class="figures"><b>${pieces(row.count)}</b><small>${money(row.cost, 0)}</small></span></li>`)}</ul>
       ${rows.some(row => !row.count) && html`<p class="hint">0 görünen hissede bir adet bile bu paya sığmıyor.</p>`}
-      <div class="buttons"><button class="button strong" data-do="mine-bought">${ownsAny() ? 'Bunları da aldım, portföyüme ekle' : 'Bunları aldım, portföyüme yaz'}</button></div>
-      <p class="hint">Farklı fiyattan veya adetten aldıysan sonra hisse sayfasında düzelt.</p>
+      ${rows.some(row => row.count) && html`<div class="buttons"><button class="button strong" data-do="mine-bought">${ownsAny() ? 'Bunları da aldım, portföyüme ekle' : 'Bunları aldım, portföyüme yaz'}</button></div>
+      <p class="hint">Farklı fiyattan veya adetten aldıysan sonra hisse sayfasında düzelt.</p>`}
     </section>`;
 }
 

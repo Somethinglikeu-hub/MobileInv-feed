@@ -12,6 +12,7 @@ for the newest prices and writes `us_quotes.json` next to it. The file holds:
 - `quotes`: the price now and the close of the day before, for each stock.
 - `growth`: what one dollar became since the last full run, for the holdings
   and the S&P 500 fund. Dividends are included.
+- `splits`: splits of the holdings since the last full run.
 - `record`: the record of the published lists until now.
 
 The phone app uses the file only if its `base` is the `prices_to` of `us.json`.

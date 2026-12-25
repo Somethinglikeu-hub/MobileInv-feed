@@ -1,8 +1,8 @@
 /**
  * Model portfolio transaction-cost settings and return math.
  *
- * Prices always come from the public model ledger. The browser stores only the
- * selected broker rates and gross/net view; no personal fills or trades exist.
+ * Prices always come from the public model ledger. The browser stores the selected
+ * broker rates and gross/net view. The user's own pieces (mine.js) never enter here.
  */
 (function exposePortfolioCosts(root, factory) {
   const api = factory();

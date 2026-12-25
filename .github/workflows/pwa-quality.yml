@@ -27,6 +27,5 @@ jobs:
 
       - name: Validate JavaScript and published assets
         run: |
-          node --check app.js
-          node --check sw.js
-          node tests/pwa-static-check.mjs
+          for file in *.js; do node --check "$file"; done
+          for file in tests/*.mjs; do node "$file"; done

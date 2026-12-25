@@ -2,894 +2,98 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <title>BIST Picker — Mobil Portföy Takip</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>BIST Picker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="BIST model portföyü: bugün ne yapılacak, hangi hisseler var, sonuç ne.">
 
-  <!-- Force no-cache on iOS Safari / PWA -->
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-
-  <!-- PWA Meta Tags for iOS & Android -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="BistPicker">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#0b1017">
-
-  <!-- Icons for PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="BistPicker">
+  <meta name="theme-color" content="#ECEDEF">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="manifest" href="./manifest.webmanifest?v=28">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest?v=29">
 
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="./index.css?v=28">
+  <script>
+    // Before the first paint, so that a dark screen does not flash white.
+    function applyTheme() {
+      let theme = null;
+      try { theme = localStorage.getItem('bp_theme_v1'); } catch { /* storage is blocked */ }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#121315' : '#ECEDEF';
+    }
+    applyTheme();
+  </script>
+  <link rel="preload" href="./fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./index.css?v=29">
 
-  <!-- Local runtime dependencies: first launch must not depend on a CDN. -->
-  <script src="./vendor/pako.min.js?v=28"></script>
-  <script src="./vendor/sql-wasm.js?v=28"></script>
-  <script src="./vendor/apexcharts.min.js?v=28"></script>
-  <script src="./portfolio-costs.js?v=28"></script>
-
-  <!-- Main Application Logic (deferred) -->
-  <script src="./app.js?v=28" defer></script>
+  <!-- Local copies: the first start must not depend on a CDN. -->
+  <script src="./vendor/pako.min.js?v=29" defer></script>
+  <script src="./vendor/sql-wasm.js?v=29" defer></script>
+  <script src="./portfolio-costs.js?v=29" defer></script>
+  <script src="./app.js?v=29" defer></script>
+  <script src="./ui.js?v=29" defer></script>
+  <script src="./mine.js?v=29" defer></script>
+  <script src="./bist.js?v=29" defer></script>
 </head>
 <body>
-  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
-    <symbol id="i-trending_up" viewBox="0 0 24 24"><path d="M3 18l6-7 4 3 8-10m-7 0h7v7"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM8 8V5h8v3M3 13h18m-10 0v2h2v-2"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></symbol>
-    <symbol id="i-public" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18"/></symbol>
-    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 1 7m8-10v5l3 2"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5m0-9v.4"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 4v6h-6m6 0a8 8 0 1 0-.7 6"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
-    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3L7.5 14 3 9.6l6.2-.9Z"/></symbol>
-    <symbol id="i-expand_more" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
-    <symbol id="i-chevron_right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
-    <symbol id="i-query_stats" viewBox="0 0 24 24"><path d="M4 20V9m6 11V4m6 16v-7m5 7H2"/></symbol>
-    <symbol id="i-psychology" viewBox="0 0 24 24"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></symbol>
-    <symbol id="i-radio_button_unchecked" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></symbol>
-    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3 2 21h20ZM12 10v4m0 3v.1"/></symbol>
-    <symbol id="i-task_alt" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6"/></symbol>
-    <symbol id="i-check_circle" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6"/></symbol>
-    <symbol id="i-error" viewBox="0 0 24 24"><path d="M12 3 2 21h20ZM12 10v4m0 3v.1"/></symbol>
-    <symbol id="i-notification_important" viewBox="0 0 24 24"><path d="M12 3 2 21h20ZM12 10v4m0 3v.1"/></symbol>
-    <symbol id="i-report" viewBox="0 0 24 24"><path d="M12 3 2 21h20ZM12 10v4m0 3v.1"/></symbol>
+  <svg width="0" height="0" aria-hidden="true" class="symbols">
+    <symbol id="i-portfolio" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18M8 4.5v5M16 9.5v5M11 14.5v5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0M15.2 15.2 20.5 20.5"/></symbol>
+    <symbol id="i-results" viewBox="0 0 24 24"><path d="M3.5 4v16.5H21M7 15.5l4-5 3.5 3L20 6.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0M12 11v5.2M12 7.6v.2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 4.5v5h-5M19 9.5A7.5 7.5 0 1 0 19.4 14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4ZM12 10v4.6M12 17.2v.2"/></symbol>
   </svg>
 
-  <!-- Simulated Mobile Viewport Mockup on Desktop Browsers -->
-  <div class="mobile-frame">
+  <header class="top">
+    <b class="brand">BIST Picker</b>
+    <p id="freshness"></p>
+    <button type="button" class="icon-button" data-do="refresh" aria-label="Yeni veri var mı bak">
+      <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+    </button>
+  </header>
 
-    <!-- 1. SPLASH SCREEN (Loading engine progress) -->
-    <div id="splash-screen" class="splash-container">
-      <div class="splash-brand">
-        <span class="material-symbols-rounded logo-icon"><svg class="glyph" aria-hidden="true"><use href="#i-trending_up"/></svg></span>
-        <h1 class="logo-title">BIST Picker</h1>
-        <p class="logo-subtitle">Değer Odaklı Akıllı Portföy</p>
-      </div>
+  <nav class="tabs" aria-label="Sayfalar">
+    <button type="button" data-do="tab" data-tab="portfoy" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-portfolio"/></svg>Portföy</button>
+    <button type="button" data-do="tab" data-tab="hisseler"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Hisseler</button>
+    <button type="button" data-do="tab" data-tab="sonuclar"><svg class="icon" aria-hidden="true"><use href="#i-results"/></svg>Sonuçlar</button>
+    <button type="button" data-do="tab" data-tab="bilgi"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Bilgi</button>
+  </nav>
 
-      <div class="loading-wrapper">
-        <div class="progress-bar-track">
-          <div id="splash-progress" class="progress-bar-fill" style="width: 0%;"></div>
-        </div>
-        <p id="splash-status" class="loading-status">Uygulama kütüphaneleri yükleniyor...</p>
-      </div>
-
-      <button type="button" id="splash-retry-btn" class="retry-btn" style="display: none;">🔄 Yeniden Dene</button>
+  <main>
+    <div id="splash-screen" class="blank">
+      <p id="splash-status" role="status">Uygulama açılıyor</p>
+      <div class="progress" aria-hidden="true"><i id="splash-progress"></i></div>
+      <button type="button" id="splash-retry-btn" class="button strong" data-do="reload" style="display:none">Yeniden dene</button>
     </div>
+    <section id="page-portfoy" class="page" aria-label="Portföy"></section>
+    <section id="page-hisseler" class="page" aria-label="Hisseler" hidden></section>
+    <section id="page-sonuclar" class="page" aria-label="Sonuçlar" hidden></section>
+    <section id="page-bilgi" class="page" aria-label="Bilgi" hidden></section>
+  </main>
 
-    <!-- 2. MAIN APPLICATION CONTENT -->
-    <div id="app-content" class="app-container" style="display: none;">
-
-      <!-- App Header -->
-      <header class="app-header" aria-label="Uygulama başlığı">
-        <div class="header-main">
-          <svg class="brand-mark" aria-hidden="true" viewBox="0 0 36 36">
-            <path d="M6 26V15L12 9V26ZM15 26V18L21 12V26ZM24 26V11L30 5V26Z" fill="currentColor"/>
-          </svg>
-          <div class="brand-text">
-            <span class="brand-title">BIST Picker</span>
-            <span id="app-update-date" class="brand-subtitle">Güncelleniyor...</span>
-          </div>
-          <button type="button" id="refresh-db-btn" class="header-icon-btn" aria-label="Verileri yenile">
-            <span class="material-symbols-rounded"><svg class="glyph" aria-hidden="true"><use href="#i-refresh"/></svg></span>
-          </button>
-        </div>
-      </header>
-
-      <!-- Main Page Content Containers (Tab-driven Router) -->
-      <main class="page-content">
-
-        <!-- PAGE 1: PICKS (HOME) -->
-        <section id="page-picks" class="tab-page active">
-          <p id="snapshot-warning" role="status" hidden></p>
-          <details class="overview">
-            <summary>
-              <span class="allocation-label">Model dağılımı <span id="allocation-mode"></span></span>
-              <span class="allocation-values"><span><b id="allocation-stock">—</b> hisse</span><span><b id="allocation-cash">—</b> nakit</span></span>
-              <span class="allocation-track"><span id="allocation-fill"></span></span>
-              <span class="rotation-box">Rotasyon<b id="rotation-short"></b><span id="rotation-remaining"></span></span>
-              <span class="more-data"><span id="price-caption"></span><span>Veri ve model <span class="material-symbols-rounded"><svg class="glyph" aria-hidden="true"><use href="#i-expand_more"/></svg></span></span></span>
-            </summary>
-          <div id="data-health-card" class="data-health-card" aria-label="Veri durumu">
-            <div class="data-health-item">
-              <span class="label">Portföy Tarihi</span>
-              <strong id="health-portfolio-date">—</strong>
-            </div>
-            <div class="data-health-item">
-              <span class="label">Sinyal Verisi</span>
-              <strong id="health-signal-date">—</strong>
-            </div>
-            <div class="data-health-item">
-              <span class="label">Fiyat kaynağı</span>
-              <strong id="health-live-source">—</strong>
-            </div>
-            <div class="data-health-item">
-              <span class="label">Sonraki Rotasyon</span>
-              <strong id="health-next-rotation">—</strong>
-            </div>
-            <p id="health-data-note" class="data-health-note" style="display: none;"></p>
-          </div>
-
-          <div class="decision-summary-card" aria-label="Rotasyon karar özeti">
-            <div class="decision-topline">
-              <div>
-                <span class="label">Model özeti</span>
-                <h3 id="decision-weekly-rule">Rotasyon planı yükleniyor</h3>
-                <span id="decision-countdown" class="decision-countdown" style="display: none;"></span>
-              </div>
-              <span id="decision-audit-badge" class="badge badge-delayed">AUDIT</span>
-            </div>
-
-            <div class="decision-metrics-grid">
-              <div class="decision-metric">
-                <span class="label">Portföy</span>
-                <strong id="decision-position-count">—</strong>
-              </div>
-              <div class="decision-metric">
-                <span class="label">Nakit</span>
-                <strong id="decision-cash-state">—</strong>
-              </div>
-              <div class="decision-metric">
-                <span class="label">Model Audit · Simülasyon</span>
-                <strong id="decision-model-return">—</strong>
-              </div>
-              <div class="decision-metric">
-                <span class="label">Stres Testi</span>
-                <strong id="decision-stress-return">—</strong>
-              </div>
-            </div>
-
-            <div class="decision-compare-row">
-              <span>BIST100: <strong id="decision-bist-return">—</strong></span>
-              <span id="decision-price-source">Fiyat kaynağı: —</span>
-            </div>
-
-            <p id="decision-audit-note" class="decision-note">Backtest ve fiyat denetimi hazırlanıyor.</p>
-            <button type="button" id="decision-open-backtest" class="decision-open-btn">
-              <span class="material-symbols-rounded"><svg class="glyph" aria-hidden="true"><use href="#i-query_stats"/></svg></span>
-              <span>Geçmiş simülasyonu aç</span>
-            </button>
-          </div>
-          </details>
-
-          <!-- Trade-day checklist (visible only on rotation day) -->
-          <div id="trade-day-container"></div>
-
-          <div class="section-title-row">
-            <h2>Portföy <span id="picks-count-badge"></span></h2>
-            <span class="portfolio-legend">20 kapanış · Girişten beri</span>
-          </div>
-          <div id="portfolio-list" class="list-container">
-            <!-- Dynamically populated portfolio rows -->
-          </div>
-
-          <!-- Intraweek risk exits (stop-loss / target) -->
-          <div id="intraweek-exits-container"></div>
-
-          <!-- Suggested Signals Section -->
-          <div class="signals-card">
-            <div class="signals-header">
-              <span class="material-symbols-rounded tint-tertiary"><svg class="glyph" aria-hidden="true"><use href="#i-psychology"/></svg></span>
-              <h3>Rotasyon kararları</h3>
-            </div>
-            <p class="signals-desc">Son model seçiminde portföye giren, çıkan ve korunan hisseler.</p>
-            <div id="signals-list" class="list-container spaced-y">
-              <!-- Dynamically populated suggested actions -->
-            </div>
-          </div>
-        </section>
-
-        <!-- PAGE 2: BROWSE (LIST) -->
-        <section id="page-browse" class="tab-page">
-          <!-- Search & Filter Controls -->
-          <div class="search-sticky-container">
-            <div class="search-box">
-              <span class="material-symbols-rounded search-icon"><svg class="glyph" aria-hidden="true"><use href="#i-search"/></svg></span>
-              <input type="search" aria-label="Hisse ara" id="browse-search" placeholder="Hisse kodu veya adıyla ara..." autocomplete="off">
-            </div>
-
-            <div class="filter-pills-row">
-              <button type="button" id="pill-all" class="filter-pill active" data-mode="ALL">Hepsi</button>
-              <button type="button" id="pill-watch" class="filter-pill" data-mode="WATCH">Takip</button>
-              <button type="button" id="pill-core" class="filter-pill" data-mode="ALPHA_CORE">ALPHA Core</button>
-              <button type="button" id="pill-x" class="filter-pill" data-mode="ALPHA_X">ALPHA X</button>
-              <button type="button" id="pill-research" class="filter-pill" data-mode="RESEARCH">Araştırma</button>
-            </div>
-          </div>
-
-          <!-- Extra Dropdown Filters Button -->
-          <div class="advanced-filters-row">
-            <div class="select-wrapper">
-              <select aria-label="Sektör" id="filter-sector">
-                <option value="">Sektör: Tümü</option>
-              </select>
-            </div>
-            <div class="select-wrapper">
-              <select aria-label="Risk" id="filter-risk">
-                <option value="">Risk: Tümü</option>
-                <option value="LOW">Düşük</option>
-                <option value="MEDIUM">Orta</option>
-                <option value="HIGH">Yüksek</option>
-              </select>
-            </div>
-            <div class="select-wrapper">
-              <select aria-label="Sıralama" id="filter-sort">
-                <option value="SCORE_DESC">Skor</option>
-                <option value="TICKER_ASC">Kod (A-Z)</option>
-                <option value="RISK_ASC">Düşük risk</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Scoring Rows List -->
-          <div id="browse-result-info" class="label" aria-live="polite"></div>
-          <div id="browse-list" class="list-container">
-            <!-- Dynamically populated stock lists -->
-          </div>
-        </section>
-
-        <!-- PAGE 3: MARKET (MACRO) -->
-        <section id="page-market" class="tab-page">
-          <div class="macro-card">
-            <h2>Makro Göstergeler</h2>
-
-            <div class="macro-metric-row">
-              <div class="macro-metric">
-                <span class="label">TCMB Politika Faizi</span>
-                <span id="macro-policy-rate" class="value">—</span>
-              </div>
-              <div class="macro-metric">
-                <span class="label">Yıllık Enflasyon (TÜFE)</span>
-                <span id="macro-inflation" class="value">—</span>
-              </div>
-            </div>
-
-            <!-- Real Yield Slider Indicator -->
-            <div class="yield-meter-wrapper">
-              <div class="yield-header">
-                <span>Reel Getiri Potansiyeli</span>
-                <span id="macro-real-yield-badge" class="badge">NEGATİF REEL</span>
-              </div>
-              <div id="macro-real-yield-val" class="yield-value neg-text">+0.00%</div>
-
-              <div class="yield-slider-track">
-                <div class="yield-slider-labels">
-                  <span>-%15</span>
-                  <span>0</span>
-                  <span>+%15</span>
-                </div>
-                <div class="yield-slider-bar">
-                  <div id="macro-yield-pin" class="yield-slider-pin" style="left: 50%;"></div>
-                </div>
-              </div>
-              <p id="macro-yield-desc" class="macro-desc">...</p>
-            </div>
-          </div>
-
-          <!-- Cash Position Allocation Section -->
-          <div class="macro-card">
-            <h2>Portföy Nakit Dengesi</h2>
-            <div class="cash-status-row">
-              <div>
-                <span class="label">Nakit Ağırlık Seviyesi</span>
-                <span id="macro-cash-state" class="cash-state-title">NORMAL</span>
-              </div>
-              <div style="text-align: right;">
-                <span class="label">Hedef Strateji</span>
-                <span id="macro-cash-target" class="cash-target-title">NORMAL</span>
-              </div>
-            </div>
-
-            <div class="progress-bar-track" style="margin: 12px 0;">
-              <div id="macro-cash-progress" class="progress-bar-fill" style="width: 0%;"></div>
-            </div>
-            <p id="macro-cash-split" class="cash-split-text">0% Nakit / 100% Hisse</p>
-
-            <div id="macro-cash-notes" class="cash-notes-box" style="display: none;"></div>
-          </div>
-
-          <!-- Market Regime Stats -->
-          <div class="macro-card">
-            <h2>Piyasa Rejimi</h2>
-            <div class="info-row">
-              <span class="label">Rejim Sinyali</span>
-              <span id="macro-regime" class="regime-value">RISK_ON</span>
-            </div>
-            <div class="info-row">
-              <span class="label">USD / TRY Kuru</span>
-              <span id="macro-usdtry" class="regime-value">—</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- PAGE 4: HISTORY -->
-        <section id="page-history" class="tab-page">
-          <!-- Backtesting Navigation Panel -->
-          <div id="open-backtest-btn" role="button" tabindex="0" class="backtest-nav-banner">
-            <div class="banner-content">
-              <h3>Model simülasyonu</h3>
-              <p>Geçmiş verilerle model ve endeks karşılaştırması</p>
-            </div>
-            <span class="material-symbols-rounded"><svg class="glyph" aria-hidden="true"><use href="#i-chevron_right"/></svg></span>
-          </div>
-
-          <!-- Live Performance Card -->
-          <div class="history-hero-card">
-            <div class="hero-header">
-              <div>
-                <h2>Model Hisse Sepeti</h2>
-                <span id="history-start-date" class="label">Başlangıç: —</span>
-              </div>
-              <div class="history-badges">
-                <span id="history-return-mode" class="badge badge-portfolio">NET · MIDAS</span>
-                <span id="live-tracking-badge" class="badge badge-live" style="display: none;">SON SNAPSHOT</span>
-              </div>
-            </div>
-
-            <div class="hero-metrics-grid">
-              <div class="metric-block">
-                <span class="label">Hisse sepeti getirisi (TL)</span>
-                <span id="history-total-port" class="value">—</span>
-              </div>
-              <div class="metric-block">
-                <span class="label">BIST100 Endeksi</span>
-                <span id="history-total-bist" class="value">—</span>
-              </div>
-            </div>
-            <div id="history-total-alpha" class="alpha-banner">Endekse Karşı Fark: +0.00%</div>
-          </div>
-
-          <div id="cost-profile-card" class="cost-profile-card" aria-label="Geçmiş getiri hesabı">
-            <div class="cost-profile-copy">
-              <span class="label">Getiri hesabı</span>
-              <strong id="cost-profile-label">Midas · maliyet %0</strong>
-              <span>Brüt maliyetsizdir; Net seçili alış ve satış oranlarını uygular. Fiyat/işlem kaydı tutulmaz.</span>
-            </div>
-            <div class="cost-profile-actions">
-              <div class="return-view-switch" role="group" aria-label="Geçmiş getiri görünümü">
-                <button type="button" data-return-view="gross">Brüt</button>
-                <button type="button" data-return-view="net" class="active">Net</button>
-              </div>
-              <button type="button" id="open-cost-profile-btn" class="icon-text-btn">
-                <span class="material-symbols-rounded"><svg class="glyph" aria-hidden="true"><use href="#i-tune"/></svg></span>
-                Ayarlar
-              </button>
-            </div>
-          </div>
-
-          <!-- Weekly History Lists -->
-          <div class="section-title-row">
-            <h2>Rotasyon Dönemi Performansları</h2>
-          </div>
-          <div id="weekly-history-list" class="spaced-y">
-            <!-- Dynamically populated weekly history records -->
-          </div>
-        </section>
-
-        <!-- PAGE 5: ABOUT (HAKKINDA) -->
-        <section id="page-about" class="tab-page">
-          <div class="about-card">
-            <h2>BIST Picker Hakkında</h2>
-            <p>BIST Picker, Borsa İstanbul (BIST) hisse senetleri üzerinde bilimsel değer yatırımı disiplinlerini (Graham, Buffett, Piotroski, Magic Formula vb.) ve momentum filtrelerini çalıştıran, serverless bir karar destek modelidir.</p>
-          </div>
-
-          <div class="about-card features-card">
-            <h3>Sistem Neler Yapıyor? (Özellikler)</h3>
-            <p>Modelin arka planda senin için çalıştırdığı başlıca yetenekler:</p>
-
-            <p><strong>1. Hisse seçim modelleri</strong></p>
-            <ul>
-              <li><strong>Buffett (Kalite):</strong> yüksek ve tutarlı özkaynak kârlılığı (ROE), düşük borç.</li>
-              <li><strong>Graham & DCF (Değer):</strong> içsel değere göre iskonto ve güvenlik marjı.</li>
-              <li><strong>Piotroski F-Skor:</strong> 9 maddelik mali sağlamlık kontrolü.</li>
-              <li><strong>Magic Formula & Lynch (PEG):</strong> ucuz + kaliteli ve makul büyüme.</li>
-              <li><strong>Momentum & Teknik:</strong> 200 gün ortalama üstü, göreli güç, RSI/hacim.</li>
-              <li><strong>Sektöre özel modeller:</strong> Banka (CAR/NIM/NPL), Holding (NAD iskontosu), GYO, Sigorta ayrı ölçülür.</li>
-            </ul>
-
-            <p><strong>2. Portföy kurgusu (Index-Aware V2 — 8 Hisse & Likidite Kalkanı)</strong></p>
-            <ul>
-              <li>Buffett kalite + Graham değer + XU100'e göreli güç harmanı ile dengeli <strong>8 hisse</strong>.</li>
-              <li><strong>En az 6 BIST 100 dev şirketi</strong>, en fazla 2 BIST 100-dışı; sektör başına en fazla 2, banka en fazla 2.</li>
-              <li>Minimum 50 milyon TL 20 günlük ortalama hacim likidite filtresi; sığ yan tahtalara sermaye teslim edilmez.</li>
-              <li>Aşırı benzer hisseleri elemek için korelasyon filtresi (0,70).</li>
-              <li>Turnover koruması: ilk sıralarda kalan mevcut hisse, yeni aday ondan en az %5 yüksek skor almadıkça korunur (gereksiz al-sat maliyetini keser).</li>
-            </ul>
-
-            <p><strong>3. Zamanlama & disiplin</strong></p>
-            <ul>
-              <li><strong>4 haftada bir (aylık) rotasyon</strong> (Pazartesi); aldığını sonraki rotasyona kadar tut.</li>
-              <li><strong>4 seviyeli nakit rejimi</strong> (NORMAL %0 / CAUTION %25 / DEFENSIVE %50 / RISK_OFF %75): XU100 trendi + oynaklık ve makro (reel faiz) harmanı; her gün değerlendirilir, geçiş için 5 gün onay ve 20 gün bekleme şartı vardır. Boşta kalan nakdi para piyasası fonunda tutmak senin tercihin; backtest nakde faiz eklemez.</li>
-            </ul>
-
-            <p><strong>4. Risk yönetimi (Akıllı Kırıcılar & Koruma)</strong></p>
-            <ul>
-              <li><strong>ATR tabanlı stop-loss:</strong> giriş stopu hissenin oynaklığına göre 2×ATR (girişin %10–25 altı), sonra yukarı kilitlenen trailing stop (%20–35).</li>
-              <li><strong>Temel bozulma kırıcı:</strong> Piotroski F-Skoru 4'ün altına düşerse günlük kontrolde çıkış (rotasyon beklenmez).</li>
-              <li><strong>Zaman kırıcı:</strong> en az 60 gündür tutulan ve girişten beri BIST 100'ün %10'dan fazla gerisinde kalan hisse günlük kontrolde kapatılır.</li>
-              <li>Hedef fiyat: DCF içsel değeri ya da model-implied (kartta hangisi olduğu belirtilir).</li>
-              <li>Günlük çıkış kontrolü; stop/hedef tetiklenince Telegram uyarısı, boşalan yer sonraki rotasyona kadar nakitte risksiz faizde kalır.</li>
-              <li>Pozisyon sürekliliği: tutulan hisse orijinal model maliyet esasını korur (her rotasyonda sıfırlanmaz).</li>
-            </ul>
-
-            <p><strong>5. Enflasyon & makro düzeltmeleri</strong></p>
-            <ul>
-              <li>Hiperenflasyon etkisini arındırma (IAS-29), reel ROE/ROA (Fisher) ve reel büyüme.</li>
-              <li>TCMB politika faizi, ülke risk primi (ERP) ve TÜFE serisi canlı beslenir.</li>
-            </ul>
-
-            <p><strong>6. Güven & şeffaflık</strong></p>
-            <ul>
-              <li>Backtest kapıları: T-1 tamamlanmış veri → T ilk açılış, slippage stresi, drawdown ve fiyat-anomali denetimi.</li>
-              <li>Point-in-time & survivorship korumaları (geçmişi olduğu gibi kullanma).</li>
-              <li>Nominal getirinin yanında reel / gram-altın / USD ve kuyruk-risk ölçümleri (yeni; önce güven kontrolünde).</li>
-              <li>Otomatik yeni halka arz (IPO) keşfi ve günlük veri yenileme.</li>
-            </ul>
-
-            <p class="muted-note">Not: Model bir yatırım danışmanı değildir; pozisyon büyüklüğü ve zarar toleransı sana aittir.</p>
-          </div>
-
-          <div class="about-card usage-card">
-            <h3>Bu Programla Nasıl Yatırım Yapılır?</h3>
-            <div class="usage-flow">
-              <div class="flow-step">
-                <span>1</span>
-                <p><strong>Rotasyon 4 haftada bir (aylık) Pazartesi yapılır.</strong> Portföy önceki tamamlanmış seans verisiyle borsa açılmadan hazırlanır. Önce SAT, sonra AL emirlerini ilk açılışta ver. Ekrandaki model referansı model denetimi içindir; Geçmiş sekmesinde getiriyi maliyetsiz veya seçtiğin broker maliyetleriyle karşılaştırabilirsin. <strong>Aldığın hisseyi 4 hafta tutacaksın</strong> — stop uyarısı hariç sonraki rotasyona kadar işlem yapma.</p>
-              </div>
-              <div class="flow-step">
-                <span>2</span>
-                <p><strong>Rotasyonlar arasında yalnızca kırmızı uyarılara tepki ver.</strong> Model stop-loss / hedef fiyat / temel bozulma tetiklenirse pozisyonu otomatik kapatır ve ekranda "Rotasyon Arasında Çıkıldı" bölümünde gösterir — aynı gün sen de sat; yeri sonraki rotasyona kadar nakitte faiz kazanır. Uyarı yoksa hiçbir şey yapma; ara günlerdeki skor oynamalarına göre erken satış yapmak modelin kâr potansiyelini bozar.</p>
-              </div>
-              <div class="flow-step">
-                <span>3</span>
-                <p><strong>Nakit rejimini pozisyon büyüklüğüne yansıt.</strong> NORMAL = tam hisse. CAUTION %25, DEFENSIVE %50, RISK_OFF %75 nakit önerir; Market sekmesindeki karta bak ve her pozisyonu o oranda küçült. Rejim otomatik satış yapmaz, ağırlık tavsiyesidir.</p>
-              </div>
-              <div class="flow-step">
-                <span>4</span>
-                <p><strong>Fiyat etiketini kontrol et.</strong> "15 DK GEC." canlıya yakın fiyattır, karar için onu kullan. "SNAPSHOT" etiketi görürsen fiyat eskidir; emir vermeden broker ekranından teyit et.</p>
-              </div>
-              <div class="flow-step">
-                <span>5</span>
-                <p><strong>Kişisel risk limitini sabitle.</strong> Pozisyon büyüklüğünü ve maksimum zarar toleransını işlemden önce belirle; model güçlü olsa bile kaldıraç kullanma, modelin seçmediği hisseyi portföye katma.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="about-card investor-grade-card">
-            <div class="about-inline-header">
-              <h3>Güven Kontrolü (Mayıs 2026 denetimi)</h3>
-              <span class="badge badge-live">AUDIT PASS</span>
-            </div>
-            <div class="about-metric-grid">
-              <div>
-                <span class="label">Eski T+1 4Y Kayıt</span>
-                <strong>+697.0%</strong>
-              </div>
-              <div>
-                <span class="label">BIST100</span>
-                <strong>+112.9%</strong>
-              </div>
-              <div>
-                <span class="label">1.50% Stres</span>
-                <strong>+350.5%</strong>
-              </div>
-              <div>
-                <span class="label">Max DD</span>
-                <strong>-21.1%</strong>
-              </div>
-            </div>
-            <p>Bu kart Mayıs 2026'daki eski T+1 denetiminin sabit kaydıdır. Güncel T-1→T açılış sözleşmesi Backtesting panelindeki haftalık investor-grade audit ile ayrıca gösterilir. Karar desteğidir, garanti değildir.</p>
-          </div>
-
-          <div class="about-card">
-            <h3>Model Ağırlıkları (V2)</h3>
-            <p class="signals-desc">Reel politika faizi pozitifken (şu anki durum) kullanılan set:</p>
-            <div class="about-weight-row">
-              <span>Buffett Kalite (Reel ROE, Düşük Borç, Owner Earnings)</span>
-              <strong>%35</strong>
-            </div>
-            <div class="about-weight-row">
-              <span>Graham + DCF Değer (İçsel Değer İskontosu)</span>
-              <strong>%25</strong>
-            </div>
-            <div class="about-weight-row">
-              <span>Momentum (12-1 Göreli Güç & Trend)</span>
-              <strong>%15</strong>
-            </div>
-            <div class="about-weight-row">
-              <span>Büyüme (Lynch PEG, Magic Formula)</span>
-              <strong>%10</strong>
-            </div>
-            <div class="about-weight-row">
-              <span>Teknik Trend Onayı (200 Günlük Ortalama, RSI)</span>
-              <strong>%10</strong>
-            </div>
-            <div class="about-weight-row">
-              <span>Piotroski F-Score Finansal Sağlamlık</span>
-              <strong>%5</strong>
-            </div>
-            <p class="signals-desc" style="margin-top:10px;">Reel faiz sıfır veya negatife dönerse temel sete geçilir: Kalite %35, Değer %20, Momentum %20, Büyüme %10, Teknik %10, Piotroski %5. Seçilen set ardından makro rejime göre hafifçe kaydırılır (RISK_ON'da büyüme/momentum, RISK_OFF'ta kalite/değer ağırlığı artar). Temettü verimi ayrı skor olarak hesaplanır ama ALPHA ağırlığı %0'dır. Banka, holding, GYO ve sigorta şirketleri kendi sektörel modelleriyle puanlanır.</p>
-          </div>
-
-          <div class="about-card">
-            <h3>Portföy Yönetim Kuralları</h3>
-            <ul class="about-rules-list">
-              <li><strong>Dengeli 8 Hisse Portföy:</strong> Model her rebalansta en az 6 tanesi BIST 100 dev şirketine ait 8 güçlü hisseye odaklanır; sektör başına en fazla 2 hisse ve yüksek korelasyonlu çiftler filtrelenir.</li>
-              <li><strong>Aylık (4 Haftalık) Rotasyon:</strong> Portföy 4 haftada bir Pazartesi sabahı rebalans edilir; alınan hisse sonraki rotasyona kadar (4 hafta) tutulur. Aylık kadans gereksiz işlem komisyonunu ve makas kaybını önler.</li>
-              <li><strong>Turnover Koruması (%5 Eşik):</strong> İlk sıralarda kalan mevcut hisse, yeni aday ondan en az %5 yüksek skor almadıkça tutulur; gereksiz al-sat maliyeti kesilir.</li>
-              <li><strong>Akıllı Çıkış Kırıcıları:</strong> Fiyat ATR/trailing stopun altına inerse, F-Skoru 4'ün altına gerilerse ya da en az 60 gündür tutulan hisse endeksin %10'dan fazla gerisinde kalırsa pozisyon günlük kontrolde kapatılır. Stop ve zaman kırıcı backtest'te de aynı kuralla uygulanır.</li>
-              <li><strong>Nakit Rejimi:</strong> Piyasa ve makro stres birleşince model nakit hedefini kademeli yükseltir (%25/%50/%75); kararlar her gün verilir, gidiş-gelişi önleyen onay ve bekleme süreleri vardır. Nakit tavsiyedir, otomatik satış yapmaz.</li>
-            </ul>
-          </div>
-
-          <div class="about-card disclaimer">
-            <p><strong>Yasal Uyarı:</strong> Burada yer alan model çıktıları, portföy dağılımları ve analizler yatırım danışmanlığı kapsamında değildir. Geçmiş performans gelecek sonuçların garantisi olamaz.</p>
-          </div>
-        </section>
-
-      </main>
-
-      <!-- Bottom Tab Navigation Bar -->
-      <nav class="bottom-nav">
-        <button type="button" class="nav-item active" data-tab="picks">
-          <span class="material-symbols-rounded"><svg class="glyph" aria-hidden="true"><use href="#i-home"/></svg></span>
-          <span class="nav-label">Portföy</span>
-        </button>
-        <button type="button" class="nav-item" data-tab="browse">
-          <span class="material-symbols-rounded"><svg class="glyph" aria-hidden="true"><use href="#i-search"/></svg></span>
-          <span class="nav-label">Keşfet</span>
-        </button>
-        <button type="button" class="nav-item" data-tab="market">
-          <span class="material-symbols-rounded"><svg class="glyph" aria-hidden="true"><use href="#i-public"/></svg></span>
-          <span class="nav-label">Piyasa</span>
-        </button>
-        <button type="button" class="nav-item" data-tab="history">
-          <span class="material-symbols-rounded"><svg class="glyph" aria-hidden="true"><use href="#i-history"/></svg></span>
-          <span class="nav-label">Geçmiş</span>
-        </button>
-        <button type="button" class="nav-item" data-tab="about">
-          <span class="material-symbols-rounded"><svg class="glyph" aria-hidden="true"><use href="#i-info"/></svg></span>
-          <span class="nav-label">Hakkında</span>
-        </button>
-      </nav>
-
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-top">
+      <div id="sheet-title"></div>
+      <button type="button" class="icon-button" id="sheet-watch" data-do="watch" aria-pressed="false" aria-label="Takibe al">
+        <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+      </button>
+      <button type="button" class="icon-button" data-do="close" aria-label="Kapat">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
     </div>
+    <div id="sheet-body"></div>
+  </dialog>
 
-    <!-- 3. SLIDING SHEETS / OVERLAYS -->
-
-    <!-- Detail Sheet overlay -->
-    <div id="detail-sheet" class="overlay-sheet">
-      <header class="sheet-header" aria-label="Hisse detay başlığı">
-        <button type="button" id="close-detail-btn" class="sheet-close-btn" aria-label="Hisse detayını kapat">
-          <span class="material-symbols-rounded"><svg class="glyph" aria-hidden="true"><use href="#i-close"/></svg></span>
-        </button>
-        <div class="sheet-title-container">
-          <h2 id="detail-ticker" class="detail-title">—</h2>
-          <span id="detail-in-portfolio-badge" class="badge badge-portfolio" style="display: none;">PORTFÖYDE</span>
-        </div>
-      </header>
-
-      <div id="detail-scroll-content" class="sheet-scroll-body">
-
-        <!-- Smart Signal Warning Banner -->
-        <div id="detail-signal-banner" class="signal-banner" style="display: none;">
-          <span class="material-symbols-rounded"><svg class="glyph" aria-hidden="true"><use href="#i-warning"/></svg></span>
-          <span id="detail-signal-text">Modelden sat sinyali üretildi.</span>
-        </div>
-
-        <!-- Basic Info block -->
-        <div class="detail-card info-card">
-          <h3 id="detail-name" class="company-name">—</h3>
-          <div class="info-meta-row">
-            <div>
-              <span class="label">Sektör</span>
-              <span id="detail-sector" class="value">—</span>
-            </div>
-            <div>
-              <span class="label">Halka açıklık</span>
-              <span id="detail-float" class="value">—</span>
-            </div>
-            <div>
-              <span class="label">Piyasa Sınıfı</span>
-              <span id="detail-class" class="value">—</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Live Price and Target Price lane -->
-        <div class="detail-card">
-          <div class="price-header-row">
-            <div>
-              <span class="label">Güncel Fiyat</span>
-              <div class="price-val-block">
-                <span id="detail-price-val" class="price-val">—</span>
-                <span id="detail-live-indicator" class="badge badge-snapshot" style="display: none;">SNAPSHOT</span>
-              </div>
-            </div>
-            <div style="text-align: right;">
-              <span class="label">Model Skoru</span>
-              <span id="detail-model-score" class="score-val">—</span>
-            </div>
-          </div>
-
-          <!-- Visual Stop-Target Price Lane Bar -->
-          <div class="price-lane-container">
-            <div class="lane-prices">
-              <span id="lane-stop-label">Stop: —</span>
-              <span id="lane-target-label">Hedef: —</span>
-            </div>
-            <div class="price-lane-track">
-              <div id="price-lane-progress" class="price-lane-progress-bar"></div>
-              <div id="price-lane-pin" class="price-lane-pin"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ApexCharts: Price Chart (730d) -->
-        <div class="detail-card">
-          <h4>Fiyat Grafiği (2 Yıl)</h4>
-          <div id="detail-price-chart" class="chart-container"></div>
-        </div>
-
-        <!-- Investment Thesis / Core Strengths -->
-        <div class="detail-card">
-          <h4>Yatırım Tezi &amp; Güçlü Faktörler</h4>
-          <ul id="detail-thesis-list" class="thesis-list">
-            <!-- Evaluated strengths -->
-          </ul>
-        </div>
-
-        <!-- ApexCharts: Factor Quarterly Breakdown -->
-        <div class="detail-card">
-          <h4>Faktör Gelişimi (Çeyreklik)</h4>
-          <div id="detail-factor-chart" class="chart-container"></div>
-        </div>
-
-        <!-- Key Financial metrics cards -->
-        <div class="detail-card">
-          <h4>Temel Finansal Metrikler</h4>
-          <div class="financial-grid">
-            <div class="fin-metric-box">
-              <span class="label">Düzeltilmiş ROE</span>
-              <span id="fin-roe" class="value">—</span>
-            </div>
-            <div id="fin-fcf-box" class="fin-metric-box">
-              <span class="label">Free Cash Flow</span>
-              <span id="fin-fcf" class="value">—</span>
-            </div>
-            <div class="fin-metric-box">
-              <span class="label">Reel EPS Büyümesi</span>
-              <span id="fin-eps-growth" class="value">—</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sector Benchmarking -->
-        <div class="detail-card">
-          <h4>Sektör Karşılaştırması</h4>
-          <div class="benchmark-content">
-            <div id="detail-benchmark-text" class="bench-desc">—</div>
-            <table class="benchmark-table">
-              <thead>
-                <tr>
-                  <th>Rasyo</th>
-                  <th>Şirket</th>
-                  <th>Sektör Medyanı</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Düzeltilmiş ROE</td>
-                  <td id="bench-company-roe">—</td>
-                  <td id="bench-sector-roe">—</td>
-                </tr>
-                <tr>
-                  <td>Düzeltilmiş ROA</td>
-                  <td id="bench-company-roa">—</td>
-                  <td id="bench-sector-roa">—</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Advanced Details Accordion Toggle -->
-        <div class="collapsible-section">
-          <button type="button" id="detail-advanced-toggle" class="collapsible-header-btn">
-            <span>Gelişmiş Analiz Verileri (Enflasyon Muhasebesi)</span>
-            <span class="material-symbols-rounded icon-arrow"><svg class="glyph" aria-hidden="true"><use href="#i-expand_more"/></svg></span>
-          </button>
-
-          <div id="detail-advanced-body" class="collapsible-body-content" style="display: none;">
-
-            <!-- Audit warnings if related party > 15% -->
-            <div id="audit-warning-card" class="audit-warning-box" style="display: none;">
-              <span class="material-symbols-rounded"><svg class="glyph" aria-hidden="true"><use href="#i-report"/></svg></span>
-              <p><strong>İlişkili Taraf Risk Uyarısı:</strong> Satışların %<span id="audit-related-pct">0</span>'ı ilişkili taraflarla yapılmıştır. Risk unsuru teşkil edebilir.</p>
-            </div>
-
-            <!-- Reported vs Adjusted net income (TAS 29 effects) -->
-            <div class="advanced-data-group">
-              <h5>Net Kar Analizi (TAS 29 Etkileri)</h5>
-              <div class="info-row">
-                <span class="label">Raporlanan Net Dönem Karı</span>
-                <span id="adv-reported-net" class="value">—</span>
-              </div>
-              <div class="info-row">
-                <span class="label">Parasal Pozisyon Kazanç/Kaybı</span>
-                <span id="adv-monetary-gain" class="value">—</span>
-              </div>
-              <div class="info-row highlight">
-                <span class="label">ALPHA Düzeltilmiş Net Kar</span>
-                <span id="adv-adjusted-net" class="value">—</span>
-              </div>
-            </div>
-
-            <!-- DCF Intrinsic Value parameters -->
-            <div class="advanced-data-group">
-              <h5>İndirgenmiş Nakit Akışları (DCF) Detayı</h5>
-              <div class="info-row">
-                <span class="label">DCF Hesaplanan İçsel Değer</span>
-                <span id="adv-dcf-intrinsic" class="value">—</span>
-              </div>
-              <div class="info-row">
-                <span class="label">DCF Büyüme Oranı (İlk 5 Yıl)</span>
-                <span id="adv-dcf-growth" class="value">—</span>
-              </div>
-              <div class="info-row">
-                <span class="label">İskonto Oranı (WACC)</span>
-                <span id="adv-dcf-discount" class="value">—</span>
-              </div>
-              <div class="info-row">
-                <span class="label">Hesaplanan Güvenlik Marjı (MOS)</span>
-                <span id="adv-dcf-mos" class="value">—</span>
-              </div>
-            </div>
-
-            <!-- Quality check lists -->
-            <div class="advanced-data-group">
-              <h5>Niteliksel Kontrol Kriterleri</h5>
-              <div id="adv-quality-flags" class="flags-tags-container">
-                <!-- Checklist tags -->
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Backtesting Sheet overlay -->
-    <div id="backtest-sheet" class="overlay-sheet">
-      <header class="sheet-header" aria-label="Backtest başlığı">
-        <button type="button" id="close-backtest-btn" class="sheet-close-btn" aria-label="Backtest ekranını kapat">
-          <span class="material-symbols-rounded"><svg class="glyph" aria-hidden="true"><use href="#i-close"/></svg></span>
-        </button>
-        <div>
-          <h2>Model simülasyonu</h2>
-          <span id="bt-period-label" class="label">—</span>
-        </div>
-      </header>
-
-      <div class="sheet-scroll-body">
-        <!-- Cumulative stats panel -->
-        <div class="detail-card backtest-hero-card">
-          <div class="hero-metrics-grid">
-            <div class="metric-block">
-              <span class="label">Model Toplam NAV</span>
-              <span id="bt-nav-return" class="value">—</span>
-            </div>
-            <div class="metric-block">
-              <span class="label">BIST100 Endeksi</span>
-              <span id="bt-index-return" class="value">—</span>
-            </div>
-          </div>
-          <div id="bt-alpha-banner" class="alpha-banner">Dönemsel Model Alphası: +0.00%</div>
-        </div>
-
-        <div class="detail-card">
-          <div class="section-title-row compact">
-            <h4>Yatırımcı Güven Kontrolleri</h4>
-            <span id="bt-audit-status" class="badge badge-snapshot">SNAPSHOT</span>
-          </div>
-          <div id="bt-audit-grid" class="audit-check-grid">
-            <div class="audit-check-row">
-              <span class="audit-check-label">Execution</span>
-              <strong id="bt-audit-execution">—</strong>
-            </div>
-            <div class="audit-check-row">
-              <span class="audit-check-label">Slippage stres</span>
-              <strong id="bt-audit-slippage">—</strong>
-            </div>
-            <div class="audit-check-row">
-              <span class="audit-check-label">Max drawdown</span>
-              <strong id="bt-audit-drawdown">—</strong>
-            </div>
-            <div class="audit-check-row">
-              <span class="audit-check-label">Fiyat sıçrama audit</span>
-              <strong id="bt-audit-price-jumps">—</strong>
-            </div>
-            <div class="audit-check-row">
-              <span class="audit-check-label">Survivorship</span>
-              <strong id="bt-audit-survivorship">—</strong>
-            </div>
-          </div>
-          <p id="bt-audit-note" class="audit-note">—</p>
-        </div>
-
-        <!-- ApexCharts: Backtest area chart -->
-        <div class="detail-card">
-          <h4>Kümülatif NAV Grafiği</h4>
-          <div id="backtest-area-chart" class="chart-container"></div>
-        </div>
-
-        <!-- Rebalance transaction log list -->
-        <div class="detail-card">
-          <h4>Gerçek Portföy Rotasyonları (Backtest Değildir)</h4>
-          <div id="bt-transactions-list" class="transactions-log-list">
-            <!-- Dynamically populated transaction logs -->
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Broker cost profile Sheet overlay -->
-    <div id="cost-profile-sheet" class="overlay-sheet">
-      <header class="sheet-header" aria-label="Maliyet profili başlığı">
-        <button type="button" id="close-cost-profile-btn" class="sheet-close-btn" aria-label="Maliyet profilini kapat">
-          <span class="material-symbols-rounded"><svg class="glyph" aria-hidden="true"><use href="#i-close"/></svg></span>
-        </button>
-        <div>
-          <h2>Broker ve Maliyet</h2>
-          <span class="label">Brüt ve net sonucu birlikte izle</span>
-        </div>
-      </header>
-      <div class="sheet-scroll-body cost-form-sheet">
-        <form id="cost-profile-form" class="cost-form">
-          <label for="broker-name">Broker profili</label>
-          <input id="broker-name" name="broker" type="text" maxlength="40" value="Midas">
-          <div class="cost-input-grid">
-            <div>
-              <label for="buy-cost-pct">Alış maliyeti (%)</label>
-              <input id="buy-cost-pct" name="buyCostPct" type="number" min="0" max="100" step="0.001" inputmode="decimal" value="0">
-            </div>
-            <div>
-              <label for="sell-cost-pct">Satış maliyeti (%)</label>
-              <input id="sell-cost-pct" name="sellCostPct" type="number" min="0" max="100" step="0.001" inputmode="decimal" value="0">
-            </div>
-          </div>
-          <p class="cost-settings-note">
-            Midas şu an ücretsiz olduğu için varsayılan alış ve satış maliyeti %0'dır.
-            İleride ücret gelirse buradan değiştirebilirsin. Yalnızca bu maliyet tercihi saklanır; fiyat ve işlem kaydı tutulmaz.
-          </p>
-          <button type="submit" class="primary-form-btn">Maliyet Ayarını Kaydet</button>
-        </form>
-      </div>
-    </div>
-
-  </div>
-
+  <div id="toast" role="status" hidden></div>
 </body>
 </html>

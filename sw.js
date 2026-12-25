@@ -1,17 +1,25 @@
-const CACHE_NAME = 'bist-picker-shell-v28';
+const CACHE_NAME = 'bist-picker-shell-v29';
 const APP_SHELL = [
   './',
   './index.html',
-  './index.css?v=28',
-  './app.js?v=28',
-  './portfolio-costs.js?v=28',
-  './manifest.webmanifest?v=28',
+  './index.css?v=29',
+  './portfolio-costs.js?v=29',
+  './app.js?v=29',
+  './ui.js?v=29',
+  './mine.js?v=29',
+  './bist.js?v=29',
+  './manifest.webmanifest?v=29',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './vendor/pako.min.js?v=28',
-  './vendor/sql-wasm.js?v=28',
-  './vendor/sql-wasm.wasm?v=28',
-  './vendor/apexcharts.min.js?v=28'
+  './vendor/pako.min.js?v=29',
+  './vendor/sql-wasm.js?v=29',
+  './vendor/sql-wasm.wasm?v=29',
+  './fonts/barlow-latin-400-normal.woff2',
+  './fonts/barlow-latin-500-normal.woff2',
+  './fonts/barlow-latin-600-normal.woff2',
+  './fonts/barlow-latin-ext-400-normal.woff2',
+  './fonts/barlow-latin-ext-500-normal.woff2',
+  './fonts/barlow-latin-ext-600-normal.woff2'
 ];
 
 self.addEventListener('install', (e) => {

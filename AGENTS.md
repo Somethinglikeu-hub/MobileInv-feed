@@ -21,6 +21,7 @@ Eski dated handoff/progress belgelerini güncel talimat olarak kullanma.
 - `manifest.json` pointer/özet; ayrıntı `mobile_snapshot.db.gz` içindedir.
 - `live-data` branch'indeki `live_prices.json` snapshot'tan bağımsız canlıya
   yakın fiyat kaynağıdır.
+- Repo public'tir. ABD aracının listesi, fiyatları ve notları buraya konmaz.
 - `snapshot_date`, `exported_at`, `latest_price_date` ve quote zamanı ayrıdır.
 - `manifest.json` ve snapshot backend tarafından üretilir; UI işi sırasında
   elle finansal veri/performans seed etme.
@@ -28,19 +29,19 @@ Eski dated handoff/progress belgelerini güncel talimat olarak kullanma.
   `tests/pwa-static-check.mjs` birlikte güncellenir.
 - `vendor/` runtime dosyaları CDN bağımlılığını kaldırır; lisans/sürüm birlikte
   korunur.
-- `app.js` ve `index.css` büyük ama aktiftir. Sırf satır sayısı için bölme veya
-  silme yapma; refactor ayrı PR, statik + etkileşimli regresyon testi ister.
+- `app.js` veri ve hesap, `ui.js` ortak parçalar, `mine.js` kullanıcının cihazda duran kendi
+  portföyü, `bist.js` ekranlardır.
+  Sırf satır sayısı için bölme veya silme yapma; refactor ayrı PR, statik + etkileşimli regresyon testi ister.
 - Android aktif geliştirme hedefi değildir.
 
 ## Zorunlu kontroller
 
-```powershell
-node --check app.js
-node --check sw.js
+```bash
+for file in *.js; do node --check "$file"; done
 node tests/pwa-static-check.mjs
 git diff --check
 ```
 
-Görsel/etkileşim değişikliğinde ayrıca canlı veya yerel PWA'da portföy,
-Keşfet araması, sheet aç/kapat, History ve service-worker güncellemesi kontrol
-edilir.
+Görsel/etkileşim değişikliğinde ayrıca canlı veya yerel PWA'da dört
+sayfa, hisse araması, hisse sayfasını aç/kapat ve service-worker güncellemesi
+kontrol edilir.

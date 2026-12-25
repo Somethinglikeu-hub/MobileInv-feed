@@ -6,6 +6,7 @@ Ana uygulamanın ilk açılışını ve offline çalışmasını harici CDN eri�
 | --- | --- | --- |
 | `pako.min.js` | pako 2.1.0 | MIT |
 | `sql-wasm.js`, `sql-wasm.wasm` | sql.js 1.8.0 | MIT |
-| `apexcharts.min.js` | ApexCharts 3.49.2 | MIT |
+
+Yazı tipi `../fonts/` klasöründedir: Barlow 400, 500 ve 600, SIL Open Font License 1.1 (`OFL.txt`).
 
 Sürüm yükseltirken dosyalar birlikte güncellenmeli, `index.html`, `sw.js` ve `tests/pwa-static-check.mjs` içindeki asset/cache sürümü artırılmalı ve PWA statik kontrolleri çalıştırılmalıdır.

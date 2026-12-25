@@ -1,8 +1,7 @@
 # MobileInv PWA
 
-MobileInv'in kurulabilir, offline-first ve tek aktif kullanıcı uygulaması. Üstteki
-seçici BIST ile ABD arasında geçer, iki tarafta da aynı dört sayfa vardır:
-Portföy, Hisseler, Sonuçlar, Bilgi.
+MobileInv'in kurulabilir, offline-first ve tek aktif kullanıcı uygulaması. Dört
+sayfası vardır: Portföy, Hisseler, Sonuçlar, Bilgi.
 
 - Canlı: [BIST Picker PWA](https://somethinglikeu-hub.github.io/MobileInv-feed/)
 - Yayın branch'i: `gh-pages`
@@ -19,20 +18,14 @@ MobileInv backend
   ├─ manifest.json + mobile_snapshot.db.gz ─► gh-pages
   └─ live_prices.json ──────────────────────► live-data
                                                 │
-ABD aracı (Us-Stock-Picker)                     ▼
-  └─ us.json + us_prices.json ─► us-data ─► PWA/WebUI
+                                                ▼
+                                           PWA/WebUI
 ```
 
 - `manifest.json` küçük pointer ve doğrulama özetidir.
 - Şirketler, skorlar, pozisyonlar, history ve performans gzip SQLite snapshot
   içindedir.
 - Live feed yoksa PWA son işlem/snapshot fiyatına düşer ve kaynağı etiketler.
-- `us-data` dalında `us.json` listeyi, sıralamayı ve sonuçları, `us_prices.json`
-  grafik fiyatlarını taşır. İkisini ABD aracı `python main.py --mode live` ile
-  yazar. Claude'un hisse notları (`review`) ve bölünmeler (`splits`) da `us.json` içindedir.
-  Seans içinde `main` dalındaki `us-quotes.yml` işi `us_quotes.json` ile yeni fiyatları
-  ekler. `base` alanı `us.json` içindeki `prices_to` ile aynı değilse kullanılmaz.
-  Dosyalar yoksa ABD tarafı "veri henüz yayınlanmadı" der, BIST tarafı etkilenmez.
 - Quote zamanı, model tarihi ve son kapanış tarihi birbirinin yerine kullanılmaz.
 - History/performance yalnız backend snapshot sözleşmesinden okunur; sabit veya
   `localStorage` performans verisi üretilmez. Kullanıcının kendi adet ve maliyetleri
@@ -47,10 +40,9 @@ Model, backtest ve bilinen risklerin kanonik açıklaması backend reposundaki
 |---|---|
 | `index.html` | PWA shell, başlık, sekmeler ve tema seçimi |
 | `app.js` | BIST verisi: SQLite yükleme, fiyatlar, dönem hesapları, açılış |
-| `ui.js` | İki borsanın ortak parçaları: gezinme, detay sayfası, liste, grafik, hesaplayıcı |
+| `ui.js` | Ortak parçalar: gezinme, detay sayfası, liste, grafik, hesaplayıcı |
 | `mine.js` | Kullanıcının kendi portföyü: adetler, kâr, modelle fark. Yalnızca cihazda durur |
 | `bist.js` | BIST ekranları |
-| `us.js` | ABD verisi ve ekranları |
 | `portfolio-costs.js` | Komisyonlu getiri hesabı |
 | `index.css` | Tasarım, açık ve koyu tema, geniş ekran |
 | `sw.js` | Offline cache ve asset güncelleme |
@@ -68,7 +60,7 @@ node tests/pwa-static-check.mjs
 Her push'ta `.github/workflows/pwa-quality.yml` aynı çekirdek kontrolleri
 çalıştırır. UI davranışı değiştiyse ayrıca tarayıcıda:
 
-1. BIST ile ABD arasında geçiş ve dört sayfa,
+1. dört sayfa arasında geçiş,
 2. Portföy: bugün ne yapılacağı, işlem listesi, "Paramı dağıt" ve "Benim" görünümü,
 3. Hisseler: arama, filtre, sıralama,
 4. hisse sayfasını açma, kapatma ve geri tuşu,

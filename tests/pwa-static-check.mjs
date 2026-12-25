@@ -10,7 +10,7 @@ const read = (path) => readFileSync(resolve(root, path), "utf8");
 
 const VERSION = 29;
 const files = Object.fromEntries(
-  ["index.html", "index.css", "sw.js", "app.js", "ui.js", "mine.js", "us.js", "bist.js", "portfolio-costs.js"].map((name) => [name, read(name)]),
+  ["index.html", "index.css", "sw.js", "app.js", "ui.js", "mine.js", "bist.js", "portfolio-costs.js"].map((name) => [name, read(name)]),
 );
 
 function check(ok, message) {
@@ -63,7 +63,6 @@ needs("app.js", ["Snapshot bütünlük kontrolü başarısız"], "Snapshot SHA-2
 // --- Prices and dates ---
 
 needs("app.js", ["MobileInv-feed/live-data/live_prices.json"], "The near-live price feed address is missing.");
-needs("us.js", ["MobileInv-feed/us-data", "/us.json", "/us_prices.json", "/us_quotes.json"], "The address of the US data is missing.");
 needs("app.js", ["getMarketWidePriceDate", "getBenchmarkEndPrice"], "Market-wide price-date safeguards are missing.");
 needs("app.js", ["COALESCE(adjusted_close, close)"], "Charts and daily changes must use prices on today's share count.");
 needs("bist.js", ["Son kapanış", "Son liste", "Yayınlandığı an", "Gün içi fiyatlar"],
@@ -96,8 +95,6 @@ needs("bist.js", ["cost-buy", "cost-sell", "Komisyon düşülmedi", "Nakitte dur
   "The results must say what is and is not deducted.");
 needs("bist.js", ["audit.start_date", "audit.end_date", "cpi_real", "usd", "gram_gold", "max_drawdown_pct", "Gerçek işlem değil"],
   "The simulation must show its period, inflation, dollar, gold, costs and worst fall.");
-needs("us.js", ["Bu listenin bir fondan iyi olduğu kanıtlanmadı", "bench_cagr", "Gerçek işlem değil"], "The US list must stand next to the plain fund.");
-needs("us.js", ["Bu bir yorum, yanılabilir", "tarihli yorum, yanılabilir"], "A note by Claude must say that it is an opinion.");
 needs("mine.js", ["bu cihazdan çıkmaz", "modelin sonuçlarına karışmaz", "Uygulama emir göndermez"],
   "The own portfolio must say that it stays on the device, apart from the model, and that no order is sent.");
 needs("bist.js", ["Yatırım tavsiyesi değildir"], "The disclaimer is missing.");

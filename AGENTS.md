@@ -21,8 +21,7 @@ Eski dated handoff/progress belgelerini güncel talimat olarak kullanma.
 - `manifest.json` pointer/özet; ayrıntı `mobile_snapshot.db.gz` içindedir.
 - `live-data` branch'indeki `live_prices.json` snapshot'tan bağımsız canlıya
   yakın fiyat kaynağıdır.
-- `us-data` dalındaki `us.json` ve `us_prices.json` ABD aracının çıktısıdır
-  (`python main.py --mode live`). Repo public'tir: ABD listesini linki bilen herkes görür.
+- Repo public'tir. ABD aracının listesi, fiyatları ve notları buraya konmaz.
 - `snapshot_date`, `exported_at`, `latest_price_date` ve quote zamanı ayrıdır.
 - `manifest.json` ve snapshot backend tarafından üretilir; UI işi sırasında
   elle finansal veri/performans seed etme.
@@ -31,7 +30,7 @@ Eski dated handoff/progress belgelerini güncel talimat olarak kullanma.
 - `vendor/` runtime dosyaları CDN bağımlılığını kaldırır; lisans/sürüm birlikte
   korunur.
 - `app.js` veri ve hesap, `ui.js` ortak parçalar, `mine.js` kullanıcının cihazda duran kendi
-  portföyü, `bist.js` ve `us.js` ekranlardır.
+  portföyü, `bist.js` ekranlardır.
   Sırf satır sayısı için bölme veya silme yapma; refactor ayrı PR, statik + etkileşimli regresyon testi ister.
 - Android aktif geliştirme hedefi değildir.
 
@@ -43,6 +42,6 @@ node tests/pwa-static-check.mjs
 git diff --check
 ```
 
-Görsel/etkileşim değişikliğinde ayrıca canlı veya yerel PWA'da iki borsanın dört
-sayfası, hisse araması, hisse sayfasını aç/kapat ve service-worker güncellemesi
+Görsel/etkileşim değişikliğinde ayrıca canlı veya yerel PWA'da dört
+sayfa, hisse araması, hisse sayfasını aç/kapat ve service-worker güncellemesi
 kontrol edilir.

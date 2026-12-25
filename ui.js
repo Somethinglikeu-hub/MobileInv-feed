@@ -1,6 +1,6 @@
 /**
- * Shared interface: HTML and number helpers, navigation, the detail sheet, charts and the parts both
- * markets use. The screens themselves are in bist.js and us.js.
+ * Shared interface: HTML and number helpers, navigation, the detail sheet, charts and lists.
+ * The screens themselves are in bist.js. A second market can add its own to MARKETS.
  */
 
 // --- HTML ---

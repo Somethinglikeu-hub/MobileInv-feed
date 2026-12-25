@@ -90,6 +90,7 @@ p { text-wrap: pretty; }
   height: calc(var(--top) + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 8px 0 var(--side);
   background: var(--bg);
 }
+.brand { font-size: 20px; }
 #freshness { flex: 1; min-width: 0; text-align: right; font-size: 15px; line-height: 1.2; color: var(--ink2); }
 .icon-button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 6px; }
 

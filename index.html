@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <title>BIST Picker</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="BIST ve ABD model portföyleri: bugün ne yapılacak, hangi hisseler var, sonuç ne.">
+  <meta name="description" content="BIST model portföyü: bugün ne yapılacak, hangi hisseler var, sonuç ne.">
 
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -39,7 +39,6 @@
   <script src="./app.js?v=29" defer></script>
   <script src="./ui.js?v=29" defer></script>
   <script src="./mine.js?v=29" defer></script>
-  <script src="./us.js?v=29" defer></script>
   <script src="./bist.js?v=29" defer></script>
 </head>
 <body>
@@ -56,10 +55,7 @@
   </svg>
 
   <header class="top">
-    <div class="segment markets" role="group" aria-label="Borsa">
-      <button type="button" data-do="market" data-market="bist" aria-pressed="true">BIST</button>
-      <button type="button" data-do="market" data-market="us" aria-pressed="false">ABD</button>
-    </div>
+    <b class="brand">BIST Picker</b>
     <p id="freshness"></p>
     <button type="button" class="icon-button" data-do="refresh" aria-label="Yeni veri var mı bak">
       <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>

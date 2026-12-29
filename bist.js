@@ -102,7 +102,8 @@ function bistAlerts(positions) {
 /** Bugün, or the day of the newest price. */
 function quoteDayWord(ticker) {
   const quote = getQuoteStatus(ticker);
-  const day = quote.kind === 'close' ? getPriceDataState().stockPriceDate : marketDay.format(Date.parse(quote.time));
+  const day = quote.kind !== 'close' ? marketDay.format(Date.parse(quote.time))
+    : getBistStocks().find(row => row.ticker === ticker)?.closeDate || getPriceDataState().stockPriceDate;
   return day === localIsoDate() ? 'Bugün' : longDay(day);
 }
 
@@ -230,8 +231,9 @@ function bistList() {
   });
 }
 
+/** Null when the stock has neither a close nor a quote for the newest day. */
 function bistDayChange(row) {
-  if (getQuoteStatus(row.ticker).kind === 'close') return row.change;
+  if (getQuoteStatus(row.ticker).kind === 'close') return row.closeDate < getPriceDataState().stockPriceDate ? null : row.change;
   return row.close ? window.livePrices[row.ticker] / row.close - 1 : null;
 }
 

@@ -469,13 +469,15 @@ async function refreshLivePrices() {
     window.liveFeedGeneratedAt = feed.generated_at || null;
     fillIndexClose(feed.prices.XU100);
     const closeDay = getPriceDataState().stockPriceDate;
+    // After a session some stocks get the close of that day hours later. Until then their quote is newer than their close.
+    const closeDays = new Map(getBistStocks().map(row => [row.ticker, row.closeDate]));
     const nextPrices = { ...window.snapshotPrices };
     const nextDetails = {};
     let updated = 0;
     for (const [ticker, quote] of Object.entries(feed.prices)) {
       if (!quote || typeof quote !== 'object') continue;
       const price = finiteNumber(quote.price, 0);
-      if (price <= 0 || !usableQuote(quote.quote_time, closeDay)) {
+      if (price <= 0 || !usableQuote(quote.quote_time, closeDays.get(ticker) || closeDay)) {
         continue;
       }
       nextPrices[ticker] = price;
@@ -1214,7 +1216,7 @@ async function initApp() {
     const [manifest, cached, SQL] = await Promise.all([
       fetchSnapshotManifest(),
       getCachedSnapshot(),
-      initSqlJs({ locateFile: filename => `./vendor/${filename}?v=29` })
+      initSqlJs({ locateFile: filename => `./vendor/${filename}?v=30` })
     ]);
 
     let rawBytes = null;

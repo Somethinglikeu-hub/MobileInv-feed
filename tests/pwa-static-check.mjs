@@ -8,7 +8,7 @@ import { resolve } from "node:path";
 const root = resolve(import.meta.dirname, "..");
 const read = (path) => readFileSync(resolve(root, path), "utf8");
 
-const VERSION = 29;
+const VERSION = 30;
 const files = Object.fromEntries(
   ["index.html", "index.css", "sw.js", "app.js", "ui.js", "mine.js", "bist.js", "portfolio-costs.js"].map((name) => [name, read(name)]),
 );

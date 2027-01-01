@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T21:30:18.691587+00:00",
+  "generated_at": "2027-01-01T15:43:38.974532+00:00",
   "source": "Yahoo Finance",
   "delay_notice": "BIST quotes may be delayed by approximately 15 minutes.",
   "requested_count": 632,
   "success_count": 632,
   "failed_tickers": [],
   "prices": {
-    "A1CAP": {
-      "price": 2.82,
-      "quote_time": "2026-12-31T15:08:16+00:00",
-      "quote_epoch": 1798729696,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "A1YEN": {
       "price": 1.28,
       "quote_time": "2026-12-31T15:09:56+00:00",
       "quote_epoch": 1798729796,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "A1CAP": {
+      "price": 2.82,
+      "quote_time": "2026-12-31T15:08:16+00:00",
+      "quote_epoch": 1798729696,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -28,45 +28,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "AAGYO": {
-      "price": 7.67,
-      "quote_time": "2026-12-31T15:09:43+00:00",
-      "quote_epoch": 1798729783,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ACSEL": {
-      "price": 80.9,
-      "quote_time": "2026-12-31T15:05:18+00:00",
-      "quote_epoch": 1798729518,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "ADGYO": {
       "price": 52.95,
       "quote_time": "2026-12-31T15:05:19+00:00",
       "quote_epoch": 1798729519,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "AKBNK": {
-      "price": 61.05,
-      "quote_time": "2026-12-31T15:09:53+00:00",
-      "quote_epoch": 1798729793,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "AHGAZ": {
-      "price": 51.8,
-      "quote_time": "2026-12-31T15:08:08+00:00",
-      "quote_epoch": 1798729688,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "AKFIS": {
-      "price": 13.9,
-      "quote_time": "2026-12-31T15:09:10+00:00",
-      "quote_epoch": 1798729750,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -77,17 +42,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "AKCNS": {
-      "price": 145.3,
-      "quote_time": "2026-12-31T15:09:42+00:00",
-      "quote_epoch": 1798729782,
+    "AHSGY": {
+      "price": 8.12,
+      "quote_time": "2026-12-31T15:08:55+00:00",
+      "quote_epoch": 1798729735,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "AKENR": {
-      "price": 6.96,
-      "quote_time": "2026-12-31T15:09:56+00:00",
-      "quote_epoch": 1798729796,
+    "ACSEL": {
+      "price": 80.9,
+      "quote_time": "2026-12-31T15:05:18+00:00",
+      "quote_epoch": 1798729518,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -98,10 +63,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "AHSGY": {
-      "price": 8.12,
-      "quote_time": "2026-12-31T15:08:55+00:00",
-      "quote_epoch": 1798729735,
+    "AKFGY": {
+      "price": 1.85,
+      "quote_time": "2026-12-31T15:09:10+00:00",
+      "quote_epoch": 1798729750,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "AFYON": {
+      "price": 10.12,
+      "quote_time": "2026-12-31T15:09:07+00:00",
+      "quote_epoch": 1798729747,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "AKCNS": {
+      "price": 145.3,
+      "quote_time": "2026-12-31T15:09:42+00:00",
+      "quote_epoch": 1798729782,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -119,10 +98,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "AFYON": {
-      "price": 10.12,
-      "quote_time": "2026-12-31T15:09:07+00:00",
-      "quote_epoch": 1798729747,
+    "AGESA": {
+      "price": 225.9,
+      "quote_time": "2026-12-31T15:09:06+00:00",
+      "quote_epoch": 1798729746,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "AKENR": {
+      "price": 6.96,
+      "quote_time": "2026-12-31T15:09:56+00:00",
+      "quote_epoch": 1798729796,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "AAGYO": {
+      "price": 7.67,
+      "quote_time": "2026-12-31T15:09:43+00:00",
+      "quote_epoch": 1798729783,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -133,52 +126,38 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "AGESA": {
-      "price": 225.9,
-      "quote_time": "2026-12-31T15:09:06+00:00",
-      "quote_epoch": 1798729746,
+    "AKBNK": {
+      "price": 61.05,
+      "quote_time": "2026-12-31T15:09:53+00:00",
+      "quote_epoch": 1798729793,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "AKFGY": {
-      "price": 1.85,
+    "AKFIS": {
+      "price": 13.9,
       "quote_time": "2026-12-31T15:09:10+00:00",
       "quote_epoch": 1798729750,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ALKA": {
-      "price": 4.85,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
+    "AHGAZ": {
+      "price": 51.8,
+      "quote_time": "2026-12-31T15:08:08+00:00",
+      "quote_epoch": 1798729688,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ALARK": {
-      "price": 109.2,
-      "quote_time": "2026-12-31T15:08:21+00:00",
-      "quote_epoch": 1798729701,
+    "AKMGY": {
+      "price": 188.2,
+      "quote_time": "2026-12-31T15:05:19+00:00",
+      "quote_epoch": 1798729519,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ALTNY": {
-      "price": 13.52,
-      "quote_time": "2026-12-31T15:09:48+00:00",
-      "quote_epoch": 1798729788,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ALCAR": {
-      "price": 690.5,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "AKFYE": {
-      "price": 2.76,
-      "quote_time": "2026-12-31T15:09:12+00:00",
-      "quote_epoch": 1798729752,
+    "AKGRT": {
+      "price": 4.05,
+      "quote_time": "2026-12-31T15:09:31+00:00",
+      "quote_epoch": 1798729771,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -196,24 +175,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "AKGRT": {
-      "price": 4.05,
-      "quote_time": "2026-12-31T15:09:31+00:00",
-      "quote_epoch": 1798729771,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ALKLC": {
-      "price": 24.9,
-      "quote_time": "2026-12-31T15:08:47+00:00",
-      "quote_epoch": 1798729727,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "AKSA": {
       "price": 10.2,
       "quote_time": "2026-12-31T15:09:56+00:00",
       "quote_epoch": 1798729796,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ALARK": {
+      "price": 109.2,
+      "quote_time": "2026-12-31T15:08:21+00:00",
+      "quote_epoch": 1798729701,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -224,52 +196,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ALBTN": {
-      "price": 19.69,
-      "quote_time": "2026-12-31T15:09:59+00:00",
-      "quote_epoch": 1798729799,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ALFAS": {
-      "price": 23.12,
-      "quote_time": "2026-12-31T15:08:42+00:00",
-      "quote_epoch": 1798729722,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "AKYHO": {
-      "price": 1.39,
-      "quote_time": "2026-12-31T15:09:12+00:00",
-      "quote_epoch": 1798729752,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ALKIM": {
-      "price": 10.25,
-      "quote_time": "2026-12-31T15:08:48+00:00",
-      "quote_epoch": 1798729728,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ALBRK": {
-      "price": 7.04,
-      "quote_time": "2026-12-31T15:09:45+00:00",
-      "quote_epoch": 1798729785,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "AKSUE": {
-      "price": 14.16,
+    "ALCAR": {
+      "price": 690.5,
       "quote_time": "2026-12-31T15:08:01+00:00",
       "quote_epoch": 1798729681,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "AKMGY": {
-      "price": 188.2,
-      "quote_time": "2026-12-31T15:05:19+00:00",
-      "quote_epoch": 1798729519,
+    "AKFYE": {
+      "price": 2.76,
+      "quote_time": "2026-12-31T15:09:12+00:00",
+      "quote_epoch": 1798729752,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -280,6 +217,55 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "AKSUE": {
+      "price": 14.16,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ALFAS": {
+      "price": 23.12,
+      "quote_time": "2026-12-31T15:08:42+00:00",
+      "quote_epoch": 1798729722,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ALBRK": {
+      "price": 7.04,
+      "quote_time": "2026-12-31T15:09:45+00:00",
+      "quote_epoch": 1798729785,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ALKIM": {
+      "price": 10.25,
+      "quote_time": "2026-12-31T15:08:48+00:00",
+      "quote_epoch": 1798729728,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ALKLC": {
+      "price": 24.9,
+      "quote_time": "2026-12-31T15:08:47+00:00",
+      "quote_epoch": 1798729727,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "AKYHO": {
+      "price": 1.39,
+      "quote_time": "2026-12-31T15:09:12+00:00",
+      "quote_epoch": 1798729752,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ALKA": {
+      "price": 4.85,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "ALCTL": {
       "price": 65.35,
       "quote_time": "2026-12-31T15:09:08+00:00",
@@ -287,66 +273,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ATAKP": {
-      "price": 32.38,
-      "quote_time": "2026-12-31T15:08:54+00:00",
-      "quote_epoch": 1798729734,
+    "ALTNY": {
+      "price": 13.52,
+      "quote_time": "2026-12-31T15:09:48+00:00",
+      "quote_epoch": 1798729788,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ARTMS": {
-      "price": 29.58,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ARFYE": {
-      "price": 13.35,
-      "quote_time": "2026-12-31T15:08:40+00:00",
-      "quote_epoch": 1798729720,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ARSAN": {
-      "price": 3.29,
-      "quote_time": "2026-12-31T15:09:58+00:00",
-      "quote_epoch": 1798729798,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ASGYO": {
-      "price": 8.57,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ASUZU": {
-      "price": 36.08,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ARMGD": {
-      "price": 37.9,
-      "quote_time": "2026-12-31T15:08:35+00:00",
-      "quote_epoch": 1798729715,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ALVES": {
-      "price": 0.31,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ANSGR": {
-      "price": 23.06,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
+    "ALBTN": {
+      "price": 19.69,
+      "quote_time": "2026-12-31T15:09:59+00:00",
+      "quote_epoch": 1798729799,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -364,6 +301,55 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "ANHYT": {
+      "price": 85.8,
+      "quote_time": "2026-12-31T15:09:54+00:00",
+      "quote_epoch": 1798729794,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ANSGR": {
+      "price": 23.06,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ARTMS": {
+      "price": 29.58,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ALVES": {
+      "price": 0.31,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ARSAN": {
+      "price": 3.29,
+      "quote_time": "2026-12-31T15:09:58+00:00",
+      "quote_epoch": 1798729798,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ARMGD": {
+      "price": 37.9,
+      "quote_time": "2026-12-31T15:08:35+00:00",
+      "quote_epoch": 1798729715,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ASGYO": {
+      "price": 8.57,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "ARCLK": {
       "price": 58.7,
       "quote_time": "2026-12-31T15:09:20+00:00",
@@ -371,45 +357,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ARENA": {
-      "price": 10.53,
-      "quote_time": "2026-12-31T15:08:09+00:00",
-      "quote_epoch": 1798729689,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ARDYZ": {
-      "price": 52.6,
-      "quote_time": "2026-12-31T15:09:54+00:00",
-      "quote_epoch": 1798729794,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ASELS": {
-      "price": 406.75,
-      "quote_time": "2026-12-31T15:09:57+00:00",
-      "quote_epoch": 1798729797,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ARASE": {
-      "price": 47.1,
-      "quote_time": "2026-12-31T15:08:52+00:00",
-      "quote_epoch": 1798729732,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ATAGY": {
-      "price": 7.21,
+    "ASUZU": {
+      "price": 36.08,
       "quote_time": "2026-12-31T15:05:20+00:00",
       "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ASTOR": {
-      "price": 151.0,
-      "quote_time": "2026-12-31T15:09:59+00:00",
-      "quote_epoch": 1798729799,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -420,24 +371,66 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ANHYT": {
-      "price": 85.8,
+    "ARFYE": {
+      "price": 13.35,
+      "quote_time": "2026-12-31T15:08:40+00:00",
+      "quote_epoch": 1798729720,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ASELS": {
+      "price": 406.75,
+      "quote_time": "2026-12-31T15:09:57+00:00",
+      "quote_epoch": 1798729797,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ASTOR": {
+      "price": 151.0,
+      "quote_time": "2026-12-31T15:09:59+00:00",
+      "quote_epoch": 1798729799,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ARASE": {
+      "price": 47.1,
+      "quote_time": "2026-12-31T15:08:52+00:00",
+      "quote_epoch": 1798729732,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ARDYZ": {
+      "price": 52.6,
       "quote_time": "2026-12-31T15:09:54+00:00",
       "quote_epoch": 1798729794,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "AVHOL": {
-      "price": 19.0,
-      "quote_time": "2026-12-31T15:09:47+00:00",
-      "quote_epoch": 1798729787,
+    "ARENA": {
+      "price": 10.53,
+      "quote_time": "2026-12-31T15:08:09+00:00",
+      "quote_epoch": 1798729689,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ATEKS": {
-      "price": 56.8,
+    "ATAKP": {
+      "price": 32.38,
+      "quote_time": "2026-12-31T15:08:54+00:00",
+      "quote_epoch": 1798729734,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ATAGY": {
+      "price": 7.21,
       "quote_time": "2026-12-31T15:05:20+00:00",
       "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ATATP": {
+      "price": 193.4,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -448,6 +441,20 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "ATEKS": {
+      "price": 56.8,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "AVHOL": {
+      "price": 19.0,
+      "quote_time": "2026-12-31T15:09:47+00:00",
+      "quote_epoch": 1798729787,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "ATATR": {
       "price": 3.95,
       "quote_time": "2026-12-31T15:09:40+00:00",
@@ -455,10 +462,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "AYEN": {
-      "price": 21.8,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
+    "AYCES": {
+      "price": 294.0,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -476,59 +483,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "AYES": {
+      "price": 6.09,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "AYEN": {
+      "price": 21.8,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "AVPGY": {
       "price": 48.08,
       "quote_time": "2026-12-31T15:08:01+00:00",
       "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "AYGAZ": {
-      "price": 268.75,
-      "quote_time": "2026-12-31T15:09:48+00:00",
-      "quote_epoch": 1798729788,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "AYDEM": {
-      "price": 18.04,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "BAGFS": {
-      "price": 13.8,
-      "quote_time": "2026-12-31T15:09:19+00:00",
-      "quote_epoch": 1798729759,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ATATP": {
-      "price": 193.4,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "AYCES": {
-      "price": 294.0,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "AVGYO": {
-      "price": 13.69,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "AVTUR": {
-      "price": 7.15,
-      "quote_time": "2026-12-31T15:09:33+00:00",
-      "quote_epoch": 1798729773,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -539,17 +511,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "BAKAB": {
-      "price": 23.04,
-      "quote_time": "2026-12-31T15:08:21+00:00",
-      "quote_epoch": 1798729701,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "BALAT": {
-      "price": 34.42,
-      "quote_time": "2026-12-31T15:09:17+00:00",
-      "quote_epoch": 1798729757,
+    "AVGYO": {
+      "price": 13.69,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -560,17 +525,45 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "AYES": {
-      "price": 6.09,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
+    "AYDEM": {
+      "price": 18.04,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "BASCM": {
-      "price": 9.11,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
+    "BALAT": {
+      "price": 34.42,
+      "quote_time": "2026-12-31T15:09:17+00:00",
+      "quote_epoch": 1798729757,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "AVTUR": {
+      "price": 7.15,
+      "quote_time": "2026-12-31T15:09:33+00:00",
+      "quote_epoch": 1798729773,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "AYGAZ": {
+      "price": 268.75,
+      "quote_time": "2026-12-31T15:09:48+00:00",
+      "quote_epoch": 1798729788,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BAGFS": {
+      "price": 13.8,
+      "quote_time": "2026-12-31T15:09:19+00:00",
+      "quote_epoch": 1798729759,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BAKAB": {
+      "price": 23.04,
+      "quote_time": "2026-12-31T15:08:21+00:00",
+      "quote_epoch": 1798729701,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -581,45 +574,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "BEYAZ": {
-      "price": 12.47,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "BETAE": {
-      "price": 49.34,
-      "quote_time": "2026-12-31T15:09:28+00:00",
-      "quote_epoch": 1798729768,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "BIMAS": {
-      "price": 417.0,
-      "quote_time": "2026-12-31T15:09:52+00:00",
-      "quote_epoch": 1798729792,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "BARMA": {
-      "price": 3.21,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "BANVT": {
       "price": 130.9,
       "quote_time": "2026-12-31T14:56:27+00:00",
       "quote_epoch": 1798728987,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "BAYRK": {
-      "price": 2.21,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -630,24 +588,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "BASGZ": {
-      "price": 38.82,
-      "quote_time": "2026-12-31T15:08:10+00:00",
-      "quote_epoch": 1798729690,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "BIENY": {
-      "price": 14.4,
+    "BARMA": {
+      "price": 3.21,
       "quote_time": "2026-12-31T15:08:02+00:00",
       "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "BINHO": {
-      "price": 2.98,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
+    "BASCM": {
+      "price": 9.11,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BESTE": {
+      "price": 14.44,
+      "quote_time": "2026-12-31T15:08:50+00:00",
+      "quote_epoch": 1798729730,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -665,17 +623,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "BERA": {
-      "price": 9.88,
-      "quote_time": "2026-12-31T15:08:33+00:00",
-      "quote_epoch": 1798729713,
+    "BAYRK": {
+      "price": 2.21,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "BESLR": {
-      "price": 9.08,
-      "quote_time": "2026-12-31T15:08:57+00:00",
-      "quote_epoch": 1798729737,
+    "BETAE": {
+      "price": 49.34,
+      "quote_time": "2026-12-31T15:09:28+00:00",
+      "quote_epoch": 1798729768,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -686,6 +644,20 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "BIGEN": {
+      "price": 25.74,
+      "quote_time": "2026-12-31T15:09:57+00:00",
+      "quote_epoch": 1798729797,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BIENY": {
+      "price": 14.4,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "BIGTK": {
       "price": 40.68,
       "quote_time": "2026-12-31T15:05:20+00:00",
@@ -693,17 +665,45 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "BESTE": {
-      "price": 14.44,
-      "quote_time": "2026-12-31T15:08:50+00:00",
-      "quote_epoch": 1798729730,
+    "BIMAS": {
+      "price": 417.0,
+      "quote_time": "2026-12-31T15:09:52+00:00",
+      "quote_epoch": 1798729792,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "BIGEN": {
-      "price": 25.74,
-      "quote_time": "2026-12-31T15:09:57+00:00",
-      "quote_epoch": 1798729797,
+    "BERA": {
+      "price": 9.88,
+      "quote_time": "2026-12-31T15:08:33+00:00",
+      "quote_epoch": 1798729713,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BEYAZ": {
+      "price": 12.47,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BINHO": {
+      "price": 2.98,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BESLR": {
+      "price": 9.08,
+      "quote_time": "2026-12-31T15:08:57+00:00",
+      "quote_epoch": 1798729737,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BASGZ": {
+      "price": 38.82,
+      "quote_time": "2026-12-31T15:08:10+00:00",
+      "quote_epoch": 1798729690,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -721,10 +721,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "BKRGY": {
-      "price": 4.14,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
+    "BOSSA": {
+      "price": 4.75,
+      "quote_time": "2026-12-31T15:09:54+00:00",
+      "quote_epoch": 1798729794,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -735,17 +735,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "BLCYT": {
-      "price": 1.44,
-      "quote_time": "2026-12-31T15:09:29+00:00",
-      "quote_epoch": 1798729769,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "BMSTL": {
       "price": 31.6,
       "quote_time": "2026-12-31T15:09:12+00:00",
       "quote_epoch": 1798729752,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BLCYT": {
+      "price": 1.44,
+      "quote_time": "2026-12-31T15:09:29+00:00",
+      "quote_epoch": 1798729769,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -756,10 +756,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "BNTAS": {
-      "price": 5.26,
-      "quote_time": "2026-12-31T15:08:03+00:00",
-      "quote_epoch": 1798729683,
+    "BRLSM": {
+      "price": 8.69,
+      "quote_time": "2026-12-31T15:09:06+00:00",
+      "quote_epoch": 1798729746,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BRKO": {
+      "price": 5.61,
+      "quote_time": "2026-12-31T15:08:23+00:00",
+      "quote_epoch": 1798729703,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BKRGY": {
+      "price": 4.14,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -770,17 +784,45 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "BRLSM": {
-      "price": 8.69,
+    "BRISA": {
+      "price": 68.6,
+      "quote_time": "2026-12-31T15:08:25+00:00",
+      "quote_epoch": 1798729705,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BRKVY": {
+      "price": 29.34,
       "quote_time": "2026-12-31T15:09:06+00:00",
       "quote_epoch": 1798729746,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "BOSSA": {
-      "price": 4.75,
-      "quote_time": "2026-12-31T15:09:54+00:00",
-      "quote_epoch": 1798729794,
+    "BOBET": {
+      "price": 13.95,
+      "quote_time": "2026-12-31T15:08:14+00:00",
+      "quote_epoch": 1798729694,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BNTAS": {
+      "price": 5.26,
+      "quote_time": "2026-12-31T15:08:03+00:00",
+      "quote_epoch": 1798729683,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BORLS": {
+      "price": 1.35,
+      "quote_time": "2026-12-31T14:54:33+00:00",
+      "quote_epoch": 1798728873,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BRMEN": {
+      "price": 4.25,
+      "quote_time": "2026-12-31T15:08:51+00:00",
+      "quote_epoch": 1798729731,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -798,41 +840,6 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "BOBET": {
-      "price": 13.95,
-      "quote_time": "2026-12-31T15:08:14+00:00",
-      "quote_epoch": 1798729694,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "BRMEN": {
-      "price": 4.25,
-      "quote_time": "2026-12-31T15:08:51+00:00",
-      "quote_epoch": 1798729731,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "BRISA": {
-      "price": 68.6,
-      "quote_time": "2026-12-31T15:08:25+00:00",
-      "quote_epoch": 1798729705,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "BORLS": {
-      "price": 1.35,
-      "quote_time": "2026-12-31T14:54:33+00:00",
-      "quote_epoch": 1798728873,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "BRKVY": {
-      "price": 29.34,
-      "quote_time": "2026-12-31T15:09:06+00:00",
-      "quote_epoch": 1798729746,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "BRSAN": {
       "price": 648.0,
       "quote_time": "2026-12-31T15:09:57+00:00",
@@ -840,10 +847,45 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "BRKO": {
-      "price": 5.61,
-      "quote_time": "2026-12-31T15:08:23+00:00",
-      "quote_epoch": 1798729703,
+    "BUCIM": {
+      "price": 1.45,
+      "quote_time": "2026-12-31T15:09:53+00:00",
+      "quote_epoch": 1798729793,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BURVA": {
+      "price": 181.6,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BURCE": {
+      "price": 15.86,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "CIMSA": {
+      "price": 38.8,
+      "quote_time": "2026-12-31T15:09:51+00:00",
+      "quote_epoch": 1798729791,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "CELHA": {
+      "price": 33.0,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "BTCIM": {
+      "price": 1.65,
+      "quote_time": "2026-12-31T15:09:52+00:00",
+      "quote_epoch": 1798729792,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -868,24 +910,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "CEMAS": {
-      "price": 1.69,
-      "quote_time": "2026-12-31T15:08:53+00:00",
-      "quote_epoch": 1798729733,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "CELHA": {
-      "price": 33.0,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "CANTE": {
-      "price": 0.83,
-      "quote_time": "2026-12-31T15:08:51+00:00",
-      "quote_epoch": 1798729731,
+    "CASA": {
+      "price": 39.0,
+      "quote_time": "2026-12-31T15:09:12+00:00",
+      "quote_epoch": 1798729752,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -896,45 +924,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "CASA": {
-      "price": 39.0,
-      "quote_time": "2026-12-31T15:09:12+00:00",
-      "quote_epoch": 1798729752,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "CEMTS": {
       "price": 4.95,
       "quote_time": "2026-12-31T15:09:37+00:00",
       "quote_epoch": 1798729777,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "BTCIM": {
-      "price": 1.65,
-      "quote_time": "2026-12-31T15:09:52+00:00",
-      "quote_epoch": 1798729792,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "CIMSA": {
-      "price": 38.8,
-      "quote_time": "2026-12-31T15:09:51+00:00",
-      "quote_epoch": 1798729791,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "BURVA": {
-      "price": 181.6,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "BUCIM": {
-      "price": 1.45,
-      "quote_time": "2026-12-31T15:09:53+00:00",
-      "quote_epoch": 1798729793,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -945,17 +938,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "CEOEM": {
+      "price": 14.6,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "CEMAS": {
+      "price": 1.69,
+      "quote_time": "2026-12-31T15:08:53+00:00",
+      "quote_epoch": 1798729733,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "CEMZY": {
       "price": 7.25,
       "quote_time": "2026-12-31T15:09:35+00:00",
       "quote_epoch": 1798729775,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "BURCE": {
-      "price": 15.86,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -980,31 +980,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "CEOEM": {
-      "price": 14.6,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
+    "CANTE": {
+      "price": 0.83,
+      "quote_time": "2026-12-31T15:08:51+00:00",
+      "quote_epoch": 1798729731,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "CONSE": {
-      "price": 1.29,
-      "quote_time": "2026-12-31T15:09:44+00:00",
-      "quote_epoch": 1798729784,
+    "DAGI": {
+      "price": 4.79,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "CLEBI": {
-      "price": 1280.0,
-      "quote_time": "2026-12-31T15:09:47+00:00",
-      "quote_epoch": 1798729787,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "CMBTN": {
-      "price": 929.5,
-      "quote_time": "2026-12-31T15:09:56+00:00",
-      "quote_epoch": 1798729796,
+    "CITAS": {
+      "price": 103.6,
+      "quote_time": "2026-12-31T15:09:42+00:00",
+      "quote_epoch": 1798729782,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1022,45 +1015,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "DARDL": {
-      "price": 0.83,
+    "CUSAN": {
+      "price": 11.28,
       "quote_time": "2026-12-31T15:05:20+00:00",
       "quote_epoch": 1798729520,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "CRDFA": {
-      "price": 5.99,
-      "quote_time": "2026-12-31T15:09:42+00:00",
-      "quote_epoch": 1798729782,
+    "CLEBI": {
+      "price": 1280.0,
+      "quote_time": "2026-12-31T15:09:47+00:00",
+      "quote_epoch": 1798729787,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "CITAS": {
-      "price": 103.6,
-      "quote_time": "2026-12-31T15:09:42+00:00",
-      "quote_epoch": 1798729782,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "CWENE": {
-      "price": 16.05,
-      "quote_time": "2026-12-31T15:09:07+00:00",
-      "quote_epoch": 1798729747,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "DENGE": {
-      "price": 1.3,
-      "quote_time": "2026-12-31T15:09:28+00:00",
-      "quote_epoch": 1798729768,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "DAPGM": {
-      "price": 2.33,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
+    "CONSE": {
+      "price": 1.29,
+      "quote_time": "2026-12-31T15:09:44+00:00",
+      "quote_epoch": 1798729784,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1071,22 +1043,15 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "DAGI": {
-      "price": 4.79,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
+    "CMBTN": {
+      "price": 929.5,
+      "quote_time": "2026-12-31T15:09:56+00:00",
+      "quote_epoch": 1798729796,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "CUSAN": {
-      "price": 11.28,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "DERHL": {
-      "price": 0.95,
+    "DAPGM": {
+      "price": 2.33,
       "quote_time": "2026-12-31T15:08:02+00:00",
       "quote_epoch": 1798729682,
       "currency": "TRY",
@@ -1099,24 +1064,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "DERIM": {
-      "price": 15.15,
-      "quote_time": "2026-12-31T15:09:58+00:00",
-      "quote_epoch": 1798729798,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "CVKMD": {
-      "price": 11.3,
-      "quote_time": "2026-12-31T15:09:51+00:00",
-      "quote_epoch": 1798729791,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "DESPC": {
-      "price": 17.4,
-      "quote_time": "2026-12-31T15:08:15+00:00",
-      "quote_epoch": 1798729695,
+    "DERHL": {
+      "price": 0.95,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1127,10 +1078,59 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "DGNMO": {
-      "price": 7.55,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
+    "DERIM": {
+      "price": 15.15,
+      "quote_time": "2026-12-31T15:09:58+00:00",
+      "quote_epoch": 1798729798,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "CRDFA": {
+      "price": 5.99,
+      "quote_time": "2026-12-31T15:09:42+00:00",
+      "quote_epoch": 1798729782,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "DARDL": {
+      "price": 0.83,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "DENGE": {
+      "price": 1.3,
+      "quote_time": "2026-12-31T15:09:28+00:00",
+      "quote_epoch": 1798729768,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "CVKMD": {
+      "price": 11.3,
+      "quote_time": "2026-12-31T15:09:51+00:00",
+      "quote_epoch": 1798729791,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "CWENE": {
+      "price": 16.05,
+      "quote_time": "2026-12-31T15:09:07+00:00",
+      "quote_epoch": 1798729747,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "DESPC": {
+      "price": 17.4,
+      "quote_time": "2026-12-31T15:08:15+00:00",
+      "quote_epoch": 1798729695,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "DOFRB": {
+      "price": 51.75,
+      "quote_time": "2026-12-31T15:08:44+00:00",
+      "quote_epoch": 1798729724,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1141,10 +1141,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "DGATE": {
-      "price": 34.48,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
+    "DITAS": {
+      "price": 5.01,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "DMSAS": {
+      "price": 5.14,
+      "quote_time": "2026-12-31T15:08:14+00:00",
+      "quote_epoch": 1798729694,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "DIRIT": {
+      "price": 14.48,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1155,8 +1169,8 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "DIRIT": {
-      "price": 14.48,
+    "DGNMO": {
+      "price": 7.55,
       "quote_time": "2026-12-31T15:08:02+00:00",
       "quote_epoch": 1798729682,
       "currency": "TRY",
@@ -1169,45 +1183,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "DITAS": {
-      "price": 5.01,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "DOAS": {
-      "price": 102.3,
-      "quote_time": "2026-12-31T15:09:27+00:00",
-      "quote_epoch": 1798729767,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "DNISI": {
-      "price": 3.18,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "DOKTA": {
-      "price": 13.99,
+    "DOGUB": {
+      "price": 27.86,
       "quote_time": "2026-12-31T15:05:21+00:00",
       "quote_epoch": 1798729521,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "DOFRB": {
-      "price": 51.75,
-      "quote_time": "2026-12-31T15:08:44+00:00",
-      "quote_epoch": 1798729724,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "DOCO": {
-      "price": 13365.0,
-      "quote_time": "2026-12-31T15:05:18+00:00",
-      "quote_epoch": 1798729518,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1218,31 +1197,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "DMSAS": {
-      "price": 5.14,
-      "quote_time": "2026-12-31T15:08:14+00:00",
-      "quote_epoch": 1798729694,
+    "DOHOL": {
+      "price": 19.22,
+      "quote_time": "2026-12-31T15:09:56+00:00",
+      "quote_epoch": 1798729796,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "DURDO": {
-      "price": 3.99,
-      "quote_time": "2026-12-31T15:05:18+00:00",
-      "quote_epoch": 1798729518,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "DSTKF": {
-      "price": 108.7,
-      "quote_time": "2026-12-31T15:09:51+00:00",
-      "quote_epoch": 1798729791,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "DOGUB": {
-      "price": 27.86,
-      "quote_time": "2026-12-31T15:05:21+00:00",
-      "quote_epoch": 1798729521,
+    "DGATE": {
+      "price": 34.48,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1253,10 +1218,31 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "DOHOL": {
-      "price": 19.22,
-      "quote_time": "2026-12-31T15:09:56+00:00",
-      "quote_epoch": 1798729796,
+    "DSTKF": {
+      "price": 108.7,
+      "quote_time": "2026-12-31T15:09:51+00:00",
+      "quote_epoch": 1798729791,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "DURDO": {
+      "price": 3.99,
+      "quote_time": "2026-12-31T15:05:18+00:00",
+      "quote_epoch": 1798729518,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "DOKTA": {
+      "price": 13.99,
+      "quote_time": "2026-12-31T15:05:21+00:00",
+      "quote_epoch": 1798729521,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "DNISI": {
+      "price": 3.18,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1267,10 +1253,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ECZYT": {
-      "price": 139.7,
+    "DOAS": {
+      "price": 102.3,
       "quote_time": "2026-12-31T15:09:27+00:00",
       "quote_epoch": 1798729767,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "DOCO": {
+      "price": 13365.0,
+      "quote_time": "2026-12-31T15:05:18+00:00",
+      "quote_epoch": 1798729518,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "DZGYO": {
+      "price": 9.5,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1281,34 +1281,6 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "DYOBY": {
-      "price": 7.69,
-      "quote_time": "2026-12-31T15:05:18+00:00",
-      "quote_epoch": 1798729518,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "EGGUB": {
-      "price": 74.85,
-      "quote_time": "2026-12-31T15:09:50+00:00",
-      "quote_epoch": 1798729790,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "EDIP": {
-      "price": 20.86,
-      "quote_time": "2026-12-31T15:05:19+00:00",
-      "quote_epoch": 1798729519,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "EFOR": {
-      "price": 18.0,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "EDATA": {
       "price": 3.48,
       "quote_time": "2026-12-31T15:09:46+00:00",
@@ -1316,10 +1288,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "EKIM": {
-      "price": 13.3,
-      "quote_time": "2026-12-31T15:09:58+00:00",
-      "quote_epoch": 1798729798,
+    "ECZYT": {
+      "price": 139.7,
+      "quote_time": "2026-12-31T15:09:27+00:00",
+      "quote_epoch": 1798729767,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "EGEGY": {
+      "price": 18.31,
+      "quote_time": "2026-12-31T15:09:37+00:00",
+      "quote_epoch": 1798729777,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1330,15 +1309,15 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ECILC": {
-      "price": 45.28,
-      "quote_time": "2026-12-31T15:09:28+00:00",
-      "quote_epoch": 1798729768,
+    "DYOBY": {
+      "price": 7.69,
+      "quote_time": "2026-12-31T15:05:18+00:00",
+      "quote_epoch": 1798729518,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "DZGYO": {
-      "price": 9.5,
+    "EFOR": {
+      "price": 18.0,
       "quote_time": "2026-12-31T15:08:01+00:00",
       "quote_epoch": 1798729681,
       "currency": "TRY",
@@ -1358,31 +1337,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "EKIZ": {
-      "price": 35.92,
-      "quote_time": "2026-12-31T15:05:21+00:00",
-      "quote_epoch": 1798729521,
+    "ECILC": {
+      "price": 45.28,
+      "quote_time": "2026-12-31T15:09:28+00:00",
+      "quote_epoch": 1798729768,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "EGEPO": {
-      "price": 4.53,
-      "quote_time": "2026-12-31T15:08:30+00:00",
-      "quote_epoch": 1798729710,
+    "EKIM": {
+      "price": 13.3,
+      "quote_time": "2026-12-31T15:09:58+00:00",
+      "quote_epoch": 1798729798,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "EKOS": {
-      "price": 2.53,
-      "quote_time": "2026-12-31T15:08:13+00:00",
-      "quote_epoch": 1798729693,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "EKDMR": {
-      "price": 20.7,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
+    "EDIP": {
+      "price": 20.86,
+      "quote_time": "2026-12-31T15:05:19+00:00",
+      "quote_epoch": 1798729519,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1400,10 +1372,87 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "EGEGY": {
-      "price": 18.31,
-      "quote_time": "2026-12-31T15:09:37+00:00",
-      "quote_epoch": 1798729777,
+    "EGGUB": {
+      "price": 74.85,
+      "quote_time": "2026-12-31T15:09:50+00:00",
+      "quote_epoch": 1798729790,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "EKOS": {
+      "price": 2.53,
+      "quote_time": "2026-12-31T15:08:13+00:00",
+      "quote_epoch": 1798729693,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "EKIZ": {
+      "price": 35.92,
+      "quote_time": "2026-12-31T15:05:21+00:00",
+      "quote_epoch": 1798729521,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "EGEPO": {
+      "price": 4.53,
+      "quote_time": "2026-12-31T15:08:30+00:00",
+      "quote_epoch": 1798729710,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "EKDMR": {
+      "price": 20.7,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ENDAE": {
+      "price": 6.43,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "EMNIS": {
+      "price": 127.0,
+      "quote_time": "2026-12-31T15:09:42+00:00",
+      "quote_epoch": 1798729782,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ELITE": {
+      "price": 18.65,
+      "quote_time": "2026-12-31T15:05:19+00:00",
+      "quote_epoch": 1798729519,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "EMKEL": {
+      "price": 4.4,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "EKSUN": {
+      "price": 3.69,
+      "quote_time": "2026-12-31T15:05:19+00:00",
+      "quote_epoch": 1798729519,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ENERY": {
+      "price": 17.59,
+      "quote_time": "2026-12-31T15:09:58+00:00",
+      "quote_epoch": 1798729798,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ERSU": {
+      "price": 13.17,
+      "quote_time": "2026-12-31T15:08:55+00:00",
+      "quote_epoch": 1798729735,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1421,90 +1470,6 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "EKSUN": {
-      "price": 3.69,
-      "quote_time": "2026-12-31T15:05:19+00:00",
-      "quote_epoch": 1798729519,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ENDAE": {
-      "price": 6.43,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ENERY": {
-      "price": 17.59,
-      "quote_time": "2026-12-31T15:09:58+00:00",
-      "quote_epoch": 1798729798,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "EMKEL": {
-      "price": 4.4,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ELITE": {
-      "price": 18.65,
-      "quote_time": "2026-12-31T15:05:19+00:00",
-      "quote_epoch": 1798729519,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "EMNIS": {
-      "price": 127.0,
-      "quote_time": "2026-12-31T15:09:42+00:00",
-      "quote_epoch": 1798729782,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ERSU": {
-      "price": 13.17,
-      "quote_time": "2026-12-31T15:08:55+00:00",
-      "quote_epoch": 1798729735,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ENTRA": {
-      "price": 4.59,
-      "quote_time": "2026-12-31T15:09:46+00:00",
-      "quote_epoch": 1798729786,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ENKAI": {
-      "price": 82.45,
-      "quote_time": "2026-12-31T15:09:05+00:00",
-      "quote_epoch": 1798729745,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ESCAR": {
-      "price": 12.19,
-      "quote_time": "2026-12-31T15:08:48+00:00",
-      "quote_epoch": 1798729728,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ENSRI": {
-      "price": 2.02,
-      "quote_time": "2026-12-31T15:08:57+00:00",
-      "quote_epoch": 1798729737,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ENPRA": {
-      "price": 37.24,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "EPLAS": {
       "price": 4.43,
       "quote_time": "2026-12-31T15:09:34+00:00",
@@ -1512,10 +1477,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ESCOM": {
-      "price": 3.2,
-      "quote_time": "2026-12-31T15:09:32+00:00",
-      "quote_epoch": 1798729772,
+    "ENTRA": {
+      "price": 4.59,
+      "quote_time": "2026-12-31T15:09:46+00:00",
+      "quote_epoch": 1798729786,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1533,10 +1498,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ESEN": {
-      "price": 1.57,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
+    "ENSRI": {
+      "price": 2.02,
+      "quote_time": "2026-12-31T15:08:57+00:00",
+      "quote_epoch": 1798729737,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ESCOM": {
+      "price": 3.2,
+      "quote_time": "2026-12-31T15:09:32+00:00",
+      "quote_epoch": 1798729772,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1547,24 +1519,45 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "EUPWR": {
-      "price": 30.2,
-      "quote_time": "2026-12-31T15:09:28+00:00",
-      "quote_epoch": 1798729768,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ETILR": {
-      "price": 5.91,
-      "quote_time": "2026-12-31T15:09:23+00:00",
-      "quote_epoch": 1798729763,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "EYGYO": {
-      "price": 1.92,
+    "ESEN": {
+      "price": 1.57,
       "quote_time": "2026-12-31T15:08:02+00:00",
       "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ENPRA": {
+      "price": 37.24,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ENKAI": {
+      "price": 82.45,
+      "quote_time": "2026-12-31T15:09:05+00:00",
+      "quote_epoch": 1798729745,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ESCAR": {
+      "price": 12.19,
+      "quote_time": "2026-12-31T15:08:48+00:00",
+      "quote_epoch": 1798729728,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "EUREN": {
+      "price": 2.17,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "FADE": {
+      "price": 8.09,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1575,10 +1568,52 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "EUHOL": {
+      "price": 3.9,
+      "quote_time": "2026-12-31T15:09:25+00:00",
+      "quote_epoch": 1798729765,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ETILR": {
+      "price": 5.91,
+      "quote_time": "2026-12-31T15:09:23+00:00",
+      "quote_epoch": 1798729763,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "EUKYO": {
+      "price": 8.98,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "EYGYO": {
+      "price": 1.92,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "ETYAT": {
       "price": 6.6,
       "quote_time": "2026-12-31T15:08:01+00:00",
       "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "EUPWR": {
+      "price": 30.2,
+      "quote_time": "2026-12-31T15:09:28+00:00",
+      "quote_epoch": 1798729768,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "FRMPL": {
+      "price": 16.56,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1589,22 +1624,15 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "EUHOL": {
-      "price": 3.9,
-      "quote_time": "2026-12-31T15:09:25+00:00",
-      "quote_epoch": 1798729765,
+    "GARAN": {
+      "price": 142.0,
+      "quote_time": "2026-12-31T15:09:57+00:00",
+      "quote_epoch": 1798729797,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "FRIGO": {
-      "price": 2.24,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "FADE": {
-      "price": 8.09,
+    "FLAP": {
+      "price": 2.66,
       "quote_time": "2026-12-31T15:05:20+00:00",
       "quote_epoch": 1798729520,
       "currency": "TRY",
@@ -1617,38 +1645,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "FORTE": {
-      "price": 89.2,
-      "quote_time": "2026-12-31T15:09:14+00:00",
-      "quote_epoch": 1798729754,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "FROTO": {
-      "price": 63.25,
-      "quote_time": "2026-12-31T15:09:43+00:00",
-      "quote_epoch": 1798729783,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "EUKYO": {
-      "price": 8.98,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "EUREN": {
-      "price": 2.17,
+    "FONET": {
+      "price": 3.77,
       "quote_time": "2026-12-31T15:08:01+00:00",
       "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GARAN": {
-      "price": 142.0,
-      "quote_time": "2026-12-31T15:09:57+00:00",
-      "quote_epoch": 1798729797,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1666,66 +1666,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "FONET": {
-      "price": 3.77,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "FRMPL": {
-      "price": 16.56,
+    "FRIGO": {
+      "price": 2.24,
       "quote_time": "2026-12-31T15:05:20+00:00",
       "quote_epoch": 1798729520,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "FLAP": {
-      "price": 2.66,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
+    "FROTO": {
+      "price": 63.25,
+      "quote_time": "2026-12-31T15:09:43+00:00",
+      "quote_epoch": 1798729783,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "GATEG": {
-      "price": 74.25,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GEDIK": {
-      "price": 4.68,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GARFA": {
-      "price": 19.75,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GENKM": {
-      "price": 5.8,
-      "quote_time": "2026-12-31T15:08:36+00:00",
-      "quote_epoch": 1798729716,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GLCVY": {
-      "price": 33.2,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GEREL": {
-      "price": 19.03,
-      "quote_time": "2026-12-31T15:09:29+00:00",
-      "quote_epoch": 1798729769,
+    "FORTE": {
+      "price": 89.2,
+      "quote_time": "2026-12-31T15:09:14+00:00",
+      "quote_epoch": 1798729754,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1736,10 +1694,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "GIPTA": {
-      "price": 22.6,
-      "quote_time": "2026-12-31T15:09:18+00:00",
-      "quote_epoch": 1798729758,
+    "GATEG": {
+      "price": 74.25,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1750,50 +1708,22 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "GLRMK": {
-      "price": 126.1,
-      "quote_time": "2026-12-31T15:08:58+00:00",
-      "quote_epoch": 1798729738,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GOKNR": {
-      "price": 12.2,
+    "GARFA": {
+      "price": 19.75,
       "quote_time": "2026-12-31T15:08:01+00:00",
       "quote_epoch": 1798729681,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "GLYHO": {
-      "price": 15.6,
-      "quote_time": "2026-12-31T15:08:32+00:00",
-      "quote_epoch": 1798729712,
+    "GEDIK": {
+      "price": 4.68,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "GLRYH": {
-      "price": 1.72,
-      "quote_time": "2026-12-31T14:53:38+00:00",
-      "quote_epoch": 1798728818,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GESAN": {
-      "price": 28.06,
-      "quote_time": "2026-12-31T15:09:04+00:00",
-      "quote_epoch": 1798729744,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GLBMD": {
-      "price": 5.86,
-      "quote_time": "2026-12-31T15:05:21+00:00",
-      "quote_epoch": 1798729521,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GOLTS": {
-      "price": 201.3,
+    "GENKM": {
+      "price": 5.8,
       "quote_time": "2026-12-31T15:08:36+00:00",
       "quote_epoch": 1798729716,
       "currency": "TRY",
@@ -1813,10 +1743,38 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "GOODY": {
-      "price": 1.61,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
+    "GEREL": {
+      "price": 19.03,
+      "quote_time": "2026-12-31T15:09:29+00:00",
+      "quote_epoch": 1798729769,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "GLCVY": {
+      "price": 33.2,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "GIPTA": {
+      "price": 22.6,
+      "quote_time": "2026-12-31T15:09:18+00:00",
+      "quote_epoch": 1798729758,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "GLRMK": {
+      "price": 126.1,
+      "quote_time": "2026-12-31T15:08:58+00:00",
+      "quote_epoch": 1798729738,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "GLBMD": {
+      "price": 5.86,
+      "quote_time": "2026-12-31T15:05:21+00:00",
+      "quote_epoch": 1798729521,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1824,6 +1782,83 @@
       "price": 47.52,
       "quote_time": "2026-12-31T15:08:23+00:00",
       "quote_epoch": 1798729703,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "GOLTS": {
+      "price": 201.3,
+      "quote_time": "2026-12-31T15:08:36+00:00",
+      "quote_epoch": 1798729716,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "GESAN": {
+      "price": 28.06,
+      "quote_time": "2026-12-31T15:09:04+00:00",
+      "quote_epoch": 1798729744,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "GOKNR": {
+      "price": 12.2,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "GLRYH": {
+      "price": 1.72,
+      "quote_time": "2026-12-31T14:53:38+00:00",
+      "quote_epoch": 1798728818,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "GOODY": {
+      "price": 1.61,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "GLYHO": {
+      "price": 15.6,
+      "quote_time": "2026-12-31T15:08:32+00:00",
+      "quote_epoch": 1798729712,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "HLGYO": {
+      "price": 2.01,
+      "quote_time": "2026-12-31T15:08:29+00:00",
+      "quote_epoch": 1798729709,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "GUBRF": {
+      "price": 279.25,
+      "quote_time": "2026-12-31T15:09:50+00:00",
+      "quote_epoch": 1798729790,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "GSDHO": {
+      "price": 4.15,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "GRSEL": {
+      "price": 281.75,
+      "quote_time": "2026-12-31T15:09:47+00:00",
+      "quote_epoch": 1798729787,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "GSDDE": {
+      "price": 8.88,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1841,108 +1876,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "GSDHO": {
-      "price": 4.15,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GRNYO": {
-      "price": 5.35,
-      "quote_time": "2026-12-31T15:08:17+00:00",
-      "quote_epoch": 1798729697,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GSRAY": {
-      "price": 0.71,
-      "quote_time": "2026-12-31T15:08:14+00:00",
-      "quote_epoch": 1798729694,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GSDDE": {
-      "price": 8.88,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GRSEL": {
-      "price": 281.75,
-      "quote_time": "2026-12-31T15:09:47+00:00",
-      "quote_epoch": 1798729787,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GZNMI": {
-      "price": 16.44,
-      "quote_time": "2026-12-31T15:09:48+00:00",
-      "quote_epoch": 1798729788,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GUNDG": {
-      "price": 51.65,
-      "quote_time": "2026-12-31T15:09:57+00:00",
-      "quote_epoch": 1798729797,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "HATEK": {
-      "price": 5.3,
-      "quote_time": "2026-12-31T14:59:33+00:00",
-      "quote_epoch": 1798729173,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "HOROZ": {
-      "price": 28.82,
-      "quote_time": "2026-12-31T15:09:53+00:00",
-      "quote_epoch": 1798729793,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "HEDEF": {
-      "price": 4.47,
-      "quote_time": "2026-12-31T15:09:56+00:00",
-      "quote_epoch": 1798729796,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "HDFGS": {
-      "price": 1.18,
-      "quote_time": "2026-12-31T15:08:52+00:00",
-      "quote_epoch": 1798729732,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "HALKB": {
       "price": 40.34,
       "quote_time": "2026-12-31T15:09:57+00:00",
       "quote_epoch": 1798729797,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "GUBRF": {
-      "price": 279.25,
-      "quote_time": "2026-12-31T15:09:50+00:00",
-      "quote_epoch": 1798729790,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "HLGYO": {
-      "price": 2.01,
-      "quote_time": "2026-12-31T15:08:29+00:00",
-      "quote_epoch": 1798729709,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "HKTM": {
-      "price": 12.02,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -1960,6 +1897,34 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "GSRAY": {
+      "price": 0.71,
+      "quote_time": "2026-12-31T15:08:14+00:00",
+      "quote_epoch": 1798729694,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "GUNDG": {
+      "price": 51.65,
+      "quote_time": "2026-12-31T15:09:57+00:00",
+      "quote_epoch": 1798729797,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "HDFGS": {
+      "price": 1.18,
+      "quote_time": "2026-12-31T15:08:52+00:00",
+      "quote_epoch": 1798729732,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "HATEK": {
+      "price": 5.3,
+      "quote_time": "2026-12-31T14:59:33+00:00",
+      "quote_epoch": 1798729173,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "HEKTS": {
       "price": 1.58,
       "quote_time": "2026-12-31T15:09:32+00:00",
@@ -1967,45 +1932,38 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "HTTBT": {
-      "price": 25.5,
-      "quote_time": "2026-12-31T15:09:55+00:00",
-      "quote_epoch": 1798729795,
+    "HOROZ": {
+      "price": 28.82,
+      "quote_time": "2026-12-31T15:09:53+00:00",
+      "quote_epoch": 1798729793,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "HUBVC": {
-      "price": 2.1,
-      "quote_time": "2026-12-31T15:05:21+00:00",
-      "quote_epoch": 1798729521,
+    "HEDEF": {
+      "price": 4.47,
+      "quote_time": "2026-12-31T15:09:56+00:00",
+      "quote_epoch": 1798729796,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ICUGS": {
-      "price": 1.18,
-      "quote_time": "2026-12-31T15:08:22+00:00",
-      "quote_epoch": 1798729702,
+    "HKTM": {
+      "price": 12.02,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "HUNER": {
-      "price": 3.72,
-      "quote_time": "2026-12-31T15:09:57+00:00",
-      "quote_epoch": 1798729797,
+    "GRNYO": {
+      "price": 5.35,
+      "quote_time": "2026-12-31T15:08:17+00:00",
+      "quote_epoch": 1798729697,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "IEYHO": {
-      "price": 7.33,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "IDGYO": {
-      "price": 1.93,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
+    "GZNMI": {
+      "price": 16.44,
+      "quote_time": "2026-12-31T15:09:48+00:00",
+      "quote_epoch": 1798729788,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2016,6 +1974,13 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "HTTBT": {
+      "price": 25.5,
+      "quote_time": "2026-12-31T15:09:55+00:00",
+      "quote_epoch": 1798729795,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "IHGZT": {
       "price": 0.74,
       "quote_time": "2026-12-31T15:09:31+00:00",
@@ -2023,31 +1988,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "IHLGM": {
-      "price": 1.23,
-      "quote_time": "2026-12-31T15:09:44+00:00",
-      "quote_epoch": 1798729784,
+    "IDGYO": {
+      "price": 1.93,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "IHAAS": {
-      "price": 9.45,
-      "quote_time": "2026-12-31T15:09:35+00:00",
-      "quote_epoch": 1798729775,
+    "HUNER": {
+      "price": 3.72,
+      "quote_time": "2026-12-31T15:09:57+00:00",
+      "quote_epoch": 1798729797,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "HRKET": {
-      "price": 6.88,
-      "quote_time": "2026-12-31T15:09:58+00:00",
-      "quote_epoch": 1798729798,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "IHLAS": {
-      "price": 0.72,
-      "quote_time": "2026-12-31T15:08:58+00:00",
-      "quote_epoch": 1798729738,
+    "ICUGS": {
+      "price": 1.18,
+      "quote_time": "2026-12-31T15:08:22+00:00",
+      "quote_epoch": 1798729702,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2058,10 +2016,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "HRKET": {
+      "price": 6.88,
+      "quote_time": "2026-12-31T15:09:58+00:00",
+      "quote_epoch": 1798729798,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "IHYAY": {
       "price": 0.75,
       "quote_time": "2026-12-31T15:09:47+00:00",
       "quote_epoch": 1798729787,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "HUBVC": {
+      "price": 2.1,
+      "quote_time": "2026-12-31T15:05:21+00:00",
+      "quote_epoch": 1798729521,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2072,10 +2044,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "INDES": {
-      "price": 8.55,
-      "quote_time": "2026-12-31T15:09:53+00:00",
-      "quote_epoch": 1798729793,
+    "IEYHO": {
+      "price": 7.33,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2086,10 +2058,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "IMASM": {
-      "price": 1.55,
-      "quote_time": "2026-12-31T15:09:59+00:00",
-      "quote_epoch": 1798729799,
+    "INDES": {
+      "price": 8.55,
+      "quote_time": "2026-12-31T15:09:53+00:00",
+      "quote_epoch": 1798729793,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "IHLAS": {
+      "price": 0.72,
+      "quote_time": "2026-12-31T15:08:58+00:00",
+      "quote_epoch": 1798729738,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2100,6 +2079,20 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "IHAAS": {
+      "price": 9.45,
+      "quote_time": "2026-12-31T15:09:35+00:00",
+      "quote_epoch": 1798729775,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "IMASM": {
+      "price": 1.55,
+      "quote_time": "2026-12-31T15:09:59+00:00",
+      "quote_epoch": 1798729799,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "INTEK": {
       "price": 211.5,
       "quote_time": "2026-12-31T15:09:51+00:00",
@@ -2107,24 +2100,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ISBTR": {
-      "price": 350002.5,
-      "quote_time": "2026-12-31T09:55:10+00:00",
-      "quote_epoch": 1798710910,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "INVEO": {
-      "price": 3.75,
-      "quote_time": "2026-12-31T15:09:01+00:00",
-      "quote_epoch": 1798729741,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ISFIN": {
-      "price": 13.89,
-      "quote_time": "2026-12-31T15:09:30+00:00",
-      "quote_epoch": 1798729770,
+    "IHLGM": {
+      "price": 1.23,
+      "quote_time": "2026-12-31T15:09:44+00:00",
+      "quote_epoch": 1798729784,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2135,24 +2114,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ISSEN": {
-      "price": 6.14,
-      "quote_time": "2026-12-31T15:08:17+00:00",
-      "quote_epoch": 1798729697,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ISKPL": {
-      "price": 2.5,
-      "quote_time": "2026-12-31T15:09:30+00:00",
-      "quote_epoch": 1798729770,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ISGYO": {
-      "price": 17.78,
-      "quote_time": "2026-12-31T15:09:02+00:00",
-      "quote_epoch": 1798729742,
+    "INVEO": {
+      "price": 3.75,
+      "quote_time": "2026-12-31T15:09:01+00:00",
+      "quote_epoch": 1798729741,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2160,6 +2125,41 @@
       "price": 140.4,
       "quote_time": "2026-12-31T15:05:20+00:00",
       "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "INTET": {
+      "price": 37.26,
+      "quote_time": "2026-12-31T15:09:02+00:00",
+      "quote_epoch": 1798729742,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ISFIN": {
+      "price": 13.89,
+      "quote_time": "2026-12-31T15:09:30+00:00",
+      "quote_epoch": 1798729770,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ISBTR": {
+      "price": 350002.5,
+      "quote_time": "2026-12-31T09:55:10+00:00",
+      "quote_epoch": 1798710910,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ISDMR": {
+      "price": 52.1,
+      "quote_time": "2026-12-31T15:09:17+00:00",
+      "quote_epoch": 1798729757,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ISCTR": {
+      "price": 14.25,
+      "quote_time": "2026-12-31T15:09:58+00:00",
+      "quote_epoch": 1798729798,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2177,10 +2177,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ISDMR": {
-      "price": 52.1,
-      "quote_time": "2026-12-31T15:09:17+00:00",
-      "quote_epoch": 1798729757,
+    "ISVEA": {
+      "price": 18.4,
+      "quote_time": "2026-12-31T15:09:23+00:00",
+      "quote_epoch": 1798729763,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2191,31 +2191,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "ISYAT": {
+      "price": 5.54,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "ISGSY": {
       "price": 13.12,
       "quote_time": "2026-12-31T15:08:01+00:00",
       "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ISCTR": {
-      "price": 14.25,
-      "quote_time": "2026-12-31T15:09:58+00:00",
-      "quote_epoch": 1798729798,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "INTET": {
-      "price": 37.26,
-      "quote_time": "2026-12-31T15:09:02+00:00",
-      "quote_epoch": 1798729742,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ISVEA": {
-      "price": 18.4,
-      "quote_time": "2026-12-31T15:09:23+00:00",
-      "quote_epoch": 1798729763,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2226,17 +2212,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ISKUR": {
-      "price": 4125000.0,
-      "quote_time": "2026-08-12T15:05:13+00:00",
-      "quote_epoch": 1786547113,
+    "ISGYO": {
+      "price": 17.78,
+      "quote_time": "2026-12-31T15:09:02+00:00",
+      "quote_epoch": 1798729742,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ISYAT": {
-      "price": 5.54,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
+    "ISKPL": {
+      "price": 2.5,
+      "quote_time": "2026-12-31T15:09:30+00:00",
+      "quote_epoch": 1798729770,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2247,8 +2233,22 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "KAPLM": {
-      "price": 90.2,
+    "ISSEN": {
+      "price": 6.14,
+      "quote_time": "2026-12-31T15:08:17+00:00",
+      "quote_epoch": 1798729697,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ISKUR": {
+      "price": 4125000.0,
+      "quote_time": "2026-08-12T15:05:13+00:00",
+      "quote_epoch": 1786547113,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "JANTS": {
+      "price": 10.13,
       "quote_time": "2026-12-31T15:08:01+00:00",
       "quote_epoch": 1798729681,
       "currency": "TRY",
@@ -2258,6 +2258,41 @@
       "price": 5.97,
       "quote_time": "2026-12-31T15:08:36+00:00",
       "quote_epoch": 1798729716,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KARSN": {
+      "price": 6.27,
+      "quote_time": "2026-12-31T15:09:58+00:00",
+      "quote_epoch": 1798729798,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KARCL": {
+      "price": 37.7,
+      "quote_time": "2026-12-31T15:09:55+00:00",
+      "quote_epoch": 1798729795,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KAPLM": {
+      "price": 90.2,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KAREL": {
+      "price": 4.81,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KBORU": {
+      "price": 10.15,
+      "quote_time": "2026-12-31T15:09:26+00:00",
+      "quote_epoch": 1798729766,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2275,31 +2310,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "KARCL": {
-      "price": 37.7,
-      "quote_time": "2026-12-31T15:09:55+00:00",
-      "quote_epoch": 1798729795,
+    "KAYSE": {
+      "price": 1.95,
+      "quote_time": "2026-12-31T15:09:10+00:00",
+      "quote_epoch": 1798729750,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "KENT": {
-      "price": 227.0,
-      "quote_time": "2026-12-31T15:08:56+00:00",
-      "quote_epoch": 1798729736,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KATMR": {
-      "price": 1.14,
-      "quote_time": "2026-12-31T15:09:48+00:00",
-      "quote_epoch": 1798729788,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KBORU": {
-      "price": 10.15,
-      "quote_time": "2026-12-31T15:09:26+00:00",
-      "quote_epoch": 1798729766,
+    "KARTN": {
+      "price": 75.25,
+      "quote_time": "2026-12-31T15:08:54+00:00",
+      "quote_epoch": 1798729734,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2310,45 +2331,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "JANTS": {
-      "price": 10.13,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KLKIM": {
-      "price": 18.17,
-      "quote_time": "2026-12-31T15:09:18+00:00",
-      "quote_epoch": 1798729758,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KAYSE": {
-      "price": 1.95,
-      "quote_time": "2026-12-31T15:09:10+00:00",
-      "quote_epoch": 1798729750,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KAREL": {
-      "price": 4.81,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KERVN": {
-      "price": 4.01,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KARSN": {
-      "price": 6.27,
-      "quote_time": "2026-12-31T15:09:58+00:00",
-      "quote_epoch": 1798729798,
+    "KATMR": {
+      "price": 1.14,
+      "quote_time": "2026-12-31T15:09:48+00:00",
+      "quote_epoch": 1798729788,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2356,20 +2342,6 @@
       "price": 10.77,
       "quote_time": "2026-12-31T15:09:01+00:00",
       "quote_epoch": 1798729741,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KIMMR": {
-      "price": 10.83,
-      "quote_time": "2026-12-31T15:05:19+00:00",
-      "quote_epoch": 1798729519,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KARTN": {
-      "price": 75.25,
-      "quote_time": "2026-12-31T15:08:54+00:00",
-      "quote_epoch": 1798729734,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2387,38 +2359,45 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "KLSER": {
-      "price": 15.13,
-      "quote_time": "2026-12-31T15:08:42+00:00",
-      "quote_epoch": 1798729722,
+    "KLKIM": {
+      "price": 18.17,
+      "quote_time": "2026-12-31T15:09:18+00:00",
+      "quote_epoch": 1798729758,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "KLNMA": {
-      "price": 5.7,
+    "KIMMR": {
+      "price": 10.83,
+      "quote_time": "2026-12-31T15:05:19+00:00",
+      "quote_epoch": 1798729519,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KERVN": {
+      "price": 4.01,
       "quote_time": "2026-12-31T15:08:02+00:00",
       "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "KLYPV": {
-      "price": 48.0,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
+    "KENT": {
+      "price": 227.0,
+      "quote_time": "2026-12-31T15:08:56+00:00",
+      "quote_epoch": 1798729736,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "KLRHO": {
-      "price": 8.74,
-      "quote_time": "2026-12-31T15:08:20+00:00",
-      "quote_epoch": 1798729700,
+    "KOCMT": {
+      "price": 2.02,
+      "quote_time": "2026-12-31T15:08:58+00:00",
+      "quote_epoch": 1798729738,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "KONTR": {
-      "price": 1.54,
-      "quote_time": "2026-12-31T15:09:55+00:00",
-      "quote_epoch": 1798729795,
+    "KLSER": {
+      "price": 15.13,
+      "quote_time": "2026-12-31T15:08:42+00:00",
+      "quote_epoch": 1798729722,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2429,17 +2408,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "KNFRT": {
-      "price": 9.58,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
+    "KOPOL": {
+      "price": 2.61,
+      "quote_time": "2026-12-31T15:09:44+00:00",
+      "quote_epoch": 1798729784,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "KONKA": {
-      "price": 6.64,
+    "KLNMA": {
+      "price": 5.7,
       "quote_time": "2026-12-31T15:08:02+00:00",
       "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KLRHO": {
+      "price": 8.74,
+      "quote_time": "2026-12-31T15:08:20+00:00",
+      "quote_epoch": 1798729700,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2450,50 +2436,15 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "KONYA": {
-      "price": 2720.0,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KRDMD": {
-      "price": 33.26,
-      "quote_time": "2026-12-31T15:09:35+00:00",
-      "quote_epoch": 1798729775,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KOPOL": {
-      "price": 2.61,
-      "quote_time": "2026-12-31T15:09:44+00:00",
-      "quote_epoch": 1798729784,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KOTON": {
-      "price": 7.79,
-      "quote_time": "2026-12-31T15:09:29+00:00",
-      "quote_epoch": 1798729769,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KPEKS": {
-      "price": 54.4,
-      "quote_time": "2026-12-31T15:09:16+00:00",
-      "quote_epoch": 1798729756,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KORDS": {
-      "price": 2.28,
-      "quote_time": "2026-12-31T15:09:42+00:00",
-      "quote_epoch": 1798729782,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "KMPUR": {
       "price": 11.53,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KLYPV": {
+      "price": 48.0,
       "quote_time": "2026-12-31T15:08:01+00:00",
       "quote_epoch": 1798729681,
       "currency": "TRY",
@@ -2506,17 +2457,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "KRDMD": {
+      "price": 33.26,
+      "quote_time": "2026-12-31T15:09:35+00:00",
+      "quote_epoch": 1798729775,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "KRDMB": {
       "price": 39.32,
       "quote_time": "2026-12-31T15:08:25+00:00",
       "quote_epoch": 1798729705,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KOCMT": {
-      "price": 2.02,
-      "quote_time": "2026-12-31T15:08:58+00:00",
-      "quote_epoch": 1798729738,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2527,17 +2478,59 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "KRTEK": {
-      "price": 3.77,
-      "quote_time": "2026-12-31T15:08:45+00:00",
-      "quote_epoch": 1798729725,
+    "KONTR": {
+      "price": 1.54,
+      "quote_time": "2026-12-31T15:09:55+00:00",
+      "quote_epoch": 1798729795,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "LKMNH": {
-      "price": 10.14,
-      "quote_time": "2026-12-31T15:09:58+00:00",
-      "quote_epoch": 1798729798,
+    "KNFRT": {
+      "price": 9.58,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KPEKS": {
+      "price": 54.4,
+      "quote_time": "2026-12-31T15:09:16+00:00",
+      "quote_epoch": 1798729756,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KONKA": {
+      "price": 6.64,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KONYA": {
+      "price": 2720.0,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KORDS": {
+      "price": 2.28,
+      "quote_time": "2026-12-31T15:09:42+00:00",
+      "quote_epoch": 1798729782,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KOTON": {
+      "price": 7.79,
+      "quote_time": "2026-12-31T15:09:29+00:00",
+      "quote_epoch": 1798729769,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KRPLS": {
+      "price": 11.34,
+      "quote_time": "2026-12-31T15:09:26+00:00",
+      "quote_epoch": 1798729766,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2555,31 +2548,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "KRVGD": {
-      "price": 1.32,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KTLEV": {
-      "price": 11.62,
-      "quote_time": "2026-12-31T15:09:55+00:00",
-      "quote_epoch": 1798729795,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KUYAS": {
-      "price": 8.81,
-      "quote_time": "2026-12-31T15:05:19+00:00",
-      "quote_epoch": 1798729519,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KUVVA": {
-      "price": 67.25,
-      "quote_time": "2026-12-31T15:09:37+00:00",
-      "quote_epoch": 1798729777,
+    "KRTEK": {
+      "price": 3.77,
+      "quote_time": "2026-12-31T15:08:45+00:00",
+      "quote_epoch": 1798729725,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2590,73 +2562,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "LIDFA": {
-      "price": 1.63,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "LOGO": {
-      "price": 122.1,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KZBGY": {
-      "price": 1.15,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "LIDER": {
-      "price": 4.37,
-      "quote_time": "2026-12-31T15:09:51+00:00",
-      "quote_epoch": 1798729791,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KTSKR": {
-      "price": 44.2,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KRPLS": {
-      "price": 11.34,
-      "quote_time": "2026-12-31T15:09:26+00:00",
-      "quote_epoch": 1798729766,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "LINK": {
-      "price": 2.56,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "LILAK": {
-      "price": 18.5,
-      "quote_time": "2026-12-31T15:08:40+00:00",
-      "quote_epoch": 1798729720,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "KZGYO": {
-      "price": 16.18,
-      "quote_time": "2026-12-31T15:08:34+00:00",
-      "quote_epoch": 1798729714,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "LMKDC": {
-      "price": 19.27,
-      "quote_time": "2026-12-31T15:09:20+00:00",
-      "quote_epoch": 1798729760,
+    "LKMNH": {
+      "price": 10.14,
+      "quote_time": "2026-12-31T15:09:58+00:00",
+      "quote_epoch": 1798729798,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2667,10 +2576,108 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "LXGYO": {
-      "price": 7.11,
-      "quote_time": "2026-12-31T15:08:24+00:00",
-      "quote_epoch": 1798729704,
+    "LINK": {
+      "price": 2.56,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KZBGY": {
+      "price": 1.15,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KRVGD": {
+      "price": 1.32,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KTSKR": {
+      "price": 44.2,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KUYAS": {
+      "price": 8.81,
+      "quote_time": "2026-12-31T15:05:19+00:00",
+      "quote_epoch": 1798729519,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "LILAK": {
+      "price": 18.5,
+      "quote_time": "2026-12-31T15:08:40+00:00",
+      "quote_epoch": 1798729720,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KUVVA": {
+      "price": 67.25,
+      "quote_time": "2026-12-31T15:09:37+00:00",
+      "quote_epoch": 1798729777,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "LMKDC": {
+      "price": 19.27,
+      "quote_time": "2026-12-31T15:09:20+00:00",
+      "quote_epoch": 1798729760,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "LOGO": {
+      "price": 122.1,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KZGYO": {
+      "price": 16.18,
+      "quote_time": "2026-12-31T15:08:34+00:00",
+      "quote_epoch": 1798729714,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "KTLEV": {
+      "price": 11.62,
+      "quote_time": "2026-12-31T15:09:55+00:00",
+      "quote_epoch": 1798729795,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "LIDER": {
+      "price": 4.37,
+      "quote_time": "2026-12-31T15:09:51+00:00",
+      "quote_epoch": 1798729791,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "LIDFA": {
+      "price": 1.63,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "LYDHO": {
+      "price": 13.44,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "MAKTK": {
+      "price": 4.94,
+      "quote_time": "2026-12-31T15:08:27+00:00",
+      "quote_epoch": 1798729707,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2681,17 +2688,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "MACKO": {
-      "price": 22.34,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "MAGEN": {
-      "price": 1.75,
-      "quote_time": "2026-12-31T15:09:56+00:00",
-      "quote_epoch": 1798729796,
+    "LUKSK": {
+      "price": 38.06,
+      "quote_time": "2026-12-31T15:09:55+00:00",
+      "quote_epoch": 1798729795,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2702,13 +2702,6 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "LUKSK": {
-      "price": 38.06,
-      "quote_time": "2026-12-31T15:09:55+00:00",
-      "quote_epoch": 1798729795,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "MARMR": {
       "price": 1.01,
       "quote_time": "2026-12-31T15:08:11+00:00",
@@ -2716,10 +2709,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "MARBL": {
-      "price": 7.45,
-      "quote_time": "2026-12-31T15:08:14+00:00",
-      "quote_epoch": 1798729694,
+    "LXGYO": {
+      "price": 7.11,
+      "quote_time": "2026-12-31T15:08:24+00:00",
+      "quote_epoch": 1798729704,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "MAGEN": {
+      "price": 1.75,
+      "quote_time": "2026-12-31T15:09:56+00:00",
+      "quote_epoch": 1798729796,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2727,13 +2727,6 @@
       "price": 0.95,
       "quote_time": "2026-12-31T15:09:46+00:00",
       "quote_epoch": 1798729786,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "LYDHO": {
-      "price": 13.44,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2751,24 +2744,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "MAALT": {
-      "price": 681.5,
-      "quote_time": "2026-12-31T15:09:32+00:00",
-      "quote_epoch": 1798729772,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "MAKTK": {
-      "price": 4.94,
-      "quote_time": "2026-12-31T15:08:27+00:00",
-      "quote_epoch": 1798729707,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "MCARD": {
-      "price": 99.45,
-      "quote_time": "2026-12-31T15:08:52+00:00",
-      "quote_epoch": 1798729732,
+    "MARBL": {
+      "price": 7.45,
+      "quote_time": "2026-12-31T15:08:14+00:00",
+      "quote_epoch": 1798729694,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2779,10 +2758,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "MEGMT": {
-      "price": 3.22,
-      "quote_time": "2026-12-31T15:09:53+00:00",
-      "quote_epoch": 1798729793,
+    "MACKO": {
+      "price": 22.34,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "MAALT": {
+      "price": 681.5,
+      "quote_time": "2026-12-31T15:09:32+00:00",
+      "quote_epoch": 1798729772,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2790,6 +2776,20 @@
       "price": 20.28,
       "quote_time": "2026-12-31T15:09:59+00:00",
       "quote_epoch": 1798729799,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "MCARD": {
+      "price": 99.45,
+      "quote_time": "2026-12-31T15:08:52+00:00",
+      "quote_epoch": 1798729732,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "MEGMT": {
+      "price": 3.22,
+      "quote_time": "2026-12-31T15:09:53+00:00",
+      "quote_epoch": 1798729793,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2807,10 +2807,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "MERCN": {
-      "price": 2.99,
-      "quote_time": "2026-12-31T15:09:51+00:00",
-      "quote_epoch": 1798729791,
+    "MIATK": {
+      "price": 22.32,
+      "quote_time": "2026-12-31T15:09:23+00:00",
+      "quote_epoch": 1798729763,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "MERKO": {
+      "price": 1.0,
+      "quote_time": "2026-12-31T15:09:35+00:00",
+      "quote_epoch": 1798729775,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2821,38 +2828,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "METEN": {
-      "price": 22.62,
-      "quote_time": "2026-12-31T15:09:26+00:00",
-      "quote_epoch": 1798729766,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "MERIT": {
-      "price": 9.39,
-      "quote_time": "2026-12-31T15:08:52+00:00",
-      "quote_epoch": 1798729732,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "MEKAG": {
       "price": 1.34,
       "quote_time": "2026-12-31T15:08:55+00:00",
       "quote_epoch": 1798729735,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "MOBTL": {
-      "price": 8.94,
-      "quote_time": "2026-12-31T15:09:25+00:00",
-      "quote_epoch": 1798729765,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "MMCAS": {
-      "price": 11.11,
-      "quote_time": "2026-12-31T15:09:51+00:00",
-      "quote_epoch": 1798729791,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2863,10 +2842,38 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "MRSHL": {
-      "price": 989.0,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
+    "MMCAS": {
+      "price": 11.11,
+      "quote_time": "2026-12-31T15:09:51+00:00",
+      "quote_epoch": 1798729791,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "METEN": {
+      "price": 22.62,
+      "quote_time": "2026-12-31T15:09:26+00:00",
+      "quote_epoch": 1798729766,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "MOBTL": {
+      "price": 8.94,
+      "quote_time": "2026-12-31T15:09:25+00:00",
+      "quote_epoch": 1798729765,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "MERCN": {
+      "price": 2.99,
+      "quote_time": "2026-12-31T15:09:51+00:00",
+      "quote_epoch": 1798729791,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "MERIT": {
+      "price": 9.39,
+      "quote_time": "2026-12-31T15:08:52+00:00",
+      "quote_epoch": 1798729732,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -2884,22 +2891,8 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "MGROS": {
-      "price": 426.0,
-      "quote_time": "2026-12-31T15:09:58+00:00",
-      "quote_epoch": 1798729798,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "MEYSU": {
-      "price": 6.75,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "MIATK": {
-      "price": 22.32,
+    "MOPAS": {
+      "price": 13.9,
       "quote_time": "2026-12-31T15:09:23+00:00",
       "quote_epoch": 1798729763,
       "currency": "TRY",
@@ -2912,22 +2905,15 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "MERKO": {
-      "price": 1.0,
-      "quote_time": "2026-12-31T15:09:35+00:00",
-      "quote_epoch": 1798729775,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "MNDRS": {
-      "price": 7.89,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "MHRGY": {
       "price": 2.99,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "MEYSU": {
+      "price": 6.75,
       "quote_time": "2026-12-31T15:08:02+00:00",
       "quote_epoch": 1798729682,
       "currency": "TRY",
@@ -2940,85 +2926,36 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "MOPAS": {
-      "price": 13.9,
-      "quote_time": "2026-12-31T15:09:23+00:00",
-      "quote_epoch": 1798729763,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ONRYT": {
-      "price": 7.95,
-      "quote_time": "2026-12-31T15:08:22+00:00",
-      "quote_epoch": 1798729702,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "NUGYO": {
-      "price": 6.19,
-      "quote_time": "2026-12-31T15:08:29+00:00",
-      "quote_epoch": 1798729709,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "MTRYO": {
-      "price": 4.96,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "NIBAS": {
-      "price": 2.18,
+    "MNDRS": {
+      "price": 7.89,
       "quote_time": "2026-12-31T15:08:01+00:00",
       "quote_epoch": 1798729681,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "OBASE": {
-      "price": 15.65,
+    "MGROS": {
+      "price": 426.0,
+      "quote_time": "2026-12-31T15:09:58+00:00",
+      "quote_epoch": 1798729798,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "MRSHL": {
+      "price": 989.0,
       "quote_time": "2026-12-31T15:05:20+00:00",
       "quote_epoch": 1798729520,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "NUHCM": {
-      "price": 179.2,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "MZHLD": {
-      "price": 3.13,
-      "quote_time": "2026-12-31T15:09:09+00:00",
-      "quote_epoch": 1798729749,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "NTGAZ": {
-      "price": 8.74,
-      "quote_time": "2026-12-31T15:09:44+00:00",
-      "quote_epoch": 1798729784,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ODAS": {
-      "price": 3.6,
+    "NATEN": {
+      "price": 2.51,
       "quote_time": "2026-12-31T15:08:02+00:00",
       "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ODINE": {
-      "price": 49.48,
-      "quote_time": "2026-12-31T15:09:51+00:00",
-      "quote_epoch": 1798729791,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "MSGYO": {
-      "price": 4.24,
+    "MTRYO": {
+      "price": 4.96,
       "quote_time": "2026-12-31T15:05:20+00:00",
       "quote_epoch": 1798729520,
       "currency": "TRY",
@@ -3031,13 +2968,6 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "NETCD": {
-      "price": 76.35,
-      "quote_time": "2026-12-31T15:09:29+00:00",
-      "quote_epoch": 1798729769,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "NETAS": {
       "price": 52.95,
       "quote_time": "2026-12-31T15:09:59+00:00",
@@ -3045,31 +2975,31 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "OFSYM": {
-      "price": 38.04,
-      "quote_time": "2026-12-31T15:08:15+00:00",
-      "quote_epoch": 1798729695,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "NATEN": {
-      "price": 2.51,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "NETGL": {
-      "price": 18.95,
-      "quote_time": "2026-12-31T15:09:55+00:00",
-      "quote_epoch": 1798729795,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ONCSM": {
-      "price": 10.24,
+    "MSGYO": {
+      "price": 4.24,
       "quote_time": "2026-12-31T15:05:20+00:00",
       "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "NIBAS": {
+      "price": 2.18,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "NUHCM": {
+      "price": 179.2,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "NTGAZ": {
+      "price": 8.74,
+      "quote_time": "2026-12-31T15:09:44+00:00",
+      "quote_epoch": 1798729784,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3080,6 +3010,41 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "OBASE": {
+      "price": 15.65,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "NUGYO": {
+      "price": 6.19,
+      "quote_time": "2026-12-31T15:08:29+00:00",
+      "quote_epoch": 1798729709,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "NETCD": {
+      "price": 76.35,
+      "quote_time": "2026-12-31T15:09:29+00:00",
+      "quote_epoch": 1798729769,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ODAS": {
+      "price": 3.6,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "MZHLD": {
+      "price": 3.13,
+      "quote_time": "2026-12-31T15:09:09+00:00",
+      "quote_epoch": 1798729749,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "OBAMS": {
       "price": 3.43,
       "quote_time": "2026-12-31T15:09:17+00:00",
@@ -3087,31 +3052,38 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ORZAX": {
-      "price": 67.1,
-      "quote_time": "2026-12-31T15:09:42+00:00",
-      "quote_epoch": 1798729782,
+    "NETGL": {
+      "price": 18.95,
+      "quote_time": "2026-12-31T15:09:55+00:00",
+      "quote_epoch": 1798729795,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "OSMEN": {
-      "price": 4.4,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
+    "OFSYM": {
+      "price": 38.04,
+      "quote_time": "2026-12-31T15:08:15+00:00",
+      "quote_epoch": 1798729695,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "OZATD": {
-      "price": 90.6,
-      "quote_time": "2026-12-31T15:09:47+00:00",
-      "quote_epoch": 1798729787,
+    "ONRYT": {
+      "price": 7.95,
+      "quote_time": "2026-12-31T15:08:22+00:00",
+      "quote_epoch": 1798729702,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ORMA": {
-      "price": 108.9,
+    "ONCSM": {
+      "price": 10.24,
       "quote_time": "2026-12-31T15:05:20+00:00",
       "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ODINE": {
+      "price": 49.48,
+      "quote_time": "2026-12-31T15:09:51+00:00",
+      "quote_epoch": 1798729791,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3122,34 +3094,6 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "OTKAR": {
-      "price": 300.25,
-      "quote_time": "2026-12-31T15:09:35+00:00",
-      "quote_epoch": 1798729775,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "OZKGY": {
-      "price": 10.88,
-      "quote_time": "2026-12-31T15:09:23+00:00",
-      "quote_epoch": 1798729763,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "OZRDN": {
-      "price": 10.74,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "OZSUB": {
-      "price": 27.66,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "ORCAY": {
       "price": 1.62,
       "quote_time": "2026-12-31T15:05:20+00:00",
@@ -3157,17 +3101,38 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "OZYSR": {
-      "price": 17.15,
-      "quote_time": "2026-12-31T15:08:12+00:00",
-      "quote_epoch": 1798729692,
+    "OZATD": {
+      "price": 90.6,
+      "quote_time": "2026-12-31T15:09:47+00:00",
+      "quote_epoch": 1798729787,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "OYYAT": {
-      "price": 21.4,
+    "OSMEN": {
+      "price": 4.4,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ORZAX": {
+      "price": 67.1,
+      "quote_time": "2026-12-31T15:09:42+00:00",
+      "quote_epoch": 1798729782,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ORMA": {
+      "price": 108.9,
       "quote_time": "2026-12-31T15:05:20+00:00",
       "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "OSTIM": {
+      "price": 0.93,
+      "quote_time": "2026-12-31T15:08:54+00:00",
+      "quote_epoch": 1798729734,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3178,10 +3143,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "OSTIM": {
-      "price": 0.93,
-      "quote_time": "2026-12-31T15:08:54+00:00",
-      "quote_epoch": 1798729734,
+    "OTKAR": {
+      "price": 300.25,
+      "quote_time": "2026-12-31T15:09:35+00:00",
+      "quote_epoch": 1798729775,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "OYLUM": {
+      "price": 5.78,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "OZGYO": {
+      "price": 1.39,
+      "quote_time": "2026-12-31T15:09:38+00:00",
+      "quote_epoch": 1798729778,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3199,8 +3178,29 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "OYLUM": {
-      "price": 5.78,
+    "OZKGY": {
+      "price": 10.88,
+      "quote_time": "2026-12-31T15:09:23+00:00",
+      "quote_epoch": 1798729763,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "OZRDN": {
+      "price": 10.74,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "OYYAT": {
+      "price": 21.4,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "OZSUB": {
+      "price": 27.66,
       "quote_time": "2026-12-31T15:05:20+00:00",
       "quote_epoch": 1798729520,
       "currency": "TRY",
@@ -3213,13 +3213,6 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "OZGYO": {
-      "price": 1.39,
-      "quote_time": "2026-12-31T15:09:38+00:00",
-      "quote_epoch": 1798729778,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "OYAKC": {
       "price": 17.0,
       "quote_time": "2026-12-31T15:09:39+00:00",
@@ -3227,24 +3220,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "PCILT": {
-      "price": 27.66,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "PINSU": {
-      "price": 6.51,
-      "quote_time": "2026-12-31T15:08:50+00:00",
-      "quote_epoch": 1798729730,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "PAMEL": {
-      "price": 41.2,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
+    "OZYSR": {
+      "price": 17.15,
+      "quote_time": "2026-12-31T15:08:12+00:00",
+      "quote_epoch": 1798729692,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3255,10 +3234,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "PAPIL": {
+      "price": 5.48,
+      "quote_time": "2026-12-29T15:09:28+00:00",
+      "quote_epoch": 1798556968,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "PATEK": {
       "price": 7.0,
       "quote_time": "2026-12-31T15:09:01+00:00",
       "quote_epoch": 1798729741,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "PAMEL": {
+      "price": 41.2,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3269,6 +3262,13 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "PENTA": {
+      "price": 9.66,
+      "quote_time": "2026-12-31T15:09:24+00:00",
+      "quote_epoch": 1798729764,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "PARSN": {
       "price": 42.06,
       "quote_time": "2026-12-31T15:08:55+00:00",
@@ -3276,10 +3276,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "PAPIL": {
-      "price": 5.48,
-      "quote_time": "2026-12-29T15:09:28+00:00",
-      "quote_epoch": 1798556968,
+    "PINSU": {
+      "price": 6.51,
+      "quote_time": "2026-12-31T15:08:50+00:00",
+      "quote_epoch": 1798729730,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "PCILT": {
+      "price": 27.66,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3290,24 +3297,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "PENTA": {
-      "price": 9.66,
-      "quote_time": "2026-12-31T15:09:24+00:00",
-      "quote_epoch": 1798729764,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "PENGD": {
-      "price": 6.12,
-      "quote_time": "2026-12-31T15:08:11+00:00",
-      "quote_epoch": 1798729691,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "PKART": {
-      "price": 5.05,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
+    "PGSUS": {
+      "price": 170.4,
+      "quote_time": "2026-12-31T15:09:56+00:00",
+      "quote_epoch": 1798729796,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3325,17 +3318,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "PNSUT": {
-      "price": 8.56,
-      "quote_time": "2026-12-31T15:08:37+00:00",
-      "quote_epoch": 1798729717,
+    "PKART": {
+      "price": 5.05,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "PLTUR": {
-      "price": 14.21,
-      "quote_time": "2026-12-31T15:09:05+00:00",
-      "quote_epoch": 1798729745,
+    "PETUN": {
+      "price": 8.68,
+      "quote_time": "2026-12-31T15:09:42+00:00",
+      "quote_epoch": 1798729782,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "PENGD": {
+      "price": 6.12,
+      "quote_time": "2026-12-31T15:08:11+00:00",
+      "quote_epoch": 1798729691,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3353,31 +3353,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "PETUN": {
-      "price": 8.68,
-      "quote_time": "2026-12-31T15:09:42+00:00",
-      "quote_epoch": 1798729782,
+    "PLTUR": {
+      "price": 14.21,
+      "quote_time": "2026-12-31T15:09:05+00:00",
+      "quote_epoch": 1798729745,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "PGSUS": {
-      "price": 170.4,
-      "quote_time": "2026-12-31T15:09:56+00:00",
-      "quote_epoch": 1798729796,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "PRKME": {
-      "price": 9.86,
-      "quote_time": "2026-12-31T15:09:17+00:00",
-      "quote_epoch": 1798729757,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "PRZMA": {
-      "price": 3.78,
-      "quote_time": "2026-12-31T15:09:34+00:00",
-      "quote_epoch": 1798729774,
+    "PNSUT": {
+      "price": 8.56,
+      "quote_time": "2026-12-31T15:08:37+00:00",
+      "quote_epoch": 1798729717,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3388,17 +3374,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "PRKAB": {
-      "price": 17.89,
-      "quote_time": "2026-12-31T15:08:45+00:00",
-      "quote_epoch": 1798729725,
+    "PRZMA": {
+      "price": 3.78,
+      "quote_time": "2026-12-31T15:09:34+00:00",
+      "quote_epoch": 1798729774,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "PSGYO": {
-      "price": 1.17,
-      "quote_time": "2026-12-31T15:09:14+00:00",
-      "quote_epoch": 1798729754,
+    "PRKME": {
+      "price": 9.86,
+      "quote_time": "2026-12-31T15:09:17+00:00",
+      "quote_epoch": 1798729757,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3409,15 +3395,78 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "RGYAS": {
-      "price": 157.4,
-      "quote_time": "2026-12-31T15:09:59+00:00",
-      "quote_epoch": 1798729799,
+    "RNPOL": {
+      "price": 2.46,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "QNBTR": {
+      "price": 132.2,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "RAYSG": {
+      "price": 98.7,
+      "quote_time": "2026-12-31T15:09:40+00:00",
+      "quote_epoch": 1798729780,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "PRKAB": {
+      "price": 17.89,
+      "quote_time": "2026-12-31T15:08:45+00:00",
+      "quote_epoch": 1798729725,
       "currency": "TRY",
       "exchange": "IST"
     },
     "QUAGR": {
       "price": 1.35,
+      "quote_time": "2026-12-31T15:08:03+00:00",
+      "quote_epoch": 1798729683,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "PSGYO": {
+      "price": 1.17,
+      "quote_time": "2026-12-31T15:09:14+00:00",
+      "quote_epoch": 1798729754,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "RTALB": {
+      "price": 5.54,
+      "quote_time": "2026-12-31T15:09:03+00:00",
+      "quote_epoch": 1798729743,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "RALYH": {
+      "price": 4.09,
+      "quote_time": "2026-12-31T15:09:31+00:00",
+      "quote_epoch": 1798729771,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "QUICK": {
+      "price": 61.4,
+      "quote_time": "2026-12-31T15:08:43+00:00",
+      "quote_epoch": 1798729723,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "RYGYO": {
+      "price": 46.3,
+      "quote_time": "2026-12-31T15:09:35+00:00",
+      "quote_epoch": 1798729775,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "RODRG": {
+      "price": 9.28,
       "quote_time": "2026-12-31T15:08:03+00:00",
       "quote_epoch": 1798729683,
       "currency": "TRY",
@@ -3430,45 +3479,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "QNBTR": {
-      "price": 132.2,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "RODRG": {
-      "price": 9.28,
-      "quote_time": "2026-12-31T15:08:03+00:00",
-      "quote_epoch": 1798729683,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "RAYSG": {
-      "price": 98.7,
-      "quote_time": "2026-12-31T15:09:40+00:00",
-      "quote_epoch": 1798729780,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "RALYH": {
-      "price": 4.09,
-      "quote_time": "2026-12-31T15:09:31+00:00",
-      "quote_epoch": 1798729771,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "RNPOL": {
-      "price": 2.46,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "QUICK": {
-      "price": 61.4,
-      "quote_time": "2026-12-31T15:08:43+00:00",
-      "quote_epoch": 1798729723,
+    "QNBFK": {
+      "price": 30.8,
+      "quote_time": "2026-12-31T15:08:21+00:00",
+      "quote_epoch": 1798729701,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3479,13 +3493,6 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "RYGYO": {
-      "price": 46.3,
-      "quote_time": "2026-12-31T15:09:35+00:00",
-      "quote_epoch": 1798729775,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "RUBNS": {
       "price": 11.4,
       "quote_time": "2026-12-31T15:08:02+00:00",
@@ -3493,24 +3500,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "QNBFK": {
-      "price": 30.8,
-      "quote_time": "2026-12-31T15:08:21+00:00",
-      "quote_epoch": 1798729701,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "RTALB": {
-      "price": 5.54,
-      "quote_time": "2026-12-31T15:09:03+00:00",
-      "quote_epoch": 1798729743,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SANEL": {
-      "price": 29.18,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
+    "RGYAS": {
+      "price": 157.4,
+      "quote_time": "2026-12-31T15:09:59+00:00",
+      "quote_epoch": 1798729799,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3521,8 +3514,57 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "SAHOL": {
+      "price": 78.45,
+      "quote_time": "2026-12-31T15:09:21+00:00",
+      "quote_epoch": 1798729761,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "SAFKR": {
+      "price": 12.16,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "SANKO": {
       "price": 18.99,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "SELVA": {
+      "price": 0.88,
+      "quote_time": "2026-12-31T15:09:52+00:00",
+      "quote_epoch": 1798729792,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "SEGMN": {
+      "price": 14.53,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "SANEL": {
+      "price": 29.18,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "SAMAT": {
+      "price": 3.42,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "SEGYO": {
+      "price": 2.03,
       "quote_time": "2026-12-31T15:08:02+00:00",
       "quote_epoch": 1798729682,
       "currency": "TRY",
@@ -3535,24 +3577,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "SAFKR": {
-      "price": 12.16,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
+    "SASA": {
+      "price": 1.35,
+      "quote_time": "2026-12-31T15:09:59+00:00",
+      "quote_epoch": 1798729799,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "SELVA": {
-      "price": 0.88,
-      "quote_time": "2026-12-31T15:09:52+00:00",
-      "quote_epoch": 1798729792,
+    "SEKFK": {
+      "price": 2.5,
+      "quote_time": "2026-12-31T15:09:16+00:00",
+      "quote_epoch": 1798729756,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "SAHOL": {
-      "price": 78.45,
-      "quote_time": "2026-12-31T15:09:21+00:00",
-      "quote_epoch": 1798729761,
+    "SARKY": {
+      "price": 14.6,
+      "quote_time": "2026-12-31T15:09:40+00:00",
+      "quote_epoch": 1798729780,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3563,24 +3605,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "SAMAT": {
-      "price": 3.42,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SASA": {
-      "price": 1.35,
-      "quote_time": "2026-12-31T15:09:59+00:00",
-      "quote_epoch": 1798729799,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SEGMN": {
-      "price": 14.53,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
+    "SEKUR": {
+      "price": 2.2,
+      "quote_time": "2026-12-31T15:05:21+00:00",
+      "quote_epoch": 1798729521,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3591,17 +3619,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "SERNT": {
+      "price": 5.22,
+      "quote_time": "2026-12-31T15:08:25+00:00",
+      "quote_epoch": 1798729705,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "SDTTR": {
       "price": 10.77,
       "quote_time": "2026-12-31T15:09:34+00:00",
       "quote_epoch": 1798729774,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SEGYO": {
-      "price": 2.03,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3619,31 +3647,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "SARKY": {
-      "price": 14.6,
-      "quote_time": "2026-12-31T15:09:40+00:00",
-      "quote_epoch": 1798729780,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SEKUR": {
-      "price": 2.2,
-      "quote_time": "2026-12-31T15:05:21+00:00",
-      "quote_epoch": 1798729521,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SERNT": {
-      "price": 5.22,
-      "quote_time": "2026-12-31T15:08:25+00:00",
-      "quote_epoch": 1798729705,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SEKFK": {
-      "price": 2.5,
-      "quote_time": "2026-12-31T15:09:16+00:00",
-      "quote_epoch": 1798729756,
+    "SKTAS": {
+      "price": 1.31,
+      "quote_time": "2026-12-31T15:08:29+00:00",
+      "quote_epoch": 1798729709,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3661,52 +3668,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "SKBNK": {
+      "price": 3.48,
+      "quote_time": "2026-12-31T15:09:48+00:00",
+      "quote_epoch": 1798729788,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "SMRTG": {
+      "price": 4.13,
+      "quote_time": "2026-12-31T15:09:30+00:00",
+      "quote_epoch": 1798729770,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "SKYMD": {
       "price": 6.45,
       "quote_time": "2026-12-31T15:09:53+00:00",
       "quote_epoch": 1798729793,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SKTAS": {
-      "price": 1.31,
-      "quote_time": "2026-12-31T15:08:29+00:00",
-      "quote_epoch": 1798729709,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SNICA": {
-      "price": 2.0,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SODSN": {
-      "price": 5.26,
-      "quote_time": "2026-12-31T15:09:07+00:00",
-      "quote_epoch": 1798729747,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SKYLP": {
-      "price": 49.0,
-      "quote_time": "2026-12-31T15:09:10+00:00",
-      "quote_epoch": 1798729750,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SOHOE": {
-      "price": 4.23,
-      "quote_time": "2026-12-31T15:08:55+00:00",
-      "quote_epoch": 1798729735,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SONME": {
-      "price": 88.5,
-      "quote_time": "2026-12-31T15:08:27+00:00",
-      "quote_epoch": 1798729707,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3717,10 +3696,80 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "SKYLP": {
+      "price": 49.0,
+      "quote_time": "2026-12-31T15:09:10+00:00",
+      "quote_epoch": 1798729750,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "SODSN": {
+      "price": 5.26,
+      "quote_time": "2026-12-31T15:09:07+00:00",
+      "quote_epoch": 1798729747,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "SNICA": {
+      "price": 2.0,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "SNGYO": {
+      "price": 2.44,
+      "quote_time": "2026-12-31T15:09:48+00:00",
+      "quote_epoch": 1798729788,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "SMART": {
       "price": 19.97,
       "quote_time": "2026-12-31T15:09:18+00:00",
       "quote_epoch": 1798729758,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "SUMAS": {
+      "price": 144.0,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "SONME": {
+      "price": 88.5,
+      "quote_time": "2026-12-31T15:08:27+00:00",
+      "quote_epoch": 1798729707,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "SOKM": {
+      "price": 37.34,
+      "quote_time": "2026-12-31T15:09:53+00:00",
+      "quote_epoch": 1798729793,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "SOHOE": {
+      "price": 4.23,
+      "quote_time": "2026-12-31T15:08:55+00:00",
+      "quote_epoch": 1798729735,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "SNPAM": {
+      "price": 13.75,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "SMRVA": {
+      "price": 3.34,
+      "quote_time": "2026-12-31T15:08:05+00:00",
+      "quote_epoch": 1798729685,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3738,52 +3787,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "SNGYO": {
-      "price": 2.44,
-      "quote_time": "2026-12-31T15:09:48+00:00",
-      "quote_epoch": 1798729788,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SKBNK": {
-      "price": 3.48,
-      "quote_time": "2026-12-31T15:09:48+00:00",
-      "quote_epoch": 1798729788,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SUMAS": {
-      "price": 144.0,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SOKM": {
-      "price": 37.34,
-      "quote_time": "2026-12-31T15:09:53+00:00",
-      "quote_epoch": 1798729793,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SMRVA": {
-      "price": 3.34,
-      "quote_time": "2026-12-31T15:08:05+00:00",
-      "quote_epoch": 1798729685,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SMRTG": {
-      "price": 4.13,
-      "quote_time": "2026-12-31T15:09:30+00:00",
-      "quote_epoch": 1798729770,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "SNPAM": {
-      "price": 13.75,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
+    "SUNTK": {
+      "price": 11.97,
+      "quote_time": "2026-12-31T15:08:19+00:00",
+      "quote_epoch": 1798729699,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3794,45 +3801,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "SUNTK": {
-      "price": 11.97,
-      "quote_time": "2026-12-31T15:08:19+00:00",
-      "quote_epoch": 1798729699,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "TATGD": {
       "price": 15.86,
       "quote_time": "2026-12-31T15:09:47+00:00",
       "quote_epoch": 1798729787,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "TABGD": {
-      "price": 177.0,
-      "quote_time": "2026-12-31T15:08:34+00:00",
-      "quote_epoch": 1798729714,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "TERA": {
-      "price": 10.64,
-      "quote_time": "2026-10-27T15:05:12+00:00",
-      "quote_epoch": 1793113512,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "THYAO": {
-      "price": 344.0,
-      "quote_time": "2026-12-31T15:09:57+00:00",
-      "quote_epoch": 1798729797,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "TATEN": {
-      "price": 3.33,
-      "quote_time": "2026-12-31T15:05:19+00:00",
-      "quote_epoch": 1798729519,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3843,10 +3815,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "TBORG": {
-      "price": 106.2,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
+    "SVGYO": {
+      "price": 2.66,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3864,22 +3836,8 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "TGSAS": {
-      "price": 101.9,
-      "quote_time": "2026-12-31T15:05:19+00:00",
-      "quote_epoch": 1798729519,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "TCELL": {
-      "price": 83.95,
-      "quote_time": "2026-12-31T15:09:24+00:00",
-      "quote_epoch": 1798729764,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "TEKTU": {
-      "price": 3.25,
+    "TATEN": {
+      "price": 3.33,
       "quote_time": "2026-12-31T15:05:19+00:00",
       "quote_epoch": 1798729519,
       "currency": "TRY",
@@ -3892,24 +3850,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "TKFEN": {
-      "price": 175.2,
-      "quote_time": "2026-12-31T15:09:58+00:00",
-      "quote_epoch": 1798729798,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "TCKRC": {
-      "price": 115.3,
-      "quote_time": "2026-12-31T15:09:53+00:00",
-      "quote_epoch": 1798729793,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "TDGYO": {
-      "price": 5.43,
-      "quote_time": "2026-12-31T15:09:51+00:00",
-      "quote_epoch": 1798729791,
+    "TEKTU": {
+      "price": 3.25,
+      "quote_time": "2026-12-31T15:05:19+00:00",
+      "quote_epoch": 1798729519,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3920,31 +3864,66 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "SVGYO": {
-      "price": 2.66,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
+    "TABGD": {
+      "price": 177.0,
+      "quote_time": "2026-12-31T15:08:34+00:00",
+      "quote_epoch": 1798729714,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "TNZTP": {
-      "price": 17.83,
-      "quote_time": "2026-12-31T15:09:27+00:00",
-      "quote_epoch": 1798729767,
+    "TKFEN": {
+      "price": 175.2,
+      "quote_time": "2026-12-31T15:09:58+00:00",
+      "quote_epoch": 1798729798,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "TKNKA": {
-      "price": 34.1,
+    "TCELL": {
+      "price": 83.95,
+      "quote_time": "2026-12-31T15:09:24+00:00",
+      "quote_epoch": 1798729764,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "TDGYO": {
+      "price": 5.43,
+      "quote_time": "2026-12-31T15:09:51+00:00",
+      "quote_epoch": 1798729791,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "TERA": {
+      "price": 10.64,
+      "quote_time": "2026-10-27T15:05:12+00:00",
+      "quote_epoch": 1793113512,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "TCKRC": {
+      "price": 115.3,
+      "quote_time": "2026-12-31T15:09:53+00:00",
+      "quote_epoch": 1798729793,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "TBORG": {
+      "price": 106.2,
       "quote_time": "2026-12-31T15:08:01+00:00",
       "quote_epoch": 1798729681,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "TRILC": {
-      "price": 0.93,
-      "quote_time": "2026-12-31T15:09:50+00:00",
-      "quote_epoch": 1798729790,
+    "THYAO": {
+      "price": 344.0,
+      "quote_time": "2026-12-31T15:09:57+00:00",
+      "quote_epoch": 1798729797,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "TGSAS": {
+      "price": 101.9,
+      "quote_time": "2026-12-31T15:05:19+00:00",
+      "quote_epoch": 1798729519,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -3955,38 +3934,24 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "TSPOR": {
-      "price": 0.73,
-      "quote_time": "2026-12-31T15:09:39+00:00",
-      "quote_epoch": 1798729779,
+    "TKNKA": {
+      "price": 34.1,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "TTKOM": {
-      "price": 42.7,
-      "quote_time": "2026-12-31T15:09:57+00:00",
-      "quote_epoch": 1798729797,
+    "TNZTP": {
+      "price": 17.83,
+      "quote_time": "2026-12-31T15:09:27+00:00",
+      "quote_epoch": 1798729767,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "TRENJ": {
-      "price": 72.9,
-      "quote_time": "2026-12-31T15:08:12+00:00",
-      "quote_epoch": 1798729692,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "TRCAS": {
-      "price": 36.88,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "TRALT": {
-      "price": 34.98,
-      "quote_time": "2026-12-31T15:09:59+00:00",
-      "quote_epoch": 1798729799,
+    "TLMAN": {
+      "price": 45.6,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -4004,10 +3969,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "TRGYO": {
-      "price": 86.55,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
+    "TMSN": {
+      "price": 46.66,
+      "quote_time": "2026-12-31T15:09:29+00:00",
+      "quote_epoch": 1798729769,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -4018,31 +3983,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "TMSN": {
-      "price": 46.66,
-      "quote_time": "2026-12-31T15:09:29+00:00",
-      "quote_epoch": 1798729769,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "TTRAK": {
-      "price": 348.25,
+    "TRILC": {
+      "price": 0.93,
       "quote_time": "2026-12-31T15:09:50+00:00",
       "quote_epoch": 1798729790,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "TLMAN": {
-      "price": 45.6,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "TSGYO": {
-      "price": 3.97,
-      "quote_time": "2026-12-31T15:09:21+00:00",
-      "quote_epoch": 1798729761,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -4053,10 +3997,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "TUCLK": {
-      "price": 0.77,
-      "quote_time": "2026-12-31T15:08:03+00:00",
-      "quote_epoch": 1798729683,
+    "TSGYO": {
+      "price": 3.97,
+      "quote_time": "2026-12-31T15:09:21+00:00",
+      "quote_epoch": 1798729761,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "TRENJ": {
+      "price": 72.9,
+      "quote_time": "2026-12-31T15:08:12+00:00",
+      "quote_epoch": 1798729692,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -4067,10 +4018,52 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ULAS": {
-      "price": 9.8,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
+    "TTKOM": {
+      "price": 42.7,
+      "quote_time": "2026-12-31T15:09:57+00:00",
+      "quote_epoch": 1798729797,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "TRGYO": {
+      "price": 86.55,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "TRALT": {
+      "price": 34.98,
+      "quote_time": "2026-12-31T15:09:59+00:00",
+      "quote_epoch": 1798729799,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "TSPOR": {
+      "price": 0.73,
+      "quote_time": "2026-12-31T15:09:39+00:00",
+      "quote_epoch": 1798729779,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "TRCAS": {
+      "price": 36.88,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "TTRAK": {
+      "price": 348.25,
+      "quote_time": "2026-12-31T15:09:50+00:00",
+      "quote_epoch": 1798729790,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "TUCLK": {
+      "price": 0.77,
+      "quote_time": "2026-12-31T15:08:03+00:00",
+      "quote_epoch": 1798729683,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -4081,115 +4074,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "VAKFN": {
-      "price": 0.79,
-      "quote_time": "2026-12-31T15:09:44+00:00",
-      "quote_epoch": 1798729784,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "VAKKO": {
-      "price": 40.84,
-      "quote_time": "2026-12-31T15:08:11+00:00",
-      "quote_epoch": 1798729691,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "TURGG": {
-      "price": 23.48,
-      "quote_time": "2026-12-31T15:08:37+00:00",
-      "quote_epoch": 1798729717,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "VAKFA": {
-      "price": 7.55,
-      "quote_time": "2026-12-31T15:09:20+00:00",
-      "quote_epoch": 1798729760,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "TURSG": {
       "price": 2.74,
       "quote_time": "2026-12-31T15:09:55+00:00",
       "quote_epoch": 1798729795,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "UNLU": {
-      "price": 7.49,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "USHOL": {
-      "price": 45.4,
-      "quote_time": "2026-12-31T15:09:18+00:00",
-      "quote_epoch": 1798729758,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "USAK": {
-      "price": 0.29,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "UFUK": {
-      "price": 87.75,
-      "quote_time": "2026-12-31T15:08:48+00:00",
-      "quote_epoch": 1798729728,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ULUSE": {
-      "price": 108.4,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "TUKAS": {
-      "price": 1.87,
-      "quote_time": "2026-12-31T15:09:57+00:00",
-      "quote_epoch": 1798729797,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "UMPAS": {
-      "price": 9.3,
-      "quote_time": "2024-09-30T15:08:25+00:00",
-      "quote_epoch": 1727708905,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ULUUN": {
-      "price": 5.77,
-      "quote_time": "2026-12-31T15:08:51+00:00",
-      "quote_epoch": 1798729731,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "VAKBN": {
-      "price": 27.68,
-      "quote_time": "2026-12-31T15:09:58+00:00",
-      "quote_epoch": 1798729798,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "UCAYM": {
-      "price": 10.3,
-      "quote_time": "2026-12-31T15:08:01+00:00",
-      "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ULKER": {
-      "price": 65.4,
-      "quote_time": "2026-12-31T15:09:18+00:00",
-      "quote_epoch": 1798729758,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -4200,31 +4088,122 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ULUFA": {
-      "price": 1.58,
+    "TUKAS": {
+      "price": 1.87,
+      "quote_time": "2026-12-31T15:09:57+00:00",
+      "quote_epoch": 1798729797,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "TURGG": {
+      "price": 23.48,
+      "quote_time": "2026-12-31T15:08:37+00:00",
+      "quote_epoch": 1798729717,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "UFUK": {
+      "price": 87.75,
+      "quote_time": "2026-12-31T15:08:48+00:00",
+      "quote_epoch": 1798729728,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "UCAYM": {
+      "price": 10.3,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "VAKFN": {
+      "price": 0.79,
+      "quote_time": "2026-12-31T15:09:44+00:00",
+      "quote_epoch": 1798729784,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ULAS": {
+      "price": 9.8,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "UNLU": {
+      "price": 7.49,
+      "quote_time": "2026-12-31T15:08:01+00:00",
+      "quote_epoch": 1798729681,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "USAK": {
+      "price": 0.29,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ULUSE": {
+      "price": 108.4,
       "quote_time": "2026-12-31T15:08:02+00:00",
       "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "VERTU": {
-      "price": 28.22,
+    "ULKER": {
+      "price": 65.4,
+      "quote_time": "2026-12-31T15:09:18+00:00",
+      "quote_epoch": 1798729758,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "UMPAS": {
+      "price": 9.3,
+      "quote_time": "2024-09-30T15:08:25+00:00",
+      "quote_epoch": 1727708905,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "VAKBN": {
+      "price": 27.68,
+      "quote_time": "2026-12-31T15:09:58+00:00",
+      "quote_epoch": 1798729798,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ULUUN": {
+      "price": 5.77,
       "quote_time": "2026-12-31T15:08:51+00:00",
       "quote_epoch": 1798729731,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "VBTYZ": {
-      "price": 17.83,
-      "quote_time": "2026-12-31T15:08:45+00:00",
-      "quote_epoch": 1798729725,
+    "VAKKO": {
+      "price": 40.84,
+      "quote_time": "2026-12-31T15:08:11+00:00",
+      "quote_epoch": 1798729691,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "VANGD": {
-      "price": 48.6,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
+    "VAKFA": {
+      "price": 7.55,
+      "quote_time": "2026-12-31T15:09:20+00:00",
+      "quote_epoch": 1798729760,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "USHOL": {
+      "price": 45.4,
+      "quote_time": "2026-12-31T15:09:18+00:00",
+      "quote_epoch": 1798729758,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ULUFA": {
+      "price": 1.58,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -4235,6 +4214,13 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "VANGD": {
+      "price": 48.6,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "VERUS": {
       "price": 510.0,
       "quote_time": "2026-12-31T15:08:46+00:00",
@@ -4242,10 +4228,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "VKING": {
-      "price": 9.2,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
+    "VEYAS": {
+      "price": 86.1,
+      "quote_time": "2026-12-31T15:09:16+00:00",
+      "quote_epoch": 1798729756,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "VERTU": {
+      "price": 28.22,
+      "quote_time": "2026-12-31T15:08:51+00:00",
+      "quote_epoch": 1798729731,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -4256,10 +4249,52 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "VBTYZ": {
+      "price": 17.83,
+      "quote_time": "2026-12-31T15:08:45+00:00",
+      "quote_epoch": 1798729725,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "YAPRK": {
       "price": 5.92,
       "quote_time": "2026-12-31T15:05:20+00:00",
       "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "YAYLA": {
+      "price": 7.88,
+      "quote_time": "2026-12-31T14:56:12+00:00",
+      "quote_epoch": 1798728972,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "VKING": {
+      "price": 9.2,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "VKFYO": {
+      "price": 13.69,
+      "quote_time": "2026-12-31T15:09:59+00:00",
+      "quote_epoch": 1798729799,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "YATAS": {
+      "price": 18.98,
+      "quote_time": "2026-12-31T15:09:19+00:00",
+      "quote_epoch": 1798729759,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "YBTAS": {
+      "price": 9.24,
+      "quote_time": "2026-12-31T15:09:15+00:00",
+      "quote_epoch": 1798729755,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -4277,45 +4312,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "VKFYO": {
-      "price": 13.69,
-      "quote_time": "2026-12-31T15:09:59+00:00",
-      "quote_epoch": 1798729799,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "VRGYO": {
-      "price": 0.88,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
     "VSNMD": {
       "price": 17.61,
       "quote_time": "2026-12-31T15:08:01+00:00",
       "quote_epoch": 1798729681,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "VEYAS": {
-      "price": 86.1,
-      "quote_time": "2026-12-31T15:09:16+00:00",
-      "quote_epoch": 1798729756,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "YBTAS": {
-      "price": 9.24,
-      "quote_time": "2026-12-31T15:09:15+00:00",
-      "quote_epoch": 1798729755,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "YEOTK": {
-      "price": 26.78,
-      "quote_time": "2026-12-31T15:09:55+00:00",
-      "quote_epoch": 1798729795,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -4326,10 +4326,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "YATAS": {
-      "price": 18.98,
-      "quote_time": "2026-12-31T15:09:19+00:00",
-      "quote_epoch": 1798729759,
+    "YEOTK": {
+      "price": 26.78,
+      "quote_time": "2026-12-31T15:09:55+00:00",
+      "quote_epoch": 1798729795,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "VRGYO": {
+      "price": 0.88,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -4340,24 +4347,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "YAYLA": {
-      "price": 7.88,
-      "quote_time": "2026-12-31T14:56:12+00:00",
-      "quote_epoch": 1798728972,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "YONGA": {
-      "price": 24.06,
-      "quote_time": "2026-12-31T15:09:11+00:00",
-      "quote_epoch": 1798729751,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "YUNSA": {
-      "price": 6.43,
-      "quote_time": "2026-12-31T15:09:37+00:00",
-      "quote_epoch": 1798729777,
+    "YYAPI": {
+      "price": 0.57,
+      "quote_time": "2026-12-31T15:08:02+00:00",
+      "quote_epoch": 1798729682,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -4368,24 +4361,17 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "ZEDUR": {
-      "price": 3.18,
-      "quote_time": "2026-12-31T15:09:06+00:00",
-      "quote_epoch": 1798729746,
+    "YUNSA": {
+      "price": 6.43,
+      "quote_time": "2026-12-31T15:09:37+00:00",
+      "quote_epoch": 1798729777,
       "currency": "TRY",
       "exchange": "IST"
     },
-    "YYAPI": {
-      "price": 0.57,
-      "quote_time": "2026-12-31T15:08:02+00:00",
-      "quote_epoch": 1798729682,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ZERGY": {
-      "price": 3.27,
-      "quote_time": "2026-12-31T15:05:20+00:00",
-      "quote_epoch": 1798729520,
+    "YONGA": {
+      "price": 24.06,
+      "quote_time": "2026-12-31T15:09:11+00:00",
+      "quote_epoch": 1798729751,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -4396,6 +4382,27 @@
       "currency": "TRY",
       "exchange": "IST"
     },
+    "YKBNK": {
+      "price": 34.64,
+      "quote_time": "2026-12-31T15:09:34+00:00",
+      "quote_epoch": 1798729774,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ZERGY": {
+      "price": 3.27,
+      "quote_time": "2026-12-31T15:05:20+00:00",
+      "quote_epoch": 1798729520,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
+    "ZEDUR": {
+      "price": 3.18,
+      "quote_time": "2026-12-31T15:09:06+00:00",
+      "quote_epoch": 1798729746,
+      "currency": "TRY",
+      "exchange": "IST"
+    },
     "YKSLN": {
       "price": 1.45,
       "quote_time": "2026-12-31T15:09:37+00:00",
@@ -4403,10 +4410,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "XU100": {
-      "price": 11762.39,
-      "quote_time": "2026-12-31T15:10:11+00:00",
-      "quote_epoch": 1798729811,
+    "ZOREN": {
+      "price": 1.27,
+      "quote_time": "2026-12-31T15:09:58+00:00",
+      "quote_epoch": 1798729798,
       "currency": "TRY",
       "exchange": "IST"
     },
@@ -4417,17 +4424,10 @@
       "currency": "TRY",
       "exchange": "IST"
     },
-    "YKBNK": {
-      "price": 34.64,
-      "quote_time": "2026-12-31T15:09:34+00:00",
-      "quote_epoch": 1798729774,
-      "currency": "TRY",
-      "exchange": "IST"
-    },
-    "ZOREN": {
-      "price": 1.27,
-      "quote_time": "2026-12-31T15:09:58+00:00",
-      "quote_epoch": 1798729798,
+    "XU100": {
+      "price": 11762.39,
+      "quote_time": "2026-12-31T15:10:11+00:00",
+      "quote_epoch": 1798729811,
       "currency": "TRY",
       "exchange": "IST"
     }
